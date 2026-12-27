@@ -1,0 +1,229 @@
+{
+ "title": "In This Town, the Bigger Your Nuts, the Better Your Life",
+ "engine": "fish",
+ "takes": 4,
+ "tail": 2.15,
+ "voices": {
+  "N": {
+   "fish": "6eb2ba32c27f4b7fbe149036cc973097",
+   "rate": 1.0,
+   "f0": 195
+  },
+  "L": {
+   "fish": "ee2fa25a56364be9a80d0028eecc6ea4",
+   "rate": 1.0,
+   "f0": 245
+  },
+  "T": {
+   "fish": "9ef1568dbcb041969b70f17a83a2d9a9",
+   "rate": 1.04,
+   "f0": 103
+  },
+  "O": {
+   "fish": "b0f79e4bac084142a2ca8266bd959ae5",
+   "rate": 0.98,
+   "f0": 128
+  }
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, the bigger your *nuts*, the better your *life*.",
+   "tone": "confident storyteller, dry comedy",
+   "gap": 0
+  },
+  {
+   "id": "wow",
+   "who": "L",
+   "text": "Oh my God, Chad! Can I *touch* them?",
+   "tone": "amazed, excited, flirty",
+   "gap": 0.16
+  },
+  {
+   "id": "hands",
+   "who": "T",
+   "text": "Use *both* hands.",
+   "tone": "smug, deep, very cool",
+   "gap": 0.14,
+   "solo": true
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor's are so big, they have their own *parking* spot.",
+   "tone": "dry comedy storyteller, jealous",
+   "gap": 0.26
+  },
+  {
+   "id": "thirty",
+   "who": "N",
+   "text": "You get yours when you turn *thirty*. In front of *everybody*.",
+   "tone": "nervous storyteller",
+   "gap": 0.22
+  },
+  {
+   "id": "chant",
+   "who": "C",
+   "text": "Nuts! Nuts! Nuts!",
+   "tone": "crowd chanting, excited",
+   "chorus": [
+    "N",
+    "L",
+    "O",
+    "B",
+    "T"
+   ],
+   "gap": 0.12
+  },
+  {
+   "id": "open",
+   "who": "N",
+   "text": "So I opened the *box*.",
+   "tone": "hopeful, slow",
+   "gap": 0.42
+  },
+  {
+   "id": "cold",
+   "who": "N",
+   "text": "It's *cold* in here!",
+   "tone": "panicked, embarrassed, shouting",
+   "gap": 1.45,
+   "solo": true
+  },
+  {
+   "id": "cute",
+   "who": "L",
+   "text": "Aww. They're... *cute*.",
+   "tone": "pitying, sweet",
+   "gap": 0.28,
+   "solo": true
+  },
+  {
+   "id": "no",
+   "who": "N",
+   "text": "No man wants to hear *cute*.",
+   "tone": "flat, hurt, dry",
+   "gap": 0.26
+  },
+  {
+   "id": "care",
+   "who": "N",
+   "text": "But I *loved* my nuts. I washed them. I polished them. I took them for *walks*.",
+   "tone": "proud, tender storyteller",
+   "gap": 0.26
+  },
+  {
+   "id": "night",
+   "who": "N",
+   "text": "Then one night... somebody *GRABBED* my nuts.",
+   "tone": "whispering, then shocked",
+   "gap": 0.28
+  },
+  {
+   "id": "high",
+   "who": "N",
+   "text": "I've never screamed that *high*.",
+   "tone": "embarrassed, quiet, dry",
+   "gap": 1.35
+  },
+  {
+   "id": "desc",
+   "who": "O",
+   "text": "Sir... can you *describe* them?",
+   "tone": "serious police detective",
+   "gap": 0.3,
+   "solo": true
+  },
+  {
+   "id": "small",
+   "who": "N",
+   "text": "*Small*.",
+   "tone": "quiet, ashamed",
+   "gap": 0.3,
+   "solo": true
+  },
+  {
+   "id": "how",
+   "who": "O",
+   "text": "How small?",
+   "tone": "serious, curious",
+   "gap": 0.22,
+   "solo": true
+  },
+  {
+   "id": "sorry",
+   "who": "O",
+   "text": "Oh... I'm so *sorry*.",
+   "tone": "shocked, full of pity",
+   "gap": 1.05,
+   "solo": true
+  },
+  {
+   "id": "search",
+   "who": "N",
+   "text": "By morning, the whole *town* was looking for my nuts.",
+   "tone": "embarrassed storyteller",
+   "gap": 0.26
+  },
+  {
+   "id": "thief",
+   "who": "N",
+   "text": "But a *squirrel* had buried them. Right under Main *Street*.",
+   "tone": "mysterious, telling a secret",
+   "gap": 0.24
+  },
+  {
+   "id": "fact",
+   "who": "N",
+   "text": "And here's the thing about peanuts. They grow... *underground*.",
+   "tone": "whispering a secret, building excitement",
+   "gap": 0.3
+  },
+  {
+   "id": "grow",
+   "who": "N",
+   "text": "Ten feet. A hundred feet. A *THOUSAND*!",
+   "tone": "building excitement, shouting at the end",
+   "gap": 0.35
+  },
+  {
+   "id": "sit",
+   "who": "N",
+   "text": "And now, the whole town is *sitting* on my nuts.",
+   "tone": "proud, smug, slow",
+   "gap": 0.9
+  },
+  {
+   "id": "touch",
+   "who": "L",
+   "text": "Gary? Can I... *touch* them?",
+   "tone": "shy, flirty",
+   "gap": 0.36,
+   "solo": true
+  },
+  {
+   "id": "stand",
+   "who": "N",
+   "text": "Jessica... you're *standing* on them.",
+   "tone": "cool, smug, low",
+   "gap": 0.32,
+   "solo": true
+  },
+  {
+   "id": "mom",
+   "who": "N",
+   "text": "Life was *perfect*. Until the squirrel came back... with his *mom*.",
+   "tone": "happy, then dark and ominous",
+   "gap": 0.42
+  },
+  {
+   "id": "cold2",
+   "who": "N",
+   "text": "It's... cold in here.",
+   "tone": "tiny, terrified whisper",
+   "gap": 1.35,
+   "solo": true
+  }
+ ]
+}

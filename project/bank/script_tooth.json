@@ -1,0 +1,399 @@
+{
+ "title": "In this town, the Tooth Fairy brings SUPERPOWERS… I got the worst one 🦷😭",
+ "caption": "In this town, the Tooth Fairy brings SUPERPOWERS… I got the worst one 🦷😭 #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #superpower #huss",
+ "voices": {},
+ "tail": 1.6,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, the Tooth Fairy doesn't bring you money.",
+   "gap": 0.1
+  },
+  {
+   "id": "power",
+   "who": "N",
+   "text": "She brings you a superpower.",
+   "gap": 0.15
+  },
+  {
+   "id": "how",
+   "who": "N",
+   "text": "Lose a tooth, put it under your pillow, and boom.",
+   "gap": 0.15
+  },
+  {
+   "id": "rules",
+   "who": "N",
+   "text": "But there are rules.",
+   "gap": 0.3
+  },
+  {
+   "id": "rule1",
+   "who": "N",
+   "text": "The bigger the tooth, the bigger the power.",
+   "gap": 0.15
+  },
+  {
+   "id": "rule2",
+   "who": "N",
+   "text": "You only get one.",
+   "gap": 0.12
+  },
+  {
+   "id": "rule3",
+   "who": "N",
+   "text": "And no refunds.",
+   "gap": 0.12
+  },
+  {
+   "id": "lily",
+   "who": "N",
+   "text": "Lily lost her front tooth. Now she can fly.",
+   "gap": 0.3
+  },
+  {
+   "id": "walk",
+   "who": "N",
+   "text": "She hasn't walked in two years.",
+   "gap": 0.1
+  },
+  {
+   "id": "toby",
+   "who": "N",
+   "text": "Toby can turn invisible.",
+   "gap": 0.3
+  },
+  {
+   "id": "behind",
+   "who": "N",
+   "text": "He could be behind you right now.",
+   "gap": 0.12
+  },
+  {
+   "id": "gpa",
+   "who": "N",
+   "text": "My grandpa lost all his teeth at once.",
+   "gap": 0.3
+  },
+  {
+   "id": "time",
+   "who": "N",
+   "text": "Now he can stop time.",
+   "gap": 0.1
+  },
+  {
+   "id": "bingo",
+   "who": "N",
+   "text": "He uses it to cheat at bingo.",
+   "gap": 0.12
+  },
+  {
+   "id": "princ",
+   "who": "N",
+   "text": "And our principal shoots lasers out of his eyes.",
+   "gap": 0.3
+  },
+  {
+   "id": "grade",
+   "who": "N",
+   "text": "He uses them to grade tests.",
+   "gap": 0.1
+  },
+  {
+   "id": "fire1",
+   "who": "N",
+   "text": "Mine came back on fire.",
+   "gap": 0.12
+  },
+  {
+   "id": "name",
+   "who": "N",
+   "text": "My name is Huss.",
+   "gap": 0.35
+  },
+  {
+   "id": "burrito",
+   "who": "N",
+   "text": "I lost my first tooth on a frozen burrito.",
+   "gap": 0.1
+  },
+  {
+   "id": "pillow",
+   "who": "N",
+   "text": "I put it under my pillow, and in the morning...",
+   "gap": 0.12
+  },
+  {
+   "id": "tele",
+   "who": "N",
+   "text": "I could teleport!",
+   "gap": 0.15
+  },
+  {
+   "id": "three",
+   "who": "N",
+   "text": "Three feet.",
+   "gap": 0.4
+  },
+  {
+   "id": "left",
+   "who": "N",
+   "text": "To the left.",
+   "gap": 0.25
+  },
+  {
+   "id": "only",
+   "who": "N",
+   "text": "Only to the left.",
+   "gap": 0.15
+  },
+  {
+   "id": "useless",
+   "who": "N",
+   "text": "The most useless superpower in history.",
+   "gap": 0.12
+  },
+  {
+   "id": "wall",
+   "who": "N",
+   "text": "On my first try, I teleported into a wall.",
+   "gap": 0.3
+  },
+  {
+   "id": "lunch",
+   "who": "N",
+   "text": "At lunch, I teleported off my chair... onto Toby.",
+   "gap": 0.3
+  },
+  {
+   "id": "sorry",
+   "who": "N",
+   "text": "Sorry, Toby.",
+   "gap": 0.2
+  },
+  {
+   "id": "paris",
+   "who": "N",
+   "text": "I tried to teleport to Paris.",
+   "gap": 0.3
+  },
+  {
+   "id": "pool",
+   "who": "N",
+   "text": "I landed in my neighbor's pool.",
+   "gap": 0.15
+  },
+  {
+   "id": "dog",
+   "who": "N",
+   "text": "I was holding my dog.",
+   "gap": 0.25
+  },
+  {
+   "id": "hates",
+   "who": "N",
+   "text": "He hates me now.",
+   "gap": 0.12
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Yo, Lefty! Teleport into the garbage!",
+   "gap": 0.3
+  },
+  {
+   "id": "flinch",
+   "who": "N",
+   "text": "I flinched.",
+   "gap": 0.2
+  },
+  {
+   "id": "garbage",
+   "who": "N",
+   "text": "And three feet to my left... was the garbage.",
+   "gap": 0.15
+  },
+  {
+   "id": "lefty",
+   "who": "N",
+   "text": "Now everyone calls me Lefty.",
+   "gap": 0.25
+  },
+  {
+   "id": "mom",
+   "who": "N",
+   "text": "Even my mom.",
+   "gap": 0.12
+  },
+  {
+   "id": "oneday",
+   "who": "N",
+   "text": "But one day, the sky turned red.",
+   "gap": 0.45
+  },
+  {
+   "id": "meteor",
+   "who": "N",
+   "text": "A giant meteor was heading straight for our town.",
+   "gap": 0.15
+  },
+  {
+   "id": "mins",
+   "who": "N",
+   "text": "We had five minutes.",
+   "gap": 0.15
+  },
+  {
+   "id": "panic",
+   "who": "N",
+   "text": "Everyone panicked.",
+   "gap": 0.15
+  },
+  {
+   "id": "lily2",
+   "who": "N",
+   "text": "Lily flew up to stop it.",
+   "gap": 0.3
+  },
+  {
+   "id": "bounce",
+   "who": "N",
+   "text": "Lily bounced right off.",
+   "gap": 0.12
+  },
+  {
+   "id": "gpa2",
+   "who": "N",
+   "text": "Grandpa stopped time.",
+   "gap": 0.3
+  },
+  {
+   "id": "nine",
+   "who": "N",
+   "text": "For nine seconds. Then he fell asleep.",
+   "gap": 0.12
+  },
+  {
+   "id": "laser",
+   "who": "N",
+   "text": "The principal blasted it with his lasers.",
+   "gap": 0.3
+  },
+  {
+   "id": "worse",
+   "who": "N",
+   "text": "Now it was on fire.",
+   "gap": 0.12
+  },
+  {
+   "id": "toby2",
+   "who": "N",
+   "text": "And Toby... nobody knows what Toby did.",
+   "gap": 0.3
+  },
+  {
+   "id": "idea",
+   "who": "N",
+   "text": "Then I had an idea.",
+   "gap": 0.4
+  },
+  {
+   "id": "dumb",
+   "who": "N",
+   "text": "A really dumb idea.",
+   "gap": 0.12
+  },
+  {
+   "id": "hold",
+   "who": "N",
+   "text": "Everybody! Hold hands!",
+   "gap": 0.25
+  },
+  {
+   "id": "nobody",
+   "who": "N",
+   "text": "Nobody had a better idea.",
+   "gap": 0.2
+  },
+  {
+   "id": "chain",
+   "who": "N",
+   "text": "The whole town held hands.",
+   "gap": 0.2
+  },
+  {
+   "id": "chain2",
+   "who": "N",
+   "text": "Lily held Grandpa. Grandpa held the principal.",
+   "gap": 0.12
+  },
+  {
+   "id": "grudge",
+   "who": "N",
+   "text": "And my dog held a grudge.",
+   "gap": 0.15
+  },
+  {
+   "id": "go",
+   "who": "N",
+   "text": "And I teleported.",
+   "gap": 0.35
+  },
+  {
+   "id": "three2",
+   "who": "N",
+   "text": "Three feet to the left.",
+   "gap": 0.25
+  },
+  {
+   "id": "missed",
+   "who": "N",
+   "text": "The meteor missed us.",
+   "gap": 0.4
+  },
+  {
+   "id": "byfeet",
+   "who": "N",
+   "text": "By three feet.",
+   "gap": 0.15
+  },
+  {
+   "id": "poolhit",
+   "who": "N",
+   "text": "It landed in my neighbor's pool.",
+   "gap": 0.25
+  },
+  {
+   "id": "chant",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "gap": 0.3,
+   "huss": 3
+  },
+  {
+   "id": "right",
+   "who": "N",
+   "text": "Turns out, left was right.",
+   "gap": 0.25
+  },
+  {
+   "id": "now",
+   "who": "N",
+   "text": "Now everyone wants to hold my hand.",
+   "gap": 0.3
+  },
+  {
+   "id": "case",
+   "who": "N",
+   "text": "Just in case.",
+   "gap": 0.12
+  },
+  {
+   "id": "toby3",
+   "who": "N",
+   "text": "Toby hasn't let go in three weeks.",
+   "gap": 0.4
+  }
+ ]
+}

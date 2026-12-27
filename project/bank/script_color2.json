@@ -1,0 +1,190 @@
+{
+ "title": "The Boy With One Color, Part 2",
+ "engine": "fish",
+ "takes": 3,
+ "tail": 0.55,
+ "voices": {
+  "D": {
+   "fish": "802e3bc2b27e49c2995d23ef70e6ac89",
+   "rate": 1.1,
+   "f0": 165
+  }
+ },
+ "lines": [
+  {
+   "id": "wrong",
+   "who": "D",
+   "text": "WRONG MOVE!",
+   "tone": "angry, shouting",
+   "fx": "door",
+   "gap": 0.05
+  },
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, the champion's tower only opens if you *DANCE*.",
+   "tone": "excited storyteller, urgent",
+   "gap": 0.38
+  },
+  {
+   "id": "only",
+   "who": "N",
+   "text": "And I only know *one* move.",
+   "tone": "nervous, funny",
+   "gap": 0.1
+  },
+  {
+   "id": "why",
+   "who": "N",
+   "text": "Last night, Prism stole every color in *town*. Even *Grandma's*.",
+   "tone": "dramatic storyteller",
+   "gap": 0.18
+  },
+  {
+   "id": "ask1",
+   "who": "D",
+   "text": "Do the *robot*.",
+   "tone": "bossy, bored",
+   "fx": "door",
+   "gap": 0.22
+  },
+  {
+   "id": "nope",
+   "who": "D",
+   "text": "That... is *not* a robot.",
+   "tone": "deadpan, disappointed",
+   "fx": "door",
+   "gap": 0.85
+  },
+  {
+   "id": "move",
+   "who": "G",
+   "text": "Move.",
+   "tone": "calm, tough, short",
+   "gap": 0.72,
+   "solo": true
+  },
+  {
+   "id": "champ",
+   "who": "N",
+   "text": "My grandma! She was the champion, before *HIM*.",
+   "tone": "amazed, excited",
+   "gap": 0.3
+  },
+  {
+   "id": "deaf",
+   "who": "N",
+   "text": "But gray people can't hear *music*.",
+   "tone": "serious storyteller",
+   "gap": 0.14
+  },
+  {
+   "id": "ears",
+   "who": "G",
+   "text": "You be my *ears*. I'll be your *legs*.",
+   "tone": "warm, tough, determined",
+   "gap": 0.24
+  },
+  {
+   "id": "right",
+   "who": "D",
+   "text": "Correct.",
+   "tone": "surprised",
+   "fx": "door",
+   "gap": 4.55,
+   "solo": true
+  },
+  {
+   "id": "ask2",
+   "who": "D",
+   "text": "Now, the *headspin*.",
+   "tone": "bossy, smug",
+   "fx": "door",
+   "gap": 0.35
+  },
+  {
+   "id": "teeth",
+   "who": "G",
+   "text": "Hold my *teeth*.",
+   "tone": "calm, tough",
+   "gap": 0.22,
+   "solo": true
+  },
+  {
+   "id": "wow",
+   "who": "D",
+   "text": "Oh... *wow*.",
+   "tone": "stunned, in love",
+   "fx": "door",
+   "gap": 3.55,
+   "solo": true
+  },
+  {
+   "id": "ask3",
+   "who": "D",
+   "text": "Last door. Show me a move I've *never* seen.",
+   "tone": "grand, dramatic",
+   "fx": "door",
+   "gap": 0.3
+  },
+  {
+   "id": "show",
+   "who": "G",
+   "text": "Show him, *baby*.",
+   "tone": "warm, proud, smiling",
+   "gap": 0.35,
+   "solo": true
+  },
+  {
+   "id": "huss",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3,
+   "gap": 0.25
+  },
+  {
+   "id": "vault",
+   "who": "N",
+   "text": "Nine hundred ninety-nine stolen *colors*. And Grandma found *hers*.",
+   "tone": "amazed, whispering with awe",
+   "gap": 3.8
+  },
+  {
+   "id": "empty",
+   "who": "N",
+   "text": "But one jar was *empty*. And it had *HIS* name on it.",
+   "tone": "mysterious, building",
+   "gap": 0.95
+  },
+  {
+   "id": "see",
+   "who": "T",
+   "text": "You weren't supposed to see *THAT*.",
+   "tone": "deep, menacing giant",
+   "gap": 0.45,
+   "solo": true
+  },
+  {
+   "id": "stop",
+   "who": "N",
+   "text": "And the music just... *stopped*.",
+   "tone": "quiet, scared, slow",
+   "gap": 1.25
+  },
+  {
+   "id": "yours",
+   "who": "G",
+   "text": "Then I'll be *your* ears.",
+   "tone": "warm, tender, brave",
+   "gap": 0.38,
+   "solo": true
+  },
+  {
+   "id": "part",
+   "who": "N",
+   "text": "Part three is the final battle. What *move* should I do? Comment it!",
+   "tone": "excited, clear",
+   "gap": 0.4
+  }
+ ]
+}

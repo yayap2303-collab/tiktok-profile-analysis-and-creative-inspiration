@@ -1,0 +1,206 @@
+{
+ "title": "בעיר הזאת לכל גבר יש כלי ענק… חוץ ממני 😳🎻",
+ "caption": "בעיר הזאת לכל גבר יש כלי ענק… חוץ ממני 😳🎻 תייגו חבר עם כלי קטן 😂 #בעירהזאת #inthistown #פוריו #פוריוישראל #הומור #צחוקים #fyp",
+ "lang": "he",
+ "tail": 1.0,
+ "voices": {
+  "N": {
+   "voice": "em_santa",
+   "speed": 1.05,
+   "rate": 1.0,
+   "gain": 0
+  },
+  "W": {
+   "voice": "ef_dora",
+   "speed": 0.95,
+   "rate": 1.0,
+   "gain": 0
+  },
+  "M": {
+   "voice": "em_alex",
+   "speed": 0.95,
+   "rate": 0.94,
+   "gain": 0
+  }
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "he": "בעיר הזאת, הכלי של הגבר הוא הדבר הכי חשוב.",
+   "ipa": "beˈiɾ haˈzot, haˈkli ʃel haˈɡeveɾ hu hadaˈvaɾ haˈxi xaˈʃuv."
+  },
+  {
+   "id": "avi",
+   "who": "N",
+   "he": "השכן שלי, אבי? הכלי שלו כל כך גדול, שהוא מוציא אותו עם עגלה.",
+   "ipa": "haʃaˈxen ʃeˈli, ˈavi? haˈkli ʃeˈlo kol kax ɡaˈdol, ʃeˈhu moˈʦi oˈto ʔim ʔaɡaˈla."
+  },
+  {
+   "id": "boss",
+   "who": "N",
+   "he": "הבוס שלי מוציא את שלו בכל ישיבה.",
+   "ipa": "haˈbos ʃeˈli moˈʦi et ʃeˈlo beˈxol jeʃiˈva."
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "he": "וראש העיר? כל בוקר בשש, הוא נותן לכל השכונה לשמוע.",
+   "ipa": "veˈɾoʃ haˈiɾ? kol ˈbokeɾ beˈʃeʃ, hu noˈten leˈxol haʃxuˈna liʃˈmoa."
+  },
+  {
+   "id": "me",
+   "who": "N",
+   "gap": 0.35,
+   "he": "ואני?",
+   "ipa": "vaʔaˈni?"
+  },
+  {
+   "id": "small",
+   "who": "N",
+   "gap": 0.3,
+   "he": "שלי... קטן.",
+   "ipa": "ʃeˈli... kaˈtan."
+  },
+  {
+   "id": "really",
+   "who": "N",
+   "gap": 0.25,
+   "he": "ממש קטן.",
+   "ipa": "maˈmaʃ kaˈtan."
+  },
+  {
+   "id": "wife1",
+   "who": "N",
+   "gap": 0.3,
+   "he": "אשתי תמיד אמרה: זה לא הגודל, זה מה שעושים איתו.",
+   "ipa": "iʃˈti taˈmid amˈɾa: ze lo haˈɡodel, ze ma ʃeʔoˈsim iˈto."
+  },
+  {
+   "id": "wife2",
+   "who": "N",
+   "gap": 0.35,
+   "he": "ואז היא עברה לגור אצל אבי.",
+   "ipa": "veˈaz hi avˈɾa laˈɡuɾ ˈeʦel ˈavi."
+  },
+  {
+   "id": "letter",
+   "who": "N",
+   "gap": 0.4,
+   "he": "יום אחד הגיע מכתב מהעירייה.",
+   "ipa": "jom eˈxad hiˈɡia mixˈtav mehaiɾiˈja."
+  },
+  {
+   "id": "rule",
+   "who": "M",
+   "gap": 0.2,
+   "he": "ביום שישי, כל גבר חייב להוציא את שלו מול כל העיר!",
+   "ipa": "beˈjom ʃiˈʃi, kol ˈɡeveɾ xaˈjav lehoˈʦi et ʃeˈlo mul kol haˈiɾ!"
+  },
+  {
+   "id": "practice",
+   "who": "N",
+   "gap": 0.3,
+   "he": "כל השבוע התאמנתי. לבד בחדר, עם הדלת נעולה.",
+   "ipa": "kol haʃaˈvua hitʔaˈmanti. leˈvad baˈxedeɾ, ʔim haˈdelet neʔuˈla."
+  },
+  {
+   "id": "noises",
+   "who": "N",
+   "gap": 0.25,
+   "he": "השכנים התלוננו על הרעשים.",
+   "ipa": "haʃxeˈnim hitloˈnenu al haɾeˈʃim."
+  },
+  {
+   "id": "sat",
+   "who": "N",
+   "gap": 0.4,
+   "he": "ביום שישי, כל העיר הגיעה לכיכר.",
+   "ipa": "beˈjom ʃiˈʃi, kol haˈiɾ hiɡiˈa lakiˈkaɾ."
+  },
+  {
+   "id": "avifirst",
+   "who": "N",
+   "gap": 0.2,
+   "he": "אבי הוציא את שלו ראשון.",
+   "ipa": "ˈavi hoˈʦi et ʃeˈlo ɾiˈʃon."
+  },
+  {
+   "id": "reveal",
+   "who": "N",
+   "gap": 0.7,
+   "he": "קונטרבס.",
+   "ipa": "ˈkontɾabas."
+  },
+  {
+   "id": "bossrev",
+   "who": "N",
+   "gap": 0.45,
+   "he": "הבוס? טובה.",
+   "ipa": "haˈbos? ˈtuba."
+  },
+  {
+   "id": "mayorrev",
+   "who": "N",
+   "gap": 0.45,
+   "he": "וראש העיר? חצוצרה.",
+   "ipa": "veˈɾoʃ haˈiɾ? xaʦoʦˈɾa."
+  },
+  {
+   "id": "turn",
+   "who": "N",
+   "gap": 0.6,
+   "he": "ואז הגיע תורי.",
+   "ipa": "veˈaz hiˈɡia toˈɾi."
+  },
+  {
+   "id": "tookout",
+   "who": "N",
+   "gap": 0.25,
+   "he": "הוצאתי את שלי, לאט לאט...",
+   "ipa": "hoˈʦeti et ʃeˈli, leˈat leˈat..."
+  },
+  {
+   "id": "triangle",
+   "who": "N",
+   "gap": 0.8,
+   "he": "משולש.",
+   "ipa": "meʃuˈlaʃ."
+  },
+  {
+   "id": "laughed",
+   "who": "N",
+   "gap": 0.5,
+   "he": "כל העיר צחקה.",
+   "ipa": "kol haˈiɾ ʦaxaˈka."
+  },
+  {
+   "id": "but",
+   "who": "N",
+   "gap": 0.35,
+   "he": "אבל באמצע ההופעה, כולם איבדו את הקצב.",
+   "ipa": "aˈval beʔemˈʦa hahofaˈa, kuˈlam ibˈdu et haˈkeʦev."
+  },
+  {
+   "id": "only",
+   "who": "N",
+   "gap": 0.25,
+   "he": "ורק המשולש הקטן שלי החזיק את כולם.",
+   "ipa": "veˈɾak hameʃuˈlaʃ hakaˈtan ʃeˈli heˈxzik et kuˈlam."
+  },
+  {
+   "id": "back",
+   "who": "N",
+   "gap": 0.45,
+   "he": "ומאז, אשתי חזרה הביתה.",
+   "ipa": "umeˈaz, iʃˈti xazˈɾa haˈbajta."
+  },
+  {
+   "id": "rhythm",
+   "who": "W",
+   "gap": 0.35,
+   "he": "מה שחשוב זה הקצב, מוטי.",
+   "ipa": "ma ʃexaˈʃuv ze haˈkeʦev, ˈmoti."
+  }
+ ]
+}

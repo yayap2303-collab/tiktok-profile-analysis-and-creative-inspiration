@@ -1,0 +1,271 @@
+{
+ "title": "In this town, every time someone says your NAME, you grow… nobody says mine 😭📏",
+ "caption": "In this town, every time someone says your NAME, you grow an inch… nobody ever says mine 😭📏 (whatever you do, don't say it in the comments) #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #plottwist #huss",
+ "voices": {
+  "A": {
+   "fish": "ee2fa25a56364be9a80d0028eecc6ea4",
+   "rate": 0.97,
+   "f0": 230
+  },
+  "G": {
+   "fish": "b0f79e4bac084142a2ca8266bd959ae5",
+   "rate": 1.05,
+   "f0": 140
+  },
+  "L": {
+   "fish": "001262690f2a4eea84aa764cc536df24",
+   "rate": 1.06,
+   "f0": 200
+  },
+  "T": {
+   "fish": "802e3bc2b27e49c2995d23ef70e6ac89",
+   "rate": 0.96,
+   "f0": 140
+  },
+  "B": {
+   "fish": "d9ce1833c191476db346efb50aa20722",
+   "rate": 1.24,
+   "f0": 150
+  },
+  "K": {
+   "fish": "d9ce1833c191476db346efb50aa20722",
+   "rate": 1.3,
+   "f0": 150
+  }
+ },
+ "tail": 2.2,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every time someone says your name, you grow one inch.",
+   "tone": "excited storyteller"
+  },
+  {
+   "id": "max",
+   "who": "A",
+   "text": "Max! Dinner!",
+   "tone": "mother calling from the kitchen, shouting"
+  },
+  {
+   "id": "every",
+   "who": "N",
+   "text": "One inch. Every time.",
+   "tone": "amazed"
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "That's why our mayor is fifty feet tall.",
+   "tone": "proud, amused"
+  },
+  {
+   "id": "complain",
+   "who": "N",
+   "text": "Everybody complains about him.",
+   "tone": "gossiping"
+  },
+  {
+   "id": "bob",
+   "who": "G",
+   "text": "Bob! Fix the potholes, Bob!",
+   "tone": "angry, shouting"
+  },
+  {
+   "id": "steve",
+   "who": "N",
+   "text": "Our neighbor's dog is named Steve.",
+   "tone": "amused"
+  },
+  {
+   "id": "drop",
+   "who": "L",
+   "text": "Steve! Drop the car! Steve!",
+   "tone": "shouting at a dog, panicking"
+  },
+  {
+   "id": "name",
+   "who": "N",
+   "text": "My name is Huss.",
+   "gap": 0.3,
+   "tone": "warm, hopeful"
+  },
+  {
+   "id": "never",
+   "who": "N",
+   "text": "Nobody ever says it.",
+   "tone": "sad"
+  },
+  {
+   "id": "mom",
+   "who": "N",
+   "text": "My mom calls me Buddy.",
+   "tone": "embarrassed"
+  },
+  {
+   "id": "short",
+   "who": "N",
+   "text": "So I'm the shortest kid in town.",
+   "tone": "sad, deadpan"
+  },
+  {
+   "id": "feet",
+   "who": "N",
+   "text": "Three feet. One inch.",
+   "tone": "sad"
+  },
+  {
+   "id": "teacher",
+   "who": "T",
+   "text": "You! In the back! Stand up!",
+   "tone": "strict teacher, shouting"
+  },
+  {
+   "id": "standing",
+   "who": "N",
+   "text": "I was standing.",
+   "gap": 0.35,
+   "tone": "annoyed, deadpan"
+  },
+  {
+   "id": "gran",
+   "who": "N",
+   "text": "Grandma calls me Sweetie.",
+   "tone": "embarrassed"
+  },
+  {
+   "id": "kids",
+   "who": "N",
+   "text": "The kids call me Shorty.",
+   "tone": "sad"
+  },
+  {
+   "id": "shorty",
+   "who": "B",
+   "text": "Shorty! Shorty!",
+   "tone": "mocking, laughing"
+  },
+  {
+   "id": "nick",
+   "who": "N",
+   "text": "And nicknames don't count.",
+   "tone": "disappointed"
+  },
+  {
+   "id": "plan",
+   "who": "N",
+   "text": "So one day at lunch, I climbed on a table and started a chant.",
+   "gap": 0.3,
+   "tone": "determined, excited"
+  },
+  {
+   "id": "chant1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "nothing",
+   "who": "N",
+   "text": "Nothing. Your own name doesn't count.",
+   "gap": 0.45,
+   "tone": "disappointed"
+  },
+  {
+   "id": "joined",
+   "who": "N",
+   "text": "Then the kid next to me joined in.",
+   "tone": "surprised, hopeful"
+  },
+  {
+   "id": "kid",
+   "who": "K",
+   "text": "Huss! Huss!",
+   "huss": 2
+  },
+  {
+   "id": "school",
+   "who": "N",
+   "text": "Then the whole table. Then the whole school.",
+   "tone": "excited, building up"
+  },
+  {
+   "id": "town",
+   "who": "N",
+   "text": "By dinner, the whole town was chanting.",
+   "tone": "very excited"
+  },
+  {
+   "id": "chant2",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  },
+  {
+   "id": "grow",
+   "who": "N",
+   "text": "Ten feet. Twenty feet. Fifty feet.",
+   "tone": "ecstatic, louder and louder"
+  },
+  {
+   "id": "passed",
+   "who": "N",
+   "text": "I passed my teacher. I passed the mayor. I passed Steve.",
+   "tone": "thrilled"
+  },
+  {
+   "id": "tallest",
+   "who": "N",
+   "text": "For the first time ever, I was the tallest guy in town.",
+   "tone": "triumphant"
+  },
+  {
+   "id": "problem",
+   "who": "N",
+   "text": "There was just one problem.",
+   "gap": 0.3,
+   "tone": "worried"
+  },
+  {
+   "id": "stop",
+   "who": "N",
+   "text": "Nobody knows how to stop a chant.",
+   "tone": "nervous"
+  },
+  {
+   "id": "clouds",
+   "who": "N",
+   "text": "I'm above the clouds now. A plane waved at me.",
+   "tone": "nervous laugh"
+  },
+  {
+   "id": "please",
+   "who": "N",
+   "text": "So please. Whatever you do...",
+   "tone": "begging, serious"
+  },
+  {
+   "id": "comments",
+   "who": "N",
+   "text": "Don't say my name in the comments.",
+   "tone": "whispering, worried"
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3,
+   "gap": 0.35
+  },
+  {
+   "id": "ohno",
+   "who": "N",
+   "text": "Oh, no, no, no.",
+   "gap": 0.3,
+   "tone": "panicking"
+  }
+ ],
+ "engine": "fish",
+ "takes": 3,
+ "fit": "build/name/timeline.json"
+}

@@ -1,0 +1,167 @@
+{
+ "title": "In this town, every huss charges your phone. Except mine.",
+ "caption": "In this town every huss charges your phone… except mine 🔋 #huss #inthistown #christmas #blackout #robloxanimation",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every huss charges your phone."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "dj",
+   "who": "N",
+   "text": "Get this, the DJ husses once and his phone lasts a week.",
+   "gap": 0.14
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Grandma husses so hard she powers the whole bingo hall."
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor’s huss lights up the town Christmas tree."
+  },
+  {
+   "id": "couch",
+   "who": "N",
+   "text": "From his couch."
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "My huss? One percent.",
+   "gap": 0.2
+  },
+  {
+   "id": "mine2",
+   "who": "N",
+   "text": "Sometimes it takes one percent."
+  },
+  {
+   "id": "party",
+   "who": "N",
+   "text": "And every night, the whole town throws a huss party. Everyone at a hundred percent. Except me.",
+   "gap": 0.2
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro, your huss is on low power mode."
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "So I trained."
+  },
+  {
+   "id": "train2",
+   "who": "N",
+   "text": "Every morning. Every night. Even on one percent."
+  },
+  {
+   "id": "huss2",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "partying",
+   "who": "N",
+   "text": "While they're out partying, by the way, I'm in my room hussing into a potato battery."
+  },
+  {
+   "id": "eve",
+   "who": "N",
+   "text": "Then came Christmas Eve.",
+   "gap": 0.3
+  },
+  {
+   "id": "blackout",
+   "who": "N",
+   "text": "Everybody hussed so much at the party, the whole town blacked out."
+  },
+  {
+   "id": "dark",
+   "who": "N",
+   "text": "Every phone died. Every light went off. Santa couldn’t find us."
+  },
+  {
+   "id": "dj2",
+   "who": "D",
+   "text": "Bro... the music stopped.",
+   "gap": 0.4
+  },
+  {
+   "id": "mayorq",
+   "who": "M",
+   "text": "Somebody huss something!",
+   "gap": 0.08
+  },
+  {
+   "id": "roof",
+   "who": "N",
+   "text": "I climbed to the top of the town hall. And took the deepest breath ever.",
+   "gap": 0.4
+  },
+  {
+   "id": "lookup",
+   "who": "N",
+   "text": "Everybody looked up."
+  },
+  {
+   "id": "bighuss",
+   "who": "N",
+   "text": "Huss!",
+   "huss": 1,
+   "style": "big",
+   "gap": 0.6
+  },
+  {
+   "id": "lights",
+   "who": "N",
+   "text": "Every light in town came on. Every phone hit a hundred. Santa landed."
+  },
+  {
+   "id": "charging",
+   "who": "N",
+   "text": "Turns out, all that training was charging something. It was me."
+  },
+  {
+   "id": "now",
+   "who": "N",
+   "text": "Now my phone is still on one percent.",
+   "gap": 0.4
+  },
+  {
+   "id": "honest",
+   "who": "N",
+   "text": "Honestly? I stopped checking."
+  },
+  {
+   "id": "plug",
+   "who": "N",
+   "text": "But the whole town plugs into me.",
+   "gap": 0.12
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

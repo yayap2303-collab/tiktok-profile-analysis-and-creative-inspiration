@@ -1,0 +1,296 @@
+{
+ "title": "In this town, one person gets to delete one thing forever",
+ "engine": "fish",
+ "takes": 3,
+ "tail": 1.25,
+ "voices": {
+  "M": {
+   "voice": "am_fenrir",
+   "sid": 0,
+   "speed": 1.0,
+   "fish": "b0f79e4bac084142a2ca8266bd959ae5",
+   "rate": 1.0,
+   "f0": 130
+  },
+  "P": {
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "fish": "d9ce1833c191476db346efb50aa20722",
+   "rate": 1.5,
+   "f0": 170
+  }
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every New Year's Eve, one person gets to delete one thing *forever.*",
+   "tone": "excited storyteller"
+  },
+  {
+   "id": "lisa",
+   "who": "N",
+   "text": "Lisa deleted Mondays.",
+   "tone": "impressed",
+   "gap": 0.22
+  },
+  {
+   "id": "tommy",
+   "who": "N",
+   "text": "Tommy deleted homework.",
+   "gap": 0.16
+  },
+  {
+   "id": "gran",
+   "who": "N",
+   "text": "And Grandma deleted the *speed limit.*",
+   "tone": "mischievous",
+   "gap": 0.16
+  },
+  {
+   "id": "dust",
+   "who": "G",
+   "text": "Eat my dust!",
+   "tone": "cackling with joy, shouting",
+   "gap": 0.12
+  },
+  {
+   "id": "me",
+   "who": "N",
+   "text": "And tonight, it's my turn. Goodbye, *broccoli.*",
+   "tone": "proud, dramatic",
+   "gap": 0.3
+  },
+  {
+   "id": "mouse",
+   "who": "N",
+   "text": "But then a mouse ran up my leg.",
+   "tone": "nervous",
+   "gap": 0.14
+  },
+  {
+   "id": "eee",
+   "who": "N",
+   "text": "EEEEEEE!",
+   "gap": 0.08,
+   "wav": "project/bank/voice/eee.wav"
+  },
+  {
+   "id": "comp",
+   "who": "A",
+   "text": "Deleting the letter E.",
+   "say": "Deleting: the letter E.",
+   "tone": "calm computer voice",
+   "gap": 0.35
+  },
+  {
+   "id": "brad",
+   "who": "N",
+   "text": "So now, the bakery is full of *Brads.*",
+   "tone": "confused storyteller",
+   "gap": 0.4
+  },
+  {
+   "id": "sup",
+   "who": "B",
+   "text": "What's up.",
+   "tone": "bored teenager",
+   "gap": 0.18,
+   "rate": 1.0
+  },
+  {
+   "id": "bard",
+   "who": "N",
+   "text": "The mayor's beard is now a *bard.*",
+   "tone": "amused storyteller",
+   "gap": 0.25
+  },
+  {
+   "id": "stop",
+   "who": "M",
+   "text": "Make it stop.",
+   "tone": "tired, grumpy",
+   "gap": 0.55
+  },
+  {
+   "id": "time",
+   "who": "N",
+   "text": "And we ran out of time. We only have *Tim.*",
+   "tone": "worried",
+   "gap": 0.25
+  },
+  {
+   "id": "tim",
+   "who": "B",
+   "text": "Hi. I'm Tim.",
+   "tone": "shy, awkward",
+   "gap": 0.2,
+   "rate": 1.1
+  },
+  {
+   "id": "midn",
+   "who": "N",
+   "text": "So midnight never came.",
+   "tone": "serious, suspenseful",
+   "gap": 0.25
+  },
+  {
+   "id": "mail",
+   "who": "N",
+   "text": "Everybody sent me hate mail. I mean, *hat* mail.",
+   "tone": "sad, then confused",
+   "gap": 0.2
+  },
+  {
+   "id": "mob",
+   "who": "N",
+   "text": "Then a *huge* mob came to get me!",
+   "tone": "scared, urgent",
+   "gap": 0.5
+  },
+  {
+   "id": "hug",
+   "who": "N",
+   "text": "I mean, a *hug* mob.",
+   "tone": "surprised, warm",
+   "gap": 0.7
+  },
+  {
+   "id": "need",
+   "who": "N",
+   "text": "To fix it, I only needed one E. But there were none left.",
+   "tone": "sad, slowly",
+   "gap": 0.5
+  },
+  {
+   "id": "cry",
+   "who": "N",
+   "text": "So I sat down on the number three, and I cried.",
+   "tone": "sad, sniffling",
+   "gap": 0.2
+  },
+  {
+   "id": "tip",
+   "who": "N",
+   "text": "And it tipped over.",
+   "tone": "startled",
+   "gap": 0.35
+  },
+  {
+   "id": "flip",
+   "who": "N",
+   "text": "And an upside-down three",
+   "tone": "slowly realizing, whispering",
+   "gap": 0.5
+  },
+  {
+   "id": "isane",
+   "who": "N",
+   "text": "is an *E!*",
+   "say": "is an E!",
+   "tone": "shouting with joy",
+   "solo": true,
+   "gap": 0.35
+  },
+  {
+   "id": "back",
+   "who": "N",
+   "text": "And everything came back!",
+   "tone": "overjoyed",
+   "gap": 0.45
+  },
+  {
+   "id": "even",
+   "who": "N",
+   "text": "Even the huge mob.",
+   "tone": "worried",
+   "gap": 0.55
+  },
+  {
+   "id": "exc",
+   "who": "N",
+   "text": "Everything, except the number three.",
+   "tone": "deadpan",
+   "gap": 0.35
+  },
+  {
+   "id": "cd1",
+   "who": "C",
+   "text": "Five! Four!",
+   "chorus": [
+    "B",
+    "L",
+    "M",
+    "G",
+    "N"
+   ],
+   "tone": "crowd shouting a countdown, excited",
+   "gap": 0.35
+  },
+  {
+   "id": "cd2",
+   "who": "C",
+   "text": "Two! One!",
+   "chorus": [
+    "B",
+    "L",
+    "M",
+    "G",
+    "N"
+   ],
+   "tone": "crowd shouting a countdown, excited",
+   "gap": 1.45
+  },
+  {
+   "id": "hny",
+   "who": "C",
+   "text": "Happy New Year!",
+   "chorus": [
+    "B",
+    "L",
+    "M",
+    "G",
+    "N"
+   ],
+   "tone": "crowd cheering, overjoyed",
+   "gap": 0.35
+  },
+  {
+   "id": "pig",
+   "who": "N",
+   "text": "And the third little pig is taking it pretty hard.",
+   "tone": "dry, amused",
+   "gap": 1.15
+  },
+  {
+   "id": "here",
+   "who": "P",
+   "text": "Guys? I'm right here!",
+   "tone": "hurt, shouting",
+   "gap": 0.2
+  },
+  {
+   "id": "e2",
+   "who": "N",
+   "wav": "project/bank/voice/eee_short.wav",
+   "text": "E",
+   "gap": 0.95
+  },
+  {
+   "id": "no",
+   "who": "C",
+   "text": "NOOOO!",
+   "say": "Nooooo!",
+   "hear": "Nooooo!",
+   "chorus": [
+    "B",
+    "L",
+    "M",
+    "G",
+    "N"
+   ],
+   "tone": "crowd screaming in panic",
+   "gap": 0.04
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "title": "In this town, every shadow goes out partying at night. Except mine.",
+ "caption": "In this town every shadow goes out partying… except mine 🌑 #huss #inthistown #shadow #newyear #robloxanimation #robloxstory",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every shadow goes out partying at night."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "mail",
+   "who": "N",
+   "text": "For example, the mailman's shadow delivers the mail. Faster than him.",
+   "gap": 0.14
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Grandma's shadow does her knitting. Mostly scarves for other shadows."
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor's shadow got elected. The mayor still doesn't know."
+  },
+  {
+   "id": "club",
+   "who": "N",
+   "text": "And every night, every shadow in town sneaks off to the Shadow Club.",
+   "gap": 0.16
+  },
+  {
+   "id": "except2",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.22
+  },
+  {
+   "id": "wall",
+   "who": "N",
+   "text": "Mine just stays on the wall. Doing exactly what I do."
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "My neighbor? Patrick. His shadow can do backflips.",
+   "gap": 0.12
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro, your shadow is so boring."
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "So I started training. And he started training. Because he has to."
+  },
+  {
+   "id": "huss2",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "partying",
+   "who": "N",
+   "text": "While they're out partying, by the way, we're doing push-ups. Same push-ups. Same time."
+  },
+  {
+   "id": "nye",
+   "who": "N",
+   "text": "Then came New Year’s Eve. The biggest Shadow Club party ever.",
+   "gap": 0.3
+  },
+  {
+   "id": "fireworks",
+   "who": "N",
+   "text": "At midnight, the fireworks went off. Boom! So bright, every shadow in the club vanished."
+  },
+  {
+   "id": "lost",
+   "who": "N",
+   "text": "The whole town lost their shadows."
+  },
+  {
+   "id": "mayorq",
+   "who": "M",
+   "text": "Who is going to give my speeches?!",
+   "gap": 0.08
+  },
+  {
+   "id": "peeled",
+   "who": "N",
+   "text": "That’s when my shadow peeled off the wall. For the first time ever.",
+   "gap": 0.55
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "He walked into the light. He took the deepest breath in history."
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost. Almost. Almost.",
+   "gap": 0.12
+  },
+  {
+   "id": "bighuss",
+   "who": "S",
+   "text": "Huss!",
+   "huss": 1,
+   "gap": 0.25
+  },
+  {
+   "id": "back",
+   "who": "N",
+   "text": "The fireworks blew out. Every shadow came right back."
+  },
+  {
+   "id": "copy",
+   "who": "N",
+   "text": "Turns out, copying me all year made him the strongest shadow in town."
+  },
+  {
+   "id": "elected",
+   "who": "N",
+   "text": "And the mayor's shadow? Elected again.",
+   "gap": 0.3
+  },
+  {
+   "id": "noon",
+   "who": "N",
+   "text": "Now it’s noon. Every shadow in town is tiny.",
+   "gap": 0.4
+  },
+  {
+   "id": "except3",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.12
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

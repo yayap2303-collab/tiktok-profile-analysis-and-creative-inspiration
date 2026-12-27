@@ -1,0 +1,173 @@
+{
+ "title": "In this town, every snowball has perfect aim. Except mine.",
+ "caption": "In this town every snowball has perfect aim… except mine ❄️ #huss #inthistown #snowballfight #christmas #robloxanimation #robloxstory",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every snowball has perfect aim."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "aim",
+   "who": "N",
+   "text": "You throw it, and it finds its target. Around corners. Through fences.",
+   "gap": 0.14
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Grandma knocked the mayor’s hat off from three streets away."
+  },
+  {
+   "id": "mail",
+   "who": "N",
+   "text": "The mailman doesn’t even walk anymore."
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "Mine? I aimed at Patrick.",
+   "gap": 0.18
+  },
+  {
+   "id": "boomerang",
+   "who": "N",
+   "text": "It turned around. And hit me.",
+   "gap": 0.1
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro! Even your snowball hates you!",
+   "gap": 0.1
+  },
+  {
+   "id": "fight",
+   "who": "N",
+   "text": "Then came the biggest snowball fight of the year.",
+   "gap": 0.2
+  },
+  {
+   "id": "sides",
+   "who": "N",
+   "text": "Our street against Patrick and his whole street. Winner gets the sledding hill. Forever."
+  },
+  {
+   "id": "losing",
+   "who": "N",
+   "text": "Their snowballs never missed."
+  },
+  {
+   "id": "nolook",
+   "who": "N",
+   "text": "Patrick hit me from behind a tree. Without looking.",
+   "gap": 0.1
+  },
+  {
+   "id": "fort",
+   "who": "N",
+   "text": "Our fort was gone in ten seconds."
+  },
+  {
+   "id": "left",
+   "who": "N",
+   "text": "One snowball left. Mine.",
+   "gap": 0.12
+  },
+  {
+   "id": "doomed",
+   "who": "D",
+   "text": "We’re doomed.",
+   "gap": 0.08
+  },
+  {
+   "id": "looked",
+   "who": "N",
+   "text": "Everybody looked at me.",
+   "gap": 0.15
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "I closed my eyes. And took the deepest breath of my life.",
+   "gap": 0.1
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost. Almost. Almost.",
+   "gap": 0.12
+  },
+  {
+   "id": "bighuss",
+   "who": "S",
+   "text": "Huss!",
+   "huss": 1,
+   "gap": 0.25
+  },
+  {
+   "id": "missed",
+   "who": "N",
+   "text": "It missed Patrick. It missed everybody.",
+   "gap": 0.1
+  },
+  {
+   "id": "tree",
+   "who": "N",
+   "text": "It hit the giant pine tree behind them."
+  },
+  {
+   "id": "november",
+   "who": "N",
+   "text": "A tree that had been holding snow since November.",
+   "gap": 0.15
+  },
+  {
+   "id": "won",
+   "who": "N",
+   "text": "We won the hill.",
+   "gap": 0.12
+  },
+  {
+   "id": "patq",
+   "who": "B",
+   "text": "That doesn’t count!",
+   "gap": 0.1
+  },
+  {
+   "id": "turns",
+   "who": "N",
+   "text": "Turns out, my snowball does have perfect aim. It just aims for the funniest thing.",
+   "gap": 0.25
+  },
+  {
+   "id": "now",
+   "who": "N",
+   "text": "Now every kid in town wants me on their team.",
+   "gap": 0.15
+  },
+  {
+   "id": "except3",
+   "who": "N",
+   "text": "Except Patrick."
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

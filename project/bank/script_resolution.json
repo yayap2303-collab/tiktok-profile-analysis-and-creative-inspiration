@@ -1,0 +1,170 @@
+{
+ "title": "In this town, every New Year’s resolution comes true at midnight. Except mine.",
+ "caption": "In this town every New Year’s resolution comes true… except mine 🎆 #huss #inthistown #newyearsresolution #2027 #robloxanimation #robloxstory",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every New Year’s resolution comes true at midnight."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "baker",
+   "who": "N",
+   "text": "You see, the baker wanted to rise early. Now he floats.",
+   "gap": 0.14
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Grandma wanted to get in shape. She’s a triangle now."
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor wanted more followers. Now four hundred people follow him everywhere."
+  },
+  {
+   "id": "mayor2",
+   "who": "N",
+   "text": "Even to the bathroom.",
+   "gap": 0.1
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "And my neighbor? Patrick. He wanted to be meaner. It worked.",
+   "gap": 0.14
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "My resolution? To huss so loud, it changes the weather.",
+   "gap": 0.18
+  },
+  {
+   "id": "midnight",
+   "who": "N",
+   "text": "At midnight, everyone’s resolution came true. Mine didn’t."
+  },
+  {
+   "id": "nothing",
+   "who": "N",
+   "text": "Nothing. Not even a breeze.",
+   "gap": 0.12
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro! Your resolution is broken."
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "So I trained. Every single day.",
+   "gap": 0.14
+  },
+  {
+   "id": "huss2",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "montage",
+   "who": "N",
+   "text": "Day one. Nothing. Day one hundred. A breeze. Day three hundred. Patrick lost his hat."
+  },
+  {
+   "id": "nextyear",
+   "who": "N",
+   "text": "Then came next New Year’s Eve.",
+   "gap": 0.2
+  },
+  {
+   "id": "stuck",
+   "who": "N",
+   "text": "The countdown ball got stuck. Two seconds before midnight."
+  },
+  {
+   "id": "frozen",
+   "who": "N",
+   "text": "If the ball doesn’t drop, nobody’s resolution comes true."
+  },
+  {
+   "id": "triangle",
+   "who": "N",
+   "text": "Grandma would stay a triangle forever."
+  },
+  {
+   "id": "mayorq",
+   "who": "M",
+   "text": "My followers are leaving!",
+   "gap": 0.08
+  },
+  {
+   "id": "looked",
+   "who": "N",
+   "text": "Everybody looked at the ball. Then at me.",
+   "gap": 0.2
+  },
+  {
+   "id": "stepped",
+   "who": "N",
+   "text": "I stepped up. And took the deepest breath of my life.",
+   "gap": 0.1
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost. Almost. Almost.",
+   "gap": 0.12
+  },
+  {
+   "id": "bighuss",
+   "who": "S",
+   "text": "Huss!",
+   "huss": 1,
+   "gap": 0.25
+  },
+  {
+   "id": "dropped",
+   "who": "N",
+   "text": "The big ball dropped. The fireworks went off. And then, it started snowing."
+  },
+  {
+   "id": "needed",
+   "who": "N",
+   "text": "Turns out my resolution came true. It just needed a year.",
+   "gap": 0.2
+  },
+  {
+   "id": "july",
+   "who": "N",
+   "text": "Now it’s July. Every street in town is melting.",
+   "gap": 0.3
+  },
+  {
+   "id": "except3",
+   "who": "N",
+   "text": "Except mine."
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

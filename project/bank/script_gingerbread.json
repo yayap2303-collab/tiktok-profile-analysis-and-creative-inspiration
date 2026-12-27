@@ -1,0 +1,161 @@
+{
+ "title": "In this town, every gingerbread man runs away. Except mine.",
+ "caption": "In this town every gingerbread man runs away… except mine 🍪 #huss #inthistown #gingerbread #christmasbaking #robloxanimation",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every gingerbread man runs away."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "baker",
+   "who": "N",
+   "text": "You see, the baker's gingerbread men run marathons.",
+   "gap": 0.14
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Grandma's run parkour off the cookie jar."
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor's run for office. One of them is the mayor now."
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "My cookie? He walks.",
+   "gap": 0.2
+  },
+  {
+   "id": "mine2",
+   "who": "N",
+   "text": "Slowly. Like he’s got somewhere better to be."
+  },
+  {
+   "id": "race",
+   "who": "N",
+   "text": "And every night, every gingerbread man in town races to the bakery. Except mine.",
+   "gap": 0.2
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro, your cookie is lazy."
+  },
+  {
+   "id": "stares",
+   "who": "N",
+   "text": "He doesn't run. He doesn't jump. He just stares at the oven."
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "So we started training. I run. He watches me run."
+  },
+  {
+   "id": "huss2",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "partying",
+   "who": "N",
+   "text": "While they're out partying, by the way, we're doing laps around the oven."
+  },
+  {
+   "id": "eve",
+   "who": "N",
+   "text": "Then came Christmas Eve.",
+   "gap": 0.3
+  },
+  {
+   "id": "river",
+   "who": "N",
+   "text": "Every gingerbread man in town ran all the way to the frozen river."
+  },
+  {
+   "id": "fox",
+   "who": "N",
+   "text": "Where the fox was waiting. With a napkin."
+  },
+  {
+   "id": "backflip",
+   "who": "N",
+   "text": "Grandma's parkour cookie tried a backflip. Into the river."
+  },
+  {
+   "id": "grandmaq",
+   "who": "M",
+   "text": "Somebody save the cookies!",
+   "gap": 0.08
+  },
+  {
+   "id": "walked",
+   "who": "N",
+   "text": "That’s when mine walked up. Slowly.",
+   "gap": 0.4
+  },
+  {
+   "id": "quiet",
+   "who": "N",
+   "text": "Everybody went quiet."
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "He looked at the fox. And took the deepest breath a cookie ever took."
+  },
+  {
+   "id": "bighuss",
+   "who": "S",
+   "text": "Huss!",
+   "huss": 1,
+   "gap": 0.6
+  },
+  {
+   "id": "ran",
+   "who": "N",
+   "text": "The fox ran. For the first time in his life."
+  },
+  {
+   "id": "turns",
+   "who": "N",
+   "text": "Turns out, he never ran because he never had to."
+  },
+  {
+   "id": "july",
+   "who": "N",
+   "text": "Now, it’s July.",
+   "speed": 0.98,
+   "gap": 0.5
+  },
+  {
+   "id": "stale",
+   "who": "N",
+   "text": "Every gingerbread man in town is stale. Except mine.",
+   "gap": 0.12
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

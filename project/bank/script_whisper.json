@@ -1,0 +1,316 @@
+{
+ "title": "In this town, the LOUDER you yell, the STRONGER you are… I can only whisper 🤫😭",
+ "caption": "In this town, the LOUDER you yell, the STRONGER you are… I can only whisper 🤫😭 #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #giant #huss",
+ "voices": {
+  "W": {
+   "voice": "af_bella",
+   "speed": 1.0,
+   "rate": 1.06,
+   "gain": 0
+  }
+ },
+ "tail": 1.4,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, the louder you yell, the stronger you are."
+  },
+  {
+   "id": "car",
+   "who": "N",
+   "text": "Yell at any car, and it flies."
+  },
+  {
+   "id": "lily",
+   "who": "N",
+   "text": "My friend Lily yelled at a school bus. It landed in the next town."
+  },
+  {
+   "id": "mom",
+   "who": "N",
+   "text": "When my mom yells..."
+  },
+  {
+   "id": "dinner",
+   "who": "W",
+   "text": "Dinner!",
+   "gap": 0.15
+  },
+  {
+   "id": "kids",
+   "who": "N",
+   "text": "Every kid on the street flies home.",
+   "gap": 0.15
+  },
+  {
+   "id": "gpa",
+   "who": "N",
+   "text": "My grandpa sneezed once. Our house moved two streets over."
+  },
+  {
+   "id": "tank",
+   "who": "N",
+   "text": "And Tank, the loudest kid in school, can yell a tree right out of the ground."
+  },
+  {
+   "id": "name",
+   "who": "N",
+   "text": "My name is Huss.",
+   "gap": 0.3
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "And my power only works... when I whisper."
+  },
+  {
+   "id": "cookie",
+   "who": "N",
+   "text": "I once whispered at a cookie for twenty minutes."
+  },
+  {
+   "id": "inch",
+   "who": "N",
+   "text": "It moved one inch.",
+   "gap": 0.35
+  },
+  {
+   "id": "yell",
+   "who": "N",
+   "text": "When I yell, my voice cracks, and nothing moves."
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "I tried training. Every morning, I yelled at a tiny tree."
+  },
+  {
+   "id": "rock",
+   "who": "N",
+   "text": "It didn't even shake."
+  },
+  {
+   "id": "mouse",
+   "who": "N",
+   "text": "So at school, everyone calls me Mouse."
+  },
+  {
+   "id": "speak",
+   "who": "B",
+   "text": "Speak up, Mouse!",
+   "speed": 0.88
+  },
+  {
+   "id": "but",
+   "who": "N",
+   "text": "But in our town, there's something bigger than all of us.",
+   "gap": 0.3
+  },
+  {
+   "id": "giant",
+   "who": "N",
+   "text": "Up on the mountain sleeps the Giant."
+  },
+  {
+   "id": "years",
+   "who": "N",
+   "text": "He's been asleep for three hundred years."
+  },
+  {
+   "id": "rule",
+   "who": "N",
+   "text": "And we have one rule."
+  },
+  {
+   "id": "never",
+   "who": "N",
+   "text": "Never. Wake. The Giant.",
+   "gap": 0.25
+  },
+  {
+   "id": "last",
+   "who": "N",
+   "text": "The last time he woke up, he sneezed."
+  },
+  {
+   "id": "lake",
+   "who": "N",
+   "text": "That's how we got our lake."
+  },
+  {
+   "id": "morning",
+   "who": "N",
+   "text": "Then one morning, a bird dropped a feather.",
+   "gap": 0.35
+  },
+  {
+   "id": "landed",
+   "who": "N",
+   "text": "It floated down, and landed right on the Giant's nose."
+  },
+  {
+   "id": "twitch",
+   "who": "N",
+   "text": "His nose started twitching."
+  },
+  {
+   "id": "ocean",
+   "who": "N",
+   "text": "If he sneezed, our whole town would fly into the ocean."
+  },
+  {
+   "id": "yellaway",
+   "who": "N",
+   "text": "Everyone wanted to yell the feather away."
+  },
+  {
+   "id": "wake",
+   "who": "N",
+   "text": "But yelling would wake him up."
+  },
+  {
+   "id": "shaking",
+   "who": "N",
+   "text": "Even Tank was shaking."
+  },
+  {
+   "id": "lily2",
+   "who": "N",
+   "text": "Lily tried to sneak up there quietly. Her shoes squeaked."
+  },
+  {
+   "id": "quiet",
+   "who": "N",
+   "text": "We needed someone quiet."
+  },
+  {
+   "id": "really",
+   "who": "N",
+   "text": "Really quiet."
+  },
+  {
+   "id": "looked",
+   "who": "N",
+   "text": "And everyone looked at me.",
+   "gap": 0.2
+  },
+  {
+   "id": "climb",
+   "who": "N",
+   "text": "So I climbed all the way up his beard."
+  },
+  {
+   "id": "nervous",
+   "who": "N",
+   "text": "I've never been so nervous."
+  },
+  {
+   "id": "w1",
+   "who": "N",
+   "text": "Hey, feather... please move.",
+   "fx": "whisper",
+   "gap": 0.3
+  },
+  {
+   "id": "moved",
+   "who": "N",
+   "text": "It moved one inch.",
+   "gap": 0.25
+  },
+  {
+   "id": "w2",
+   "who": "N",
+   "text": "One more inch... please.",
+   "fx": "whisper"
+  },
+  {
+   "id": "meter",
+   "who": "N",
+   "text": "The sneeze meter hit ninety-nine percent."
+  },
+  {
+   "id": "w3",
+   "who": "N",
+   "text": "Please.",
+   "fx": "whisper",
+   "gap": 0.3
+  },
+  {
+   "id": "away",
+   "who": "N",
+   "text": "And the feather floated away.",
+   "gap": 0.35
+  },
+  {
+   "id": "didnt",
+   "who": "N",
+   "text": "The Giant didn't sneeze."
+  },
+  {
+   "id": "cheer",
+   "who": "N",
+   "text": "Everyone was so happy, they cheered."
+  },
+  {
+   "id": "chant",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "woke",
+   "who": "N",
+   "text": "Which woke up the Giant.",
+   "gap": 0.4
+  },
+  {
+   "id": "eye",
+   "who": "N",
+   "text": "He opened one eye.",
+   "gap": 0.45
+  },
+  {
+   "id": "gw",
+   "who": "N",
+   "text": "And he whispered...",
+   "gap": 0.3
+  },
+  {
+   "id": "ghuss",
+   "who": "N",
+   "text": "huss... huss... huss...",
+   "huss": 3,
+   "fx": "giant",
+   "gap": 0.3
+  },
+  {
+   "id": "sleep",
+   "who": "N",
+   "text": "Then he went back to sleep.",
+   "gap": 0.4
+  },
+  {
+   "id": "title",
+   "who": "N",
+   "text": "Now I'm the official Giant Whisperer."
+  },
+  {
+   "id": "teach",
+   "who": "N",
+   "text": "And Tank wants me to teach him how to whisper."
+  },
+  {
+   "id": "likethis",
+   "who": "B",
+   "text": "Like this?!",
+   "gap": 0.2
+  },
+  {
+   "id": "working",
+   "who": "N",
+   "text": "We're still working on it.",
+   "gap": 1.1
+  }
+ ]
+}

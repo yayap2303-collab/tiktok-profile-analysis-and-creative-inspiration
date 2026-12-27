@@ -1,0 +1,193 @@
+{
+ "title": "In this town, everyone has a tiny cloud over their head… mine is a THUNDERSTORM ⛈️",
+ "caption": "In this town, everybody is born with a tiny cloud that shows how they feel… mine is a full-size thunderstorm ⛈️ wait for the dog 🐶🌪️ #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #storytime #plottwist #huss",
+ "voices": {
+  "M": {
+   "voice": "af_bella",
+   "speed": 0.95,
+   "rate": 1.04,
+   "gain": 1
+  }
+ },
+ "tail": 1.8,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, everybody is born with a tiny cloud over their head."
+  },
+  {
+   "id": "feel",
+   "who": "N",
+   "text": "It shows exactly how you feel."
+  },
+  {
+   "id": "happy",
+   "who": "N",
+   "text": "Happy? Sunshine."
+  },
+  {
+   "id": "sad",
+   "who": "N",
+   "text": "Sad? A little drizzle."
+  },
+  {
+   "id": "love",
+   "who": "N",
+   "text": "In love? It snows tiny hearts."
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "When Patrick sees broccoli, his cloud cries."
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "And when the mayor lies, his cloud laughs at him."
+  },
+  {
+   "id": "except",
+   "who": "N",
+   "text": "Every cloud in town is tiny and cute... except mine.",
+   "gap": 0.3
+  },
+  {
+   "id": "me",
+   "who": "N",
+   "text": "My name is Huss, and my cloud is a thunderstorm."
+  },
+  {
+   "id": "late",
+   "who": "N",
+   "text": "When I'm late, it blows me to school."
+  },
+  {
+   "id": "photo",
+   "who": "N",
+   "text": "On picture day, it zapped the photographer."
+  },
+  {
+   "id": "nobody",
+   "who": "N",
+   "text": "Nobody sits next to me on the bus."
+  },
+  {
+   "id": "dog",
+   "who": "N",
+   "text": "Not even my dog."
+  },
+  {
+   "id": "tried",
+   "who": "N",
+   "text": "I tried everything to make it smaller."
+  },
+  {
+   "id": "yoga",
+   "who": "N",
+   "text": "Yoga."
+  },
+  {
+   "id": "umbrella",
+   "who": "N",
+   "text": "A giant umbrella."
+  },
+  {
+   "id": "blower",
+   "who": "N",
+   "text": "A leaf blower."
+  },
+  {
+   "id": "summer",
+   "who": "N",
+   "text": "Then came the hottest summer in a hundred years.",
+   "gap": 0.3
+  },
+  {
+   "id": "dry",
+   "who": "N",
+   "text": "The grass died. The lake dried up. The fish moved out."
+  },
+  {
+   "id": "gone",
+   "who": "N",
+   "text": "Every cloud in town disappeared..."
+  },
+  {
+   "id": "except2",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.2
+  },
+  {
+   "id": "begged",
+   "who": "N",
+   "text": "So the whole town begged me. Please... be sad."
+  },
+  {
+   "id": "think",
+   "who": "N",
+   "text": "I thought about homework. Socks for Christmas. A dog with no friends."
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost, almost, almost"
+  },
+  {
+   "id": "drop",
+   "who": "N",
+   "text": "One drop. That's it.",
+   "gap": 0.3
+  },
+  {
+   "id": "mom",
+   "who": "N",
+   "text": "Then my mom walked in."
+  },
+  {
+   "id": "grounded",
+   "who": "M",
+   "text": "Huss. You're grounded. For a month.",
+   "gap": 0.3
+  },
+  {
+   "id": "boom",
+   "who": "N",
+   "text": "And the sky exploded."
+  },
+  {
+   "id": "back",
+   "who": "N",
+   "text": "The lake filled up. The grass came back. The fish came home."
+  },
+  {
+   "id": "chant",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3,
+   "gap": 0.3
+  },
+  {
+   "id": "weather",
+   "who": "N",
+   "text": "Now I'm the town's official weatherman."
+  },
+  {
+   "id": "movies",
+   "who": "N",
+   "text": "Every morning, they make me watch sad movies."
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "And yesterday, my dog got his own cloud.",
+   "gap": 0.3
+  },
+  {
+   "id": "tornado",
+   "who": "N",
+   "text": "A tornado."
+  }
+ ]
+}

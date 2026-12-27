@@ -1,0 +1,406 @@
+{
+ "title": "In this town, everyone gets their own CLOUD… mine only RAINS 🌧️😭",
+ "caption": "In this town, everyone gets their own CLOUD… mine only RAINS 🌧️😭 (Part 1) #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #plottwist #huss",
+ "voices": {
+  "L": {
+   "voice": "af_nicole",
+   "speed": 0.9,
+   "rate": 1.05,
+   "gain": 2
+  }
+ },
+ "tail": 1.4,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, everyone gets their own cloud.",
+   "gap": 0.1
+  },
+  {
+   "id": "pick",
+   "who": "N",
+   "text": "On your tenth birthday, one floats down from the sky and picks you.",
+   "gap": 0.12
+  },
+  {
+   "id": "forever",
+   "who": "N",
+   "text": "And it follows you. Forever.",
+   "gap": 0.1
+  },
+  {
+   "id": "rule1",
+   "who": "N",
+   "text": "Pet clouds never rain.",
+   "gap": 0.3
+  },
+  {
+   "id": "rule2",
+   "who": "N",
+   "text": "They don't thunder.",
+   "gap": 0.1
+  },
+  {
+   "id": "rule3",
+   "who": "N",
+   "text": "They just float there and look cute.",
+   "gap": 0.1
+  },
+  {
+   "id": "maya",
+   "who": "N",
+   "text": "Maya's cloud is shaped like a unicorn.",
+   "gap": 0.25
+  },
+  {
+   "id": "ride",
+   "who": "N",
+   "text": "It flies her to school.",
+   "gap": 0.08
+  },
+  {
+   "id": "theo",
+   "who": "N",
+   "text": "Theo's cloud can do backflips.",
+   "gap": 0.2
+  },
+  {
+   "id": "fans",
+   "who": "N",
+   "text": "He has two million followers.",
+   "gap": 0.08
+  },
+  {
+   "id": "gma",
+   "who": "N",
+   "text": "My grandma's cloud knits sweaters.",
+   "gap": 0.25
+  },
+  {
+   "id": "itself",
+   "who": "N",
+   "text": "Out of itself.",
+   "gap": 0.15
+  },
+  {
+   "id": "small",
+   "who": "N",
+   "text": "It's getting very small.",
+   "gap": 0.2
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "And the mayor's cloud is made of pure gold.",
+   "gap": 0.25
+  },
+  {
+   "id": "coins",
+   "who": "N",
+   "text": "Every Friday, it rains money.",
+   "gap": 0.1
+  },
+  {
+   "id": "ask",
+   "who": "N",
+   "text": "Don't ask me how.",
+   "gap": 0.1
+  },
+  {
+   "id": "name",
+   "who": "N",
+   "text": "My name is Huss.",
+   "gap": 0.35
+  },
+  {
+   "id": "mybday",
+   "who": "N",
+   "text": "On my tenth birthday, a cloud came down for me too.",
+   "gap": 0.1
+  },
+  {
+   "id": "tiny",
+   "who": "N",
+   "text": "It was tiny. And grey.",
+   "gap": 0.12
+  },
+  {
+   "id": "rains",
+   "who": "N",
+   "text": "And it rained.",
+   "gap": 0.25
+  },
+  {
+   "id": "only",
+   "who": "N",
+   "text": "Only on me.",
+   "gap": 0.2
+  },
+  {
+   "id": "every",
+   "who": "N",
+   "text": "Every single day.",
+   "gap": 0.12
+  },
+  {
+   "id": "photo",
+   "who": "N",
+   "text": "It rained on my school photo.",
+   "gap": 0.25
+  },
+  {
+   "id": "lib",
+   "who": "N",
+   "text": "It thundered in the library.",
+   "gap": 0.15
+  },
+  {
+   "id": "shush",
+   "who": "L",
+   "text": "Quiet, please!",
+   "gap": 0.2
+  },
+  {
+   "id": "soup",
+   "who": "N",
+   "text": "At lunch, it kept refilling my soup.",
+   "gap": 0.25
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Look at Huss! He brought his own weather!",
+   "gap": 0.2
+  },
+  {
+   "id": "laughed",
+   "who": "N",
+   "text": "Everyone laughed.",
+   "gap": 0.15
+  },
+  {
+   "id": "puddle",
+   "who": "N",
+   "text": "They called me Puddle.",
+   "gap": 0.15
+  },
+  {
+   "id": "bath",
+   "who": "N",
+   "text": "At home, I had to sleep in the bathtub.",
+   "gap": 0.3
+  },
+  {
+   "id": "umb",
+   "who": "N",
+   "text": "I tried an umbrella.",
+   "gap": 0.3
+  },
+  {
+   "id": "side",
+   "who": "N",
+   "text": "It rained sideways.",
+   "gap": 0.15
+  },
+  {
+   "id": "ran",
+   "who": "N",
+   "text": "I tried running away.",
+   "gap": 0.25
+  },
+  {
+   "id": "fast",
+   "who": "N",
+   "text": "Clouds are faster than you think.",
+   "gap": 0.1
+  },
+  {
+   "id": "named",
+   "who": "N",
+   "text": "So I gave up and named him Drizzle.",
+   "gap": 0.3
+  },
+  {
+   "id": "heat",
+   "who": "N",
+   "text": "Then came the heat wave.",
+   "gap": 0.45
+  },
+  {
+   "id": "deg",
+   "who": "N",
+   "text": "A hundred and twenty degrees.",
+   "gap": 0.15
+  },
+  {
+   "id": "eggs",
+   "who": "N",
+   "text": "It got so hot, the sidewalk was frying eggs.",
+   "gap": 0.15
+  },
+  {
+   "id": "truck",
+   "who": "N",
+   "text": "The ice cream truck melted.",
+   "gap": 0.15
+  },
+  {
+   "id": "truck2",
+   "who": "N",
+   "text": "The whole truck.",
+   "gap": 0.15
+  },
+  {
+   "id": "pony",
+   "who": "N",
+   "text": "Maya's unicorn shrank into a pony.",
+   "gap": 0.3
+  },
+  {
+   "id": "flip",
+   "who": "N",
+   "text": "Theo's cloud did one last backflip...",
+   "gap": 0.25
+  },
+  {
+   "id": "gone",
+   "who": "N",
+   "text": "and evaporated.",
+   "gap": 0.25
+  },
+  {
+   "id": "sweater",
+   "who": "N",
+   "text": "Grandma finally finished her sweater.",
+   "gap": 0.3
+  },
+  {
+   "id": "dry",
+   "who": "N",
+   "text": "Every cloud in town dried up.",
+   "gap": 0.3
+  },
+  {
+   "id": "except",
+   "who": "N",
+   "text": "Except one.",
+   "gap": 0.35
+  },
+  {
+   "id": "cool",
+   "who": "N",
+   "text": "Suddenly, I was the coolest kid in town.",
+   "gap": 0.75
+  },
+  {
+   "id": "lit",
+   "who": "N",
+   "text": "Literally.",
+   "gap": 0.12
+  },
+  {
+   "id": "line",
+   "who": "N",
+   "text": "Kids lined up around the block.",
+   "gap": 0.2
+  },
+  {
+   "id": "million",
+   "who": "N",
+   "text": "Even the mayor offered me a million dollars.",
+   "gap": 0.2
+  },
+  {
+   "id": "chant",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "gap": 0.15,
+   "huss": 3
+  },
+  {
+   "id": "beg",
+   "who": "B",
+   "text": "Can I... stand under there?",
+   "gap": 0.3
+  },
+  {
+   "id": "own",
+   "who": "N",
+   "text": "Bring your own weather.",
+   "gap": 0.25
+  },
+  {
+   "id": "anyway",
+   "who": "N",
+   "text": "But Drizzle rained on him anyway.",
+   "gap": 0.35
+  },
+  {
+   "id": "nicer",
+   "who": "N",
+   "text": "Drizzle is nicer than me.",
+   "gap": 0.12
+  },
+  {
+   "id": "night",
+   "who": "N",
+   "text": "That night, Drizzle started flashing.",
+   "gap": 0.45
+  },
+  {
+   "id": "hill",
+   "who": "N",
+   "text": "Over the hill, there was a cloud made of lightning.",
+   "gap": 0.15
+  },
+  {
+   "id": "love",
+   "who": "N",
+   "text": "It was love at first lightning.",
+   "gap": 0.2
+  },
+  {
+   "id": "babies",
+   "who": "N",
+   "text": "The next morning, they had a hundred babies.",
+   "gap": 0.35
+  },
+  {
+   "id": "now",
+   "who": "N",
+   "text": "Now everyone in town has a rain cloud.",
+   "gap": 0.2
+  },
+  {
+   "id": "exme",
+   "who": "N",
+   "text": "Everyone except me.",
+   "gap": 0.2
+  },
+  {
+   "id": "moved",
+   "who": "N",
+   "text": "Drizzle moved in with his family.",
+   "gap": 0.25
+  },
+  {
+   "id": "new",
+   "who": "N",
+   "text": "And this morning, something new floated down for me.",
+   "gap": 0.3
+  },
+  {
+   "id": "sun",
+   "who": "N",
+   "text": "It's a sun.",
+   "gap": 0.45
+  },
+  {
+   "id": "bigger",
+   "who": "N",
+   "text": "And every day, it gets a little bigger.",
+   "gap": 0.35
+  }
+ ]
+}

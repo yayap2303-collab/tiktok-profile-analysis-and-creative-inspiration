@@ -1,0 +1,245 @@
+{
+ "title": "In this town, the SUN takes one day off a year… and this year it picked me ☀️😳",
+ "caption": "In this town, the sun takes ONE day off every year… and somebody has to replace it ☀️ this year it picked me 😳 (if it's cloudy tomorrow, comment something happy) #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #plottwist #huss",
+ "voices": {
+  "S": {
+   "fish": "b0f79e4bac084142a2ca8266bd959ae5",
+   "rate": 0.97,
+   "f0": 125
+  },
+  "A": {
+   "fish": "ee2fa25a56364be9a80d0028eecc6ea4",
+   "rate": 0.97,
+   "f0": 230
+  }
+ },
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, the sun takes one day off every year, and somebody has to replace it.",
+   "tone": "excited storyteller"
+  },
+  {
+   "id": "lisa",
+   "who": "N",
+   "text": "Last year it was Lisa.",
+   "tone": "telling a secret"
+  },
+  {
+   "id": "glow",
+   "who": "N",
+   "text": "She still glows a little when she's happy.",
+   "tone": "amused"
+  },
+  {
+   "id": "picked",
+   "who": "N",
+   "text": "This year, the sun picked me.",
+   "gap": 0.3,
+   "tone": "nervous, excited"
+  },
+  {
+   "id": "sun1",
+   "who": "S",
+   "text": "You, little guy! You look bright!",
+   "tone": "loud, friendly, laid back"
+  },
+  {
+   "id": "dee",
+   "who": "N",
+   "text": "I'm not bright. I got a D in math.",
+   "tone": "embarrassed"
+  },
+  {
+   "id": "sun2",
+   "who": "S",
+   "text": "Not smart bright. Light bright!",
+   "tone": "laughing, loud"
+  },
+  {
+   "id": "left",
+   "who": "N",
+   "text": "Then he put on sunglasses, grabbed a beach chair, and left.",
+   "tone": "amazed"
+  },
+  {
+   "id": "float",
+   "who": "N",
+   "text": "And I floated up into the sky.",
+   "gap": 0.25,
+   "tone": "amazed"
+  },
+  {
+   "id": "rule",
+   "who": "N",
+   "text": "Rule number one. You only glow when you're happy.",
+   "tone": "teaching, confident"
+  },
+  {
+   "id": "rule2",
+   "who": "N",
+   "text": "Rule number two. Don't look down.",
+   "tone": "warning"
+  },
+  {
+   "id": "looked",
+   "who": "N",
+   "text": "I looked down.",
+   "tone": "terrified"
+  },
+  {
+   "id": "pizza",
+   "who": "N",
+   "text": "So I thought about pizza.",
+   "tone": "calming down, happy"
+  },
+  {
+   "id": "puppies",
+   "who": "N",
+   "text": "Puppies.",
+   "tone": "very happy"
+  },
+  {
+   "id": "noschool",
+   "who": "N",
+   "text": "No school tomorrow!",
+   "tone": "ecstatic, shouting"
+  },
+  {
+   "id": "tan",
+   "who": "N",
+   "text": "The whole town got a tan.",
+   "tone": "proud"
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Even Grandma.",
+   "tone": "amused"
+  },
+  {
+   "id": "then",
+   "who": "N",
+   "text": "Then I remembered.",
+   "gap": 0.3,
+   "tone": "worried"
+  },
+  {
+   "id": "test",
+   "who": "N",
+   "text": "We have a math test on Monday.",
+   "tone": "horrified"
+  },
+  {
+   "id": "dark",
+   "who": "N",
+   "text": "And the whole town went dark.",
+   "gap": 0.2,
+   "tone": "scared, whispering"
+  },
+  {
+   "id": "scream",
+   "who": "N",
+   "text": "Somebody screamed.",
+   "gap": 0.3,
+   "tone": "tense, whispering"
+  },
+  {
+   "id": "me",
+   "who": "N",
+   "text": "It was me.",
+   "tone": "deadpan, embarrassed"
+  },
+  {
+   "id": "tried",
+   "who": "N",
+   "text": "I tried to be happy again.",
+   "gap": 0.5,
+   "tone": "determined"
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost, almost, almost"
+  },
+  {
+   "id": "nothing",
+   "who": "N",
+   "text": "Nothing.",
+   "gap": 0.3,
+   "tone": "disappointed"
+  },
+  {
+   "id": "mom",
+   "who": "N",
+   "text": "Then my mom yelled from the ground.",
+   "tone": "surprised"
+  },
+  {
+   "id": "proud",
+   "who": "A",
+   "text": "That's my boy! I'm so proud of you!",
+   "tone": "proud mother, shouting from far away"
+  },
+  {
+   "id": "bright",
+   "who": "N",
+   "text": "I glowed so bright, I melted the ice cream truck.",
+   "tone": "ecstatic"
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "Sorry, Patrick."
+  },
+  {
+   "id": "sunset",
+   "who": "N",
+   "text": "At sunset, the real sun came back.",
+   "gap": 0.3,
+   "tone": "relieved"
+  },
+  {
+   "id": "sun3",
+   "who": "S",
+   "text": "Everybody loves you, kid.",
+   "tone": "warm, friendly"
+  },
+  {
+   "id": "much",
+   "who": "N",
+   "text": "A little too much.",
+   "tone": "worried"
+  },
+  {
+   "id": "vote",
+   "who": "N",
+   "text": "The town voted.",
+   "tone": "serious"
+  },
+  {
+   "id": "job",
+   "who": "N",
+   "text": "Now I'm the sun. Full time.",
+   "tone": "deadpan"
+  },
+  {
+   "id": "sunjob",
+   "who": "N",
+   "text": "And the real sun? He sells ice cream for Patrick now.",
+   "tone": "amused"
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "So if it's cloudy tomorrow, just comment something happy.",
+   "gap": 0.35,
+   "tone": "friendly, asking a favor"
+  }
+ ],
+ "engine": "fish",
+ "takes": 3,
+ "fit": "build/sun/timeline.json"
+}

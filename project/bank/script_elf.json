@@ -1,0 +1,166 @@
+{
+ "title": "In this town, every house has a Christmas elf. Except mine.",
+ "caption": "In this town every elf works all year… except mine 🧝 #huss #inthistown #elf #christmas #robloxanimation #robloxstory",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every house has a Christmas elf who never stops working."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "baker",
+   "who": "N",
+   "text": "The baker's elf frosts a thousand cookies a minute. The baker just eats them.",
+   "gap": 0.12
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Grandma's elf shovels her driveway. And the whole street. And the next town."
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor's elf polishes his hat. Forty times a day.",
+   "gap": 0.12
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "Patrick? His elf built him a robot. It does his homework.",
+   "gap": 0.12
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "Ours is called Doug. Doug sleeps.",
+   "gap": 0.15
+  },
+  {
+   "id": "allday",
+   "who": "N",
+   "text": "All day. Every day.",
+   "gap": 0.1
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro, he's just a pillow with ears.",
+   "gap": 0.15
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "So every morning, I tried to wake him up. Alarm clocks. Pots and pans. A trumpet.",
+   "gap": 0.12
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost. Almost. Almost.",
+   "gap": 0.12
+  },
+  {
+   "id": "eve",
+   "who": "N",
+   "text": "Then came Christmas Eve.",
+   "gap": 0.15
+  },
+  {
+   "id": "asleep",
+   "who": "N",
+   "text": "Every elf in town worked so hard, they all fell asleep. At once.",
+   "gap": 0.1
+  },
+  {
+   "id": "presents",
+   "who": "N",
+   "text": "Not one present was wrapped. And Santa was one hour away.",
+   "gap": 0.12
+  },
+  {
+   "id": "mayorq",
+   "who": "M",
+   "text": "Somebody do something!",
+   "gap": 0.12
+  },
+  {
+   "id": "looked",
+   "who": "N",
+   "text": "Everybody looked at Doug.",
+   "gap": 0.12
+  },
+  {
+   "id": "only",
+   "who": "N",
+   "text": "The only elf in town who wasn't tired.",
+   "gap": 0.1
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "I took the deepest breath of my life.",
+   "gap": 0.12
+  },
+  {
+   "id": "bighuss",
+   "who": "S",
+   "text": "Huss!",
+   "gap": 0.25,
+   "huss": 1
+  },
+  {
+   "id": "woke",
+   "who": "N",
+   "text": "Doug opened one eye. Then the other.",
+   "gap": 0.15
+  },
+  {
+   "id": "zoom",
+   "who": "N",
+   "text": "He wrapped every present in town. In ten seconds.",
+   "gap": 0.1
+  },
+  {
+   "id": "turns",
+   "who": "N",
+   "text": "Turns out, Doug wasn't lazy. He was saving his energy. For one night.",
+   "gap": 0.2
+  },
+  {
+   "id": "now",
+   "who": "N",
+   "text": "Now every elf in town sleeps all year.",
+   "gap": 0.15
+  },
+  {
+   "id": "except3",
+   "who": "N",
+   "text": "Except mine."
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "He trains with me now.",
+   "gap": 0.1
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

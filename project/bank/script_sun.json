@@ -1,0 +1,216 @@
+{
+ "title": "In this town, the SUN takes one day off a year… and this year it picked me ☀️😳",
+ "caption": "In this town, the sun takes ONE day off every year… and somebody has to replace it ☀️ this year it picked me 😳 (if it's cloudy tomorrow, comment something happy) #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #plottwist #huss",
+ "voices": {
+  "S": {
+   "voice": "am_michael",
+   "speed": 0.95,
+   "rate": 0.94,
+   "gain": 0
+  },
+  "A": {
+   "voice": "af_bella",
+   "speed": 1.08,
+   "rate": 1.08,
+   "gain": 0
+  },
+  "K": {
+   "voice": "af_sky",
+   "speed": 1.05,
+   "rate": 1.25,
+   "gain": 0
+  }
+ },
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, the sun takes one day off every year, and somebody has to replace it."
+  },
+  {
+   "id": "lisa",
+   "who": "N",
+   "text": "Last year it was Lisa."
+  },
+  {
+   "id": "glow",
+   "who": "N",
+   "text": "She still glows a little when she's happy."
+  },
+  {
+   "id": "picked",
+   "who": "N",
+   "text": "This year, the sun picked me.",
+   "gap": 0.3
+  },
+  {
+   "id": "sun1",
+   "who": "S",
+   "text": "You, little guy! You look bright!"
+  },
+  {
+   "id": "dee",
+   "who": "N",
+   "text": "I'm not bright. I got a D in math."
+  },
+  {
+   "id": "sun2",
+   "who": "S",
+   "text": "Not smart bright. Light bright!"
+  },
+  {
+   "id": "left",
+   "who": "N",
+   "text": "Then he put on sunglasses, grabbed a beach chair, and left."
+  },
+  {
+   "id": "float",
+   "who": "N",
+   "text": "And I floated up into the sky.",
+   "gap": 0.25
+  },
+  {
+   "id": "rule",
+   "who": "N",
+   "text": "Rule number one. You only glow when you're happy."
+  },
+  {
+   "id": "rule2",
+   "who": "N",
+   "text": "Rule number two. Don't look down."
+  },
+  {
+   "id": "looked",
+   "who": "N",
+   "text": "I looked down."
+  },
+  {
+   "id": "pizza",
+   "who": "N",
+   "text": "So I thought about pizza."
+  },
+  {
+   "id": "puppies",
+   "who": "N",
+   "text": "Puppies."
+  },
+  {
+   "id": "noschool",
+   "who": "N",
+   "text": "No school tomorrow!"
+  },
+  {
+   "id": "tan",
+   "who": "N",
+   "text": "The whole town got a tan."
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Even Grandma."
+  },
+  {
+   "id": "then",
+   "who": "N",
+   "text": "Then I remembered.",
+   "gap": 0.3
+  },
+  {
+   "id": "test",
+   "who": "N",
+   "text": "We have a math test on Monday."
+  },
+  {
+   "id": "dark",
+   "who": "N",
+   "text": "And the whole town went dark.",
+   "gap": 0.2
+  },
+  {
+   "id": "scream",
+   "who": "N",
+   "text": "Somebody screamed.",
+   "gap": 0.3
+  },
+  {
+   "id": "me",
+   "who": "N",
+   "text": "It was me."
+  },
+  {
+   "id": "tried",
+   "who": "N",
+   "text": "I tried to be happy again.",
+   "gap": 0.5
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost, almost, almost"
+  },
+  {
+   "id": "nothing",
+   "who": "N",
+   "text": "Nothing.",
+   "gap": 0.3
+  },
+  {
+   "id": "mom",
+   "who": "N",
+   "text": "Then my mom yelled from the ground."
+  },
+  {
+   "id": "proud",
+   "who": "A",
+   "text": "That's my boy! I'm so proud of you!"
+  },
+  {
+   "id": "bright",
+   "who": "N",
+   "text": "I glowed so bright, I melted the ice cream truck."
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "Sorry, Patrick."
+  },
+  {
+   "id": "sunset",
+   "who": "N",
+   "text": "At sunset, the real sun came back.",
+   "gap": 0.3
+  },
+  {
+   "id": "sun3",
+   "who": "S",
+   "text": "Everybody loves you, kid."
+  },
+  {
+   "id": "much",
+   "who": "N",
+   "text": "A little too much."
+  },
+  {
+   "id": "vote",
+   "who": "N",
+   "text": "The town voted."
+  },
+  {
+   "id": "job",
+   "who": "N",
+   "text": "Now I'm the sun. Full time."
+  },
+  {
+   "id": "sunjob",
+   "who": "N",
+   "text": "And the real sun? He sells ice cream for Patrick now."
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "So if it's cloudy tomorrow, just comment something happy.",
+   "gap": 0.35
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+HUSS TOWN - COPY-PASTE SCRIPTS
+==============================
+
+Each file below is one script. The file name tells you where it goes
+and what kind of object to insert (Folder, ModuleScript, Script or
+LocalScript). Names must match exactly, including upper/lower case.
+
+When you're done, the Explorer looks like this:
+
+ReplicatedStorage
+  HussCutscene            (Folder)
+    Actors                (ModuleScript)
+    CameraRig             (ModuleScript)
+    Cast                  (ModuleScript)
+    Config                (ModuleScript)   <- your settings
+    Director              (ModuleScript)
+    Props                 (ModuleScript)
+    Sfx                   (ModuleScript)
+    TownBuilder           (ModuleScript)
+    UI                    (ModuleScript)
+    Timelines             (Folder)
+      Part1               (ModuleScript)
+      Part2               (ModuleScript)
+ServerScriptService
+  HussServer              (Script)
+StarterPlayer
+  StarterPlayerScripts
+    HussClient            (LocalScript)
+
+HOW TO
+1. Roblox Studio > New > Baseplate. Open Explorer and Properties
+   (View tab).
+2. Hover over ReplicatedStorage, click the small (+), insert a Folder
+   and rename it HussCutscene.
+3. Inside HussCutscene insert a ModuleScript for each of files 01-09
+   (Config, Actors, CameraRig, Cast, Director, Props, Sfx, TownBuilder,
+   UI).
+4. Inside HussCutscene insert a Folder named Timelines. Inside it,
+   insert ModuleScripts Part1 and Part2 (files 10 and 11).
+5. ServerScriptService: insert a Script named HussServer (file 12).
+6. StarterPlayer > StarterPlayerScripts: insert a LocalScript named
+   HussClient (file 13).
+7. For every script: open the file here, select all and copy. Then
+   double-click the script in Studio, press Ctrl+A (Mac: Cmd+A) and
+   paste.
+8. Optional: Lighting > Properties > Technology = Future (nicer night).
+9. File > Save to File. Press Play (F5), wait until "Loading the
+   actors..." disappears, click into the game view, press P.
+
+Keys: P = play, R = reset, 1-9 = switch to Part1..Part9.
+The full guide is README.md, one folder up.
+
+FILES
+  01 ReplicatedStorage - HussCutscene - Config (ModuleScript).txt
+  02 ReplicatedStorage - HussCutscene - Actors (ModuleScript).txt
+  03 ReplicatedStorage - HussCutscene - CameraRig (ModuleScript).txt
+  04 ReplicatedStorage - HussCutscene - Cast (ModuleScript).txt
+  05 ReplicatedStorage - HussCutscene - Director (ModuleScript).txt
+  06 ReplicatedStorage - HussCutscene - Props (ModuleScript).txt
+  07 ReplicatedStorage - HussCutscene - Sfx (ModuleScript).txt
+  08 ReplicatedStorage - HussCutscene - TownBuilder (ModuleScript).txt
+  09 ReplicatedStorage - HussCutscene - UI (ModuleScript).txt
+  10 ReplicatedStorage - HussCutscene - Timelines - Part1 (ModuleScript).txt
+  11 ReplicatedStorage - HussCutscene - Timelines - Part2 (ModuleScript).txt
+  12 ServerScriptService - HussServer (Script).txt
+  13 StarterPlayer - StarterPlayerScripts - HussClient (LocalScript).txt

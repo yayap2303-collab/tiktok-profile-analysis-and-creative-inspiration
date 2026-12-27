@@ -1,0 +1,156 @@
+{
+ "title": "In this town, every hot cocoa is steaming hot. Except mine.",
+ "caption": "In this town every hot cocoa is steaming hot… except mine 🧊☕ #huss #inthistown #hotcocoa #christmas #robloxanimation #robloxstory",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every hot cocoa is steaming hot."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "baker",
+   "who": "N",
+   "text": "The baker's cocoa is so hot, the snow melts wherever he walks.",
+   "gap": 0.12
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Grandma puts exactly one thousand marshmallows in hers.",
+   "gap": 0.12
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor drinks his from a golden mug.",
+   "gap": 0.12
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "Patrick? His cocoa is literally on fire.",
+   "gap": 0.12
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "Mine is frozen solid.",
+   "gap": 0.15
+  },
+  {
+   "id": "name",
+   "who": "N",
+   "text": "His name is Chilly.",
+   "gap": 0.1
+  },
+  {
+   "id": "cold",
+   "who": "N",
+   "text": "He doesn't steam. He doesn't melt. He just sits there, being cold.",
+   "gap": 0.1
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro, your cocoa is a popsicle.",
+   "gap": 0.15,
+   "speed": 0.98
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "So I tried everything. I put him in the microwave. The microwave froze. I put him next to the fireplace. The fireplace froze.",
+   "gap": 0.12
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost. Almost. Almost.",
+   "gap": 0.12
+  },
+  {
+   "id": "fest",
+   "who": "N",
+   "text": "Then came the Winter Festival. The warmest day in a hundred years.",
+   "gap": 0.15
+  },
+  {
+   "id": "melt",
+   "who": "N",
+   "text": "The ice rink melted into a swimming pool.",
+   "gap": 0.1
+  },
+  {
+   "id": "mayorq",
+   "who": "M",
+   "text": "The festival is cancelled!",
+   "gap": 0.12
+  },
+  {
+   "id": "looked",
+   "who": "N",
+   "text": "Everybody looked at Chilly. He was still frozen solid.",
+   "gap": 0.12
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "I took the deepest breath of my life.",
+   "gap": 0.12
+  },
+  {
+   "id": "bighuss",
+   "who": "S",
+   "text": "Huss!",
+   "gap": 0.25,
+   "huss": 1
+  },
+  {
+   "id": "blast",
+   "who": "N",
+   "text": "I blew on Chilly so hard, a giant wave of frost shot out of the mug.",
+   "gap": 0.15
+  },
+  {
+   "id": "froze",
+   "who": "N",
+   "text": "The whole rink froze in one second. The festival was saved.",
+   "gap": 0.12
+  },
+  {
+   "id": "now",
+   "who": "N",
+   "text": "Now every cocoa in town is steaming hot.",
+   "gap": 0.15
+  },
+  {
+   "id": "except3",
+   "who": "N",
+   "text": "Except mine."
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "Mine runs the ice rink.",
+   "gap": 0.1
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

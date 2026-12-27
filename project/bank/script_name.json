@@ -1,0 +1,241 @@
+{
+ "title": "In this town, every time someone says your NAME, you grow… nobody says mine 😭📏",
+ "caption": "In this town, every time someone says your NAME, you grow an inch… nobody ever says mine 😭📏 (whatever you do, don't say it in the comments) #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #plottwist #huss",
+ "voices": {
+  "A": {
+   "voice": "af_bella",
+   "speed": 1.05,
+   "rate": 1.06,
+   "gain": 0
+  },
+  "G": {
+   "voice": "am_eric",
+   "speed": 1.05,
+   "rate": 1.0,
+   "gain": 0
+  },
+  "L": {
+   "voice": "af_sarah",
+   "speed": 1.1,
+   "rate": 1.08,
+   "gain": 0
+  },
+  "T": {
+   "voice": "am_adam",
+   "speed": 0.98,
+   "rate": 1.0,
+   "gain": 0
+  },
+  "B": {
+   "voice": "am_puck",
+   "speed": 0.95,
+   "rate": 1.17,
+   "gain": 0
+  },
+  "K": {
+   "voice": "af_sky",
+   "speed": 1.0,
+   "rate": 1.3,
+   "gain": 0
+  }
+ },
+ "tail": 2.2,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every time someone says your name, you grow one inch."
+  },
+  {
+   "id": "max",
+   "who": "A",
+   "text": "Max! Dinner!"
+  },
+  {
+   "id": "every",
+   "who": "N",
+   "text": "One inch. Every time."
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "That's why our mayor is fifty feet tall."
+  },
+  {
+   "id": "complain",
+   "who": "N",
+   "text": "Everybody complains about him."
+  },
+  {
+   "id": "bob",
+   "who": "G",
+   "text": "Bob! Fix the potholes, Bob!"
+  },
+  {
+   "id": "steve",
+   "who": "N",
+   "text": "Our neighbor's dog is named Steve."
+  },
+  {
+   "id": "drop",
+   "who": "L",
+   "text": "Steve! Drop the car! Steve!"
+  },
+  {
+   "id": "name",
+   "who": "N",
+   "text": "My name is Huss.",
+   "gap": 0.3
+  },
+  {
+   "id": "never",
+   "who": "N",
+   "text": "Nobody ever says it."
+  },
+  {
+   "id": "mom",
+   "who": "N",
+   "text": "My mom calls me Buddy."
+  },
+  {
+   "id": "short",
+   "who": "N",
+   "text": "So I'm the shortest kid in town."
+  },
+  {
+   "id": "feet",
+   "who": "N",
+   "text": "Three feet. One inch."
+  },
+  {
+   "id": "teacher",
+   "who": "T",
+   "text": "You! In the back! Stand up!"
+  },
+  {
+   "id": "standing",
+   "who": "N",
+   "text": "I was standing.",
+   "gap": 0.35
+  },
+  {
+   "id": "gran",
+   "who": "N",
+   "text": "Grandma calls me Sweetie."
+  },
+  {
+   "id": "kids",
+   "who": "N",
+   "text": "The kids call me Shorty."
+  },
+  {
+   "id": "shorty",
+   "who": "B",
+   "text": "Shorty! Shorty!"
+  },
+  {
+   "id": "nick",
+   "who": "N",
+   "text": "And nicknames don't count."
+  },
+  {
+   "id": "plan",
+   "who": "N",
+   "text": "So one day at lunch, I climbed on a table and started a chant.",
+   "gap": 0.3
+  },
+  {
+   "id": "chant1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "nothing",
+   "who": "N",
+   "text": "Nothing. Your own name doesn't count.",
+   "gap": 0.45
+  },
+  {
+   "id": "joined",
+   "who": "N",
+   "text": "Then the kid next to me joined in."
+  },
+  {
+   "id": "kid",
+   "who": "K",
+   "text": "Huss! Huss!",
+   "huss": 2
+  },
+  {
+   "id": "school",
+   "who": "N",
+   "text": "Then the whole table. Then the whole school."
+  },
+  {
+   "id": "town",
+   "who": "N",
+   "text": "By dinner, the whole town was chanting."
+  },
+  {
+   "id": "chant2",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  },
+  {
+   "id": "grow",
+   "who": "N",
+   "text": "Ten feet. Twenty feet. Fifty feet."
+  },
+  {
+   "id": "passed",
+   "who": "N",
+   "text": "I passed my teacher. I passed the mayor. I passed Steve."
+  },
+  {
+   "id": "tallest",
+   "who": "N",
+   "text": "For the first time ever, I was the tallest guy in town."
+  },
+  {
+   "id": "problem",
+   "who": "N",
+   "text": "There was just one problem.",
+   "gap": 0.3
+  },
+  {
+   "id": "stop",
+   "who": "N",
+   "text": "Nobody knows how to stop a chant."
+  },
+  {
+   "id": "clouds",
+   "who": "N",
+   "text": "I'm above the clouds now. A plane waved at me."
+  },
+  {
+   "id": "please",
+   "who": "N",
+   "text": "So please. Whatever you do..."
+  },
+  {
+   "id": "comments",
+   "who": "N",
+   "text": "Don't say my name in the comments."
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3,
+   "gap": 0.35
+  },
+  {
+   "id": "ohno",
+   "who": "N",
+   "text": "Oh, no, no, no.",
+   "gap": 0.3
+  }
+ ]
+}

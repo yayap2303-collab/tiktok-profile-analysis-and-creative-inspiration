@@ -1,0 +1,193 @@
+{
+ "title": "In this town, gravity turns OFF on Christmas Eve… except for me 🎅🪐😭",
+ "caption": "In this town, gravity turns off on Christmas Eve so Santa can land… everyone floats except me 😭 blame Grandma's fruitcake 🎂 #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #christmas #plottwist #huss",
+ "voices": {
+  "S": {
+   "voice": "am_santa",
+   "speed": 0.85,
+   "rate": 0.97,
+   "gain": 0
+  }
+ },
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, on Christmas Eve, gravity turns off for one hour."
+  },
+  {
+   "id": "why",
+   "who": "N",
+   "text": "So Santa can land on any roof he wants."
+  },
+  {
+   "id": "flips",
+   "who": "N",
+   "text": "Kids do backflips over the houses."
+  },
+  {
+   "id": "lisa",
+   "who": "N",
+   "text": "Lisa swims through the air like a dolphin."
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "Patrick chases his mustache across the sky every year."
+  },
+  {
+   "id": "dogs",
+   "who": "N",
+   "text": "Even the dogs float. They hate it."
+  },
+  {
+   "id": "gran",
+   "who": "N",
+   "text": "Grandma knits upside down."
+  },
+  {
+   "id": "me",
+   "who": "N",
+   "text": "My name is Huss.",
+   "gap": 0.25
+  },
+  {
+   "id": "dont",
+   "who": "N",
+   "text": "And I don't float."
+  },
+  {
+   "id": "cake",
+   "who": "N",
+   "text": "Because every Christmas, Grandma bakes her famous fruitcake."
+  },
+  {
+   "id": "only",
+   "who": "N",
+   "text": "And I'm the only one who eats it."
+  },
+  {
+   "id": "heavy",
+   "who": "N",
+   "text": "One slice weighs more than a bowling ball."
+  },
+  {
+   "id": "fly",
+   "who": "N",
+   "text": "So while the whole town flies...",
+   "gap": 0.2
+  },
+  {
+   "id": "walk",
+   "who": "N",
+   "text": "I walk.",
+   "gap": 0.4
+  },
+  {
+   "id": "laugh",
+   "who": "N",
+   "text": "Everyone laughed. They called me Huss the Rock."
+  },
+  {
+   "id": "but",
+   "who": "N",
+   "text": "But this year, Santa came in way too fast.",
+   "gap": 0.3
+  },
+  {
+   "id": "santa",
+   "who": "S",
+   "text": "Ho ho ho! Whoa whoa whoa!",
+   "gap": 0.2
+  },
+  {
+   "id": "crash",
+   "who": "N",
+   "text": "He crashed right into the clock tower."
+  },
+  {
+   "id": "presents",
+   "who": "N",
+   "text": "Every present flew out of his sack."
+  },
+  {
+   "id": "up",
+   "who": "N",
+   "text": "Up, up, into the sky.",
+   "gap": 0.3
+  },
+  {
+   "id": "nobody",
+   "who": "N",
+   "text": "Nobody could reach them. Everyone was floating."
+  },
+  {
+   "id": "except",
+   "who": "N",
+   "text": "Everyone... except me.",
+   "gap": 0.4
+  },
+  {
+   "id": "grab",
+   "who": "N",
+   "text": "I grabbed the ribbon, and I pulled."
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost, almost, almost"
+  },
+  {
+   "id": "got",
+   "who": "N",
+   "text": "I pulled every present back down.",
+   "gap": 0.3
+  },
+  {
+   "id": "back",
+   "who": "N",
+   "text": "Then gravity came back on."
+  },
+  {
+   "id": "plop",
+   "who": "N",
+   "text": "And the whole town fell into the snow.",
+   "gap": 0.4
+  },
+  {
+   "id": "town",
+   "who": "N",
+   "text": "That night, everybody chanted my name."
+  },
+  {
+   "id": "chant",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3,
+   "gap": 0.3
+  },
+  {
+   "id": "gift",
+   "who": "N",
+   "text": "Santa even gave me my own present."
+  },
+  {
+   "id": "open",
+   "who": "N",
+   "text": "It was... a fruitcake.",
+   "gap": 0.3
+  },
+  {
+   "id": "whole",
+   "who": "N",
+   "text": "The whole thing.",
+   "gap": 0.3
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "That was three days ago. I still can't get up."
+  }
+ ]
+}

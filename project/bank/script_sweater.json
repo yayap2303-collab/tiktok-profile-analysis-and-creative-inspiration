@@ -1,0 +1,162 @@
+{
+ "title": "In this town, every ugly Christmas sweater comes to life. Except mine.",
+ "caption": "In this town every ugly sweater comes to life… except mine 🥔 #huss #inthistown #uglysweater #christmas #robloxanimation #robloxstory",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every ugly Christmas sweater comes to life."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "baker",
+   "who": "N",
+   "text": "The baker's reindeer decorates his cookies.",
+   "gap": 0.12
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Grandma's penguins dance all day. They have more followers than me.",
+   "gap": 0.12
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor's Christmas tree lights up the whole town hall.",
+   "gap": 0.12
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "Patrick? His dragon toasts his marshmallows.",
+   "gap": 0.12
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "Grandma knitted mine. It was supposed to be a reindeer.",
+   "gap": 0.15
+  },
+  {
+   "id": "potato",
+   "who": "N",
+   "text": "It's a potato.",
+   "gap": 0.1
+  },
+  {
+   "id": "name",
+   "who": "N",
+   "text": "His name is Spud.",
+   "gap": 0.1
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro, your sweater is a side dish.",
+   "gap": 0.15,
+   "speed": 0.98
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "So every night, I tried to wake him up. I sang to him. I put him in the dryer. I even plugged him in.",
+   "gap": 0.12
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost. Almost. Almost.",
+   "gap": 0.12
+  },
+  {
+   "id": "eve",
+   "who": "N",
+   "text": "Then came Christmas Eve. The coldest night in a hundred years.",
+   "gap": 0.15
+  },
+  {
+   "id": "froze",
+   "who": "N",
+   "text": "Every sweater in town froze solid. And so did everybody inside them.",
+   "gap": 0.1
+  },
+  {
+   "id": "mayorq",
+   "who": "M",
+   "text": "Somebody do something!",
+   "gap": 0.12
+  },
+  {
+   "id": "looked",
+   "who": "N",
+   "text": "Everybody looked at Spud. The only sweater in town that wasn't frozen.",
+   "gap": 0.12
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "I took the deepest breath of my life.",
+   "gap": 0.12
+  },
+  {
+   "id": "bighuss",
+   "who": "S",
+   "text": "Huss!",
+   "gap": 0.25,
+   "huss": 1
+  },
+  {
+   "id": "woke",
+   "who": "N",
+   "text": "Spud opened his eyes. And started to glow.",
+   "gap": 0.15
+  },
+  {
+   "id": "baked",
+   "who": "N",
+   "text": "Turns out, Spud wasn't just a potato. He was a baked potato.",
+   "gap": 0.12
+  },
+  {
+   "id": "warm",
+   "who": "N",
+   "text": "He warmed up the whole town in ten seconds.",
+   "gap": 0.1
+  },
+  {
+   "id": "now",
+   "who": "N",
+   "text": "Now every sweater in town has a potato on it.",
+   "gap": 0.15
+  },
+  {
+   "id": "except3",
+   "who": "N",
+   "text": "Except mine."
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "Mine has the whole family.",
+   "gap": 0.1
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+# installed packages and speech models
+node_modules
+/models
+__pycache__
+*.pyc
+# generated: narration, mixes, frames, finished videos, voice takes
+/build
+/deliverables/*
+!/deliverables/STYLE_GUIDE.md
+!/deliverables/SCRIPT_BANK.md
+!/deliverables/TIKTOK_PLAYBOOK.md
+/project/bank/fish
+/project/bank/sung
+/project/bank/voice
+*.wav
+*.mp3
+*.mp4
+*.pkl
+*.log
+# private: this repository is public
+/private
+/project/clips/*
+!/project/clips/README.md
+.env*
+*.pem
+*.key

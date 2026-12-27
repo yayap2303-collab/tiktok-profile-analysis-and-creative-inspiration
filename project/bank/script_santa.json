@@ -1,0 +1,42 @@
+{
+ "title": "In this town, Santa stays exactly 10 SECONDS at every house… at mine, he NEVER LEFT 🎅🛋️",
+ "caption": "In this town, Santa spends exactly 10 seconds in every house… last night, at my house, he never left 🎅🛋️ wait for the fridge 😭 #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #christmas #plottwist #huss",
+ "voices": {
+  "S": {"voice": "am_santa", "speed": 0.98, "rate": 1.0, "gain": 1}
+ },
+ "tail": 1.9,
+ "lines": [
+  {"id": "hook", "who": "N", "text": "In this town, Santa spends exactly ten seconds in every house."},
+  {"id": "in", "who": "N", "text": "In. Present. Cookie. Out."},
+  {"id": "patrick", "who": "N", "text": "Patrick timed it. Nine point eight."},
+  {"id": "except", "who": "N", "text": "But last night, at my house... he never left.", "gap": 0.22},
+  {"id": "me", "who": "N", "text": "My name is Huss, and Santa lives on my couch.", "gap": 0.14},
+  {"id": "cookie", "who": "N", "text": "It started with one cookie."},
+  {"id": "five", "who": "S", "text": "Five more minutes."},
+  {"id": "ago", "who": "N", "text": "That was five hours ago.", "gap": 0.14},
+  {"id": "pajamas", "who": "N", "text": "Now he's wearing my pajamas."},
+  {"id": "reindeer", "who": "N", "text": "His reindeer are in my bathtub."},
+  {"id": "elves", "who": "N", "text": "And his elves are in my fridge."},
+  {"id": "outside", "who": "N", "text": "Meanwhile, the whole town was still waiting for their presents.", "gap": 0.2},
+  {"id": "clock", "who": "N", "text": "And if the sun came up first, Christmas was over."},
+  {"id": "heat", "who": "N", "text": "So I turned off the heat. He's from the North Pole.", "gap": 0.18},
+  {"id": "list", "who": "N", "text": "I put him on the naughty list. It's his list."},
+  {"id": "police", "who": "N", "text": "I called the police. They wanted a selfie."},
+  {"id": "suit", "who": "N", "text": "There was only one thing left to do.", "gap": 0.3},
+  {"id": "houses", "who": "N", "text": "Five hundred houses. One hour. Zero training."},
+  {"id": "tight", "who": "N", "text": "The first chimney was a little tight."},
+  {"id": "almost", "who": "N", "text": "Almost, almost, almost..."},
+  {"id": "mixed", "who": "N", "text": "And I mixed up every single present.", "gap": 0.24},
+  {"id": "cow", "who": "N", "text": "Patrick got a cow."},
+  {"id": "mayor", "who": "N", "text": "The mayor got a tutu."},
+  {"id": "teacher", "who": "N", "text": "My teacher got a drum set."},
+  {"id": "loved", "who": "N", "text": "And they loved it.", "gap": 0.2},
+  {"id": "chant", "who": "N", "text": "Huss! Huss! Huss!", "huss": 3},
+  {"id": "home", "who": "N", "text": "When I got home, Santa was gone.", "gap": 0.28},
+  {"id": "thanks", "who": "S", "text": "Thank you for my first night off in a thousand years.", "gap": 0.24},
+  {"id": "box", "who": "N", "text": "He left one last present. A red suit. In my size.", "gap": 0.2},
+  {"id": "hired", "who": "S", "text": "You're hired."},
+  {"id": "final", "who": "N", "text": "Then I opened the fridge.", "gap": 0.3},
+  {"id": "forgot", "who": "N", "text": "He forgot his elves.", "gap": 0.2}
+ ]
+}

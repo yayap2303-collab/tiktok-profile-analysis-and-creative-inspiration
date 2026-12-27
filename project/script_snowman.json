@@ -1,0 +1,191 @@
+{
+ "title": "In this town, every snowman comes alive at night. Except mine.",
+ "caption": "In this town every snowman comes alive at night… except mine ☃️ #huss #inthistown #snowman #christmas #robloxanimation",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every snowman comes alive at night."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "huss": 3,
+   "text": "Huss! Huss! Huss!"
+  },
+  {
+   "id": "baker",
+   "who": "N",
+   "text": "You see, the baker's snowman sells hot cocoa.",
+   "gap": 0.14
+  },
+  {
+   "id": "baker2",
+   "who": "N",
+   "text": "He's never tried it."
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Grandma's snowman walks her to bingo."
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor's snowman gives all his speeches."
+  },
+  {
+   "id": "mayor2",
+   "who": "N",
+   "text": "Honestly? He's better at it."
+  },
+  {
+   "id": "midnight",
+   "who": "N",
+   "text": "And every night at midnight, every snowman in town goes out partying.",
+   "gap": 0.16
+  },
+  {
+   "id": "except2",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.22
+  },
+  {
+   "id": "stare",
+   "who": "N",
+   "text": "He doesn't blink. He doesn't move. He just stares."
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro, is your snowman even alive?",
+   "gap": 0.14
+  },
+  {
+   "id": "cold",
+   "who": "N",
+   "text": "So every night, I stand next to him. In the cold."
+  },
+  {
+   "id": "huss2",
+   "who": "N",
+   "huss": 3,
+   "text": "Huss! Huss! Huss!",
+   "gap": 0.12
+  },
+  {
+   "id": "training",
+   "who": "N",
+   "text": "While they're out partying, by the way, we're training."
+  },
+  {
+   "id": "pushups",
+   "who": "N",
+   "text": "I do the push-ups. He does the standing."
+  },
+  {
+   "id": "party",
+   "who": "N",
+   "text": "Then came the biggest party of the year.",
+   "gap": 0.3
+  },
+  {
+   "id": "xmas",
+   "who": "N",
+   "text": "Christmas Eve."
+  },
+  {
+   "id": "dance",
+   "who": "N",
+   "text": "Every snowman in town was on the dance floor."
+  },
+  {
+   "id": "hotter",
+   "who": "N",
+   "text": "The lights got hotter. The music got louder."
+  },
+  {
+   "id": "wet",
+   "who": "D",
+   "text": "Bro... why is the floor wet?",
+   "gap": 0.4
+  },
+  {
+   "id": "melting",
+   "who": "N",
+   "text": "They were melting.",
+   "gap": 0.12
+  },
+  {
+   "id": "carrots",
+   "who": "N",
+   "text": "Carrots everywhere. Grandma's snowman was just a bow tie."
+  },
+  {
+   "id": "somebody",
+   "who": "M",
+   "text": "Somebody do something!",
+   "gap": 0.08
+  },
+  {
+   "id": "moved",
+   "who": "N",
+   "text": "That's when my snowman moved. For the first time ever.",
+   "gap": 0.55
+  },
+  {
+   "id": "walked",
+   "who": "N",
+   "text": "He walked into the party house. Everybody went quiet."
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "He took the deepest breath in history."
+  },
+  {
+   "id": "bighuss",
+   "who": "S",
+   "huss": 1,
+   "text": "HUSS!",
+   "gap": 0.6
+  },
+  {
+   "id": "froze",
+   "who": "N",
+   "text": "Every snowman froze right back together."
+  },
+  {
+   "id": "watching",
+   "who": "N",
+   "text": "Turns out, he was watching me train the whole time."
+  },
+  {
+   "id": "july",
+   "who": "N",
+   "text": "Now, it's July.",
+   "gap": 0.5,
+   "speed": 0.98
+  },
+  {
+   "id": "melted",
+   "who": "N",
+   "text": "Every snowman in town melted. Except mine.",
+   "gap": 0.12
+  },
+  {
+   "id": "huss3",
+   "who": "NS",
+   "huss": 6,
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "gap": 0.2
+  }
+ ]
+}

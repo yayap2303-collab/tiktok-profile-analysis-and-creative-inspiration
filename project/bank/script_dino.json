@@ -1,0 +1,206 @@
+{
+ "title": "In this town, every kid gets a DINOSAUR on their 10th birthday… I got a CHICKEN 🦖🐔😭",
+ "caption": "In this town, every kid gets a DINOSAUR on their 10th birthday… I got a chicken 🐔 her name is Nugget, and she can't even cross the road 😭 #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #plottwist #dinosaur #huss",
+ "voices": {
+  "L": {
+   "voice": "af_sky",
+   "speed": 1.05,
+   "rate": 1.18,
+   "gain": 0
+  }
+ },
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every kid gets a dinosaur on their tenth birthday."
+  },
+  {
+   "id": "cool",
+   "who": "N",
+   "text": "The bigger the dinosaur, the cooler the kid."
+  },
+  {
+   "id": "lisa",
+   "who": "N",
+   "text": "Lisa got a T-Rex. She rides it to school."
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "Patrick got a Triceratops. It mows his lawn."
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor got a Brontosaurus."
+  },
+  {
+   "id": "lives",
+   "who": "N",
+   "text": "Now he lives on it."
+  },
+  {
+   "id": "gran",
+   "who": "N",
+   "text": "Grandma got a Pterodactyl in nineteen sixty-two."
+  },
+  {
+   "id": "night",
+   "who": "N",
+   "text": "Nobody knows where she goes at night."
+  },
+  {
+   "id": "me",
+   "who": "N",
+   "text": "My name is Huss.",
+   "gap": 0.25
+  },
+  {
+   "id": "bday",
+   "who": "N",
+   "text": "On my tenth birthday, I got"
+  },
+  {
+   "id": "chicken",
+   "who": "N",
+   "text": "...a chicken.",
+   "gap": 0.55,
+   "speed": 0.85
+  },
+  {
+   "id": "nugget",
+   "who": "N",
+   "text": "Her name is Nugget.",
+   "gap": 0.35
+  },
+  {
+   "id": "cant",
+   "who": "N",
+   "text": "She can't roar. She can't fly."
+  },
+  {
+   "id": "road",
+   "who": "N",
+   "text": "She can't even cross the road."
+  },
+  {
+   "id": "lisaq",
+   "who": "L",
+   "text": "You got a chicken?!",
+   "gap": 0.2
+  },
+  {
+   "id": "laughed",
+   "who": "N",
+   "text": "Everyone laughed. Even the dinosaurs."
+  },
+  {
+   "id": "dinoday",
+   "who": "N",
+   "text": "Then, on Dino Day, something woke up under the mountain.",
+   "gap": 0.35
+  },
+  {
+   "id": "mega",
+   "who": "N",
+   "text": "The Mega Rex.",
+   "gap": 1.2
+  },
+  {
+   "id": "ran",
+   "who": "N",
+   "text": "Every dinosaur ran.",
+   "gap": 0.2
+  },
+  {
+   "id": "house",
+   "who": "N",
+   "text": "Even the mayor's house."
+  },
+  {
+   "id": "except",
+   "who": "N",
+   "text": "Everyone ran. Except Nugget.",
+   "gap": 0.2
+  },
+  {
+   "id": "yelled",
+   "who": "N",
+   "text": "I yelled, Nugget, run!"
+  },
+  {
+   "id": "cross",
+   "who": "N",
+   "text": "But she can't cross the road."
+  },
+  {
+   "id": "closer",
+   "who": "N",
+   "text": "The Mega Rex came closer.",
+   "gap": 0.3
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost, almost, almost"
+  },
+  {
+   "id": "sat",
+   "who": "N",
+   "text": "And the Mega Rex sat down.",
+   "gap": 0.9
+  },
+  {
+   "id": "lonely",
+   "who": "N",
+   "text": "He wasn't angry. He was lonely."
+  },
+  {
+   "id": "years",
+   "who": "N",
+   "text": "For a hundred years, everyone ran away from him."
+  },
+  {
+   "id": "stayed",
+   "who": "N",
+   "text": "Nugget was the first one who stayed.",
+   "gap": 0.3
+  },
+  {
+   "id": "town",
+   "who": "N",
+   "text": "That day, the whole town chanted my name."
+  },
+  {
+   "id": "chant",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "wants",
+   "who": "N",
+   "text": "Now everyone wants a chicken.",
+   "gap": 0.3
+  },
+  {
+   "id": "traded",
+   "who": "N",
+   "text": "Lisa traded her T-Rex for one."
+  },
+  {
+   "id": "still",
+   "who": "N",
+   "text": "And Nugget? She still can't cross the road.",
+   "gap": 0.3
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "But now, she doesn't have to.",
+   "gap": 0.2
+  }
+ ]
+}

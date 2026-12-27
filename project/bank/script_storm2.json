@@ -1,0 +1,227 @@
+{
+ "title": "In this town, everyone has a tiny cloud over their head… mine is a THUNDERSTORM ⛈️",
+ "caption": "In this town, everybody is born with a tiny cloud that shows how they feel… mine is a full-size thunderstorm ⛈️ wait for the dog 🐶🌪️ #roblox #inthistown #shortstory #robloxstories #robloxanimation #fyp #storytime #plottwist #huss",
+ "voices": {
+  "M": {
+   "fish": "ee2fa25a56364be9a80d0028eecc6ea4",
+   "rate": 0.96,
+   "f0": 220
+  }
+ },
+ "tail": 1.8,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, everybody is born with a tiny cloud over their head.",
+   "tone": "excited storyteller"
+  },
+  {
+   "id": "feel",
+   "who": "N",
+   "text": "It shows exactly how you feel.",
+   "tone": "explaining, warm"
+  },
+  {
+   "id": "happy",
+   "who": "N",
+   "text": "Happy? Sunshine.",
+   "tone": "happy"
+  },
+  {
+   "id": "sad",
+   "who": "N",
+   "text": "Sad? A little drizzle.",
+   "tone": "sad"
+  },
+  {
+   "id": "love",
+   "who": "N",
+   "text": "In love? It snows tiny hearts.",
+   "tone": "dreamy, in love"
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "When Patrick sees broccoli, his cloud cries.",
+   "tone": "amused"
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "And when the mayor lies, his cloud laughs at him.",
+   "tone": "gossiping, amused"
+  },
+  {
+   "id": "except",
+   "who": "N",
+   "text": "Every cloud in town is tiny and cute... except mine.",
+   "gap": 0.3,
+   "tone": "embarrassed"
+  },
+  {
+   "id": "me",
+   "who": "N",
+   "text": "My name is Huss, and my cloud is a thunderstorm.",
+   "tone": "nervous, dramatic"
+  },
+  {
+   "id": "late",
+   "who": "N",
+   "text": "When I'm late, it blows me to school.",
+   "tone": "annoyed"
+  },
+  {
+   "id": "photo",
+   "who": "N",
+   "text": "On picture day, it zapped the photographer.",
+   "tone": "embarrassed"
+  },
+  {
+   "id": "nobody",
+   "who": "N",
+   "text": "Nobody sits next to me on the bus.",
+   "tone": "sad"
+  },
+  {
+   "id": "dog",
+   "who": "N",
+   "text": "Not even my dog.",
+   "tone": "very sad"
+  },
+  {
+   "id": "tried",
+   "who": "N",
+   "text": "I tried everything to make it smaller.",
+   "tone": "determined"
+  },
+  {
+   "id": "yoga",
+   "who": "N",
+   "text": "Yoga.",
+   "tone": "calm"
+  },
+  {
+   "id": "umbrella",
+   "who": "N",
+   "text": "A giant umbrella.",
+   "tone": "hopeful"
+  },
+  {
+   "id": "blower",
+   "who": "N",
+   "text": "A leaf blower.",
+   "tone": "desperate"
+  },
+  {
+   "id": "summer",
+   "who": "N",
+   "text": "Then came the hottest summer in a hundred years.",
+   "gap": 0.3,
+   "tone": "dramatic"
+  },
+  {
+   "id": "dry",
+   "who": "N",
+   "text": "The grass died. The lake dried up. The fish moved out.",
+   "tone": "serious, dramatic"
+  },
+  {
+   "id": "gone",
+   "who": "N",
+   "text": "Every cloud in town disappeared...",
+   "tone": "mysterious"
+  },
+  {
+   "id": "except2",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.2,
+   "tone": "realizing, proud"
+  },
+  {
+   "id": "begged",
+   "who": "N",
+   "text": "So the whole town begged me. Please... be sad.",
+   "tone": "amazed"
+  },
+  {
+   "id": "think",
+   "who": "N",
+   "text": "I thought about homework. Socks for Christmas. A dog with no friends.",
+   "tone": "very sad, listing"
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost, almost, almost"
+  },
+  {
+   "id": "drop",
+   "who": "N",
+   "text": "One drop. That's it.",
+   "gap": 0.3,
+   "tone": "disappointed, deadpan"
+  },
+  {
+   "id": "mom",
+   "who": "N",
+   "text": "Then my mom walked in.",
+   "tone": "tense"
+  },
+  {
+   "id": "grounded",
+   "who": "M",
+   "text": "Huss. You're grounded. For a month.",
+   "gap": 0.3,
+   "tone": "very strict mother, angry"
+  },
+  {
+   "id": "boom",
+   "who": "N",
+   "text": "And the sky exploded.",
+   "tone": "shouting, epic"
+  },
+  {
+   "id": "back",
+   "who": "N",
+   "text": "The lake filled up. The grass came back. The fish came home.",
+   "tone": "amazed, triumphant"
+  },
+  {
+   "id": "chant",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3,
+   "gap": 0.3
+  },
+  {
+   "id": "weather",
+   "who": "N",
+   "text": "Now I'm the town's official weatherman.",
+   "tone": "proud"
+  },
+  {
+   "id": "movies",
+   "who": "N",
+   "text": "Every morning, they make me watch sad movies.",
+   "tone": "deadpan, sad"
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "And yesterday, my dog got his own cloud.",
+   "gap": 0.3,
+   "tone": "proud"
+  },
+  {
+   "id": "tornado",
+   "who": "N",
+   "text": "A tornado.",
+   "tone": "worried, deadpan"
+  }
+ ],
+ "engine": "fish",
+ "takes": 3,
+ "fit": "build/storm/timeline.json"
+}

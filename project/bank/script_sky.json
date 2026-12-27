@@ -1,0 +1,206 @@
+{
+ "title": "In this town, someone always has to HOLD UP THE SKY… and today it's MY turn 😳☁️",
+ "caption": "In this town, someone always has to hold up the sky… how long could YOU hold it? 😳☁️ #inthistown #roblox #robloxanimation #shortstory #storytime #plottwist #wouldyourather #fyp #huss",
+ "engine": "fish",
+ "takes": 4,
+ "tail": 0.9,
+ "voices": {
+  "U": {
+   "fish": "ee2fa25a56364be9a80d0028eecc6ea4",
+   "rate": 1.1,
+   "f0": 260
+  },
+  "M": {
+   "fish": "b0f79e4bac084142a2ca8266bd959ae5",
+   "rate": 1.0,
+   "f0": 130
+  },
+  "O": {
+   "fish": "b0f79e4bac084142a2ca8266bd959ae5",
+   "rate": 0.93,
+   "f0": 120
+  }
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, someone always has to hold up the *sky*.",
+   "tone": "excited storyteller"
+  },
+  {
+   "id": "carl",
+   "who": "N",
+   "text": "Last year, Carl let go for *one* second.",
+   "tone": "dramatic",
+   "gap": 0.1
+  },
+  {
+   "id": "gir",
+   "who": "N",
+   "text": "That's why our *giraffe* is a *horse* now.",
+   "tone": "deadpan, amused",
+   "gap": 0.62
+  },
+  {
+   "id": "turn",
+   "who": "N",
+   "text": "And today, it's *my* turn.",
+   "tone": "nervous",
+   "gap": 0.3
+  },
+  {
+   "id": "dont",
+   "who": "M",
+   "text": "Don't. Let. *Go*.",
+   "tone": "very serious, slow",
+   "gap": 0.16
+  },
+  {
+   "id": "itch",
+   "who": "N",
+   "text": "After five minutes, my *nose* itched.",
+   "tone": "annoyed",
+   "gap": 0.3
+  },
+  {
+   "id": "pants",
+   "who": "N",
+   "text": "After an hour, my *pants* fell down.",
+   "tone": "embarrassed",
+   "gap": 0.42
+  },
+  {
+   "id": "pics",
+   "who": "N",
+   "text": "So the whole town came to take *pictures*.",
+   "tone": "deadpan, annoyed",
+   "gap": 0.3
+  },
+  {
+   "id": "sand",
+   "who": "N",
+   "text": "Grandma threw me a *sandwich*.",
+   "tone": "hopeful",
+   "gap": 0.22
+  },
+  {
+   "id": "tuna",
+   "who": "N",
+   "text": "It was *tuna*.",
+   "tone": "deadpan, disgusted",
+   "gap": 0.5
+  },
+  {
+   "id": "mid",
+   "who": "N",
+   "text": "By *midnight*, I couldn't feel my arms.",
+   "tone": "exhausted, whispering",
+   "gap": 0.3
+  },
+  {
+   "id": "alm",
+   "who": "N",
+   "text": "Almost, almost, almost",
+   "skip": 1.35
+  },
+  {
+   "id": "knock",
+   "who": "N",
+   "text": "And then, somebody *knocked*.",
+   "tone": "whispering, scared",
+   "gap": 0.7
+  },
+  {
+   "id": "above",
+   "who": "N",
+   "text": "From *above*.",
+   "tone": "whispering, terrified",
+   "gap": 1.05
+  },
+  {
+   "id": "stop",
+   "who": "U",
+   "text": "Hey! Stop *pushing*!",
+   "tone": "angry, shouting",
+   "gap": 0.4
+  },
+  {
+   "id": "you",
+   "who": "N",
+   "text": "*You* stop pushing!",
+   "tone": "angry, shouting",
+   "gap": 0.1
+  },
+  {
+   "id": "her",
+   "who": "U",
+   "text": "In *my* town, someone always has to hold down the *ground*!",
+   "tone": "exhausted, explaining loudly",
+   "gap": 0.55
+  },
+  {
+   "id": "years",
+   "who": "N",
+   "text": "For three hundred *years*, we pushed *up*, and they pushed *down*.",
+   "tone": "shocked, realizing",
+   "gap": 0.34
+  },
+  {
+   "id": "count",
+   "who": "N",
+   "text": "So we counted to *three*, and let go.",
+   "tone": "nervous, tense",
+   "gap": 0.34
+  },
+  {
+   "id": "noth",
+   "who": "N",
+   "text": "*Nothing* happened.",
+   "tone": "surprised, quiet",
+   "gap": 1.15
+  },
+  {
+   "id": "wed",
+   "who": "O",
+   "text": "I missed my *wedding* for this!",
+   "tone": "furious old man",
+   "gap": 0.5
+  },
+  {
+   "id": "free",
+   "who": "N",
+   "text": "Now nobody holds up the sky, and we even got our *giraffe* back.",
+   "tone": "happy, relieved",
+   "gap": 0.36
+  },
+  {
+   "id": "shake",
+   "who": "N",
+   "text": "But then the whole town started to *shake*.",
+   "tone": "worried",
+   "gap": 6.145
+  },
+  {
+   "id": "saw",
+   "who": "N",
+   "text": "And that's when I saw *you*.",
+   "tone": "whispering, amazed",
+   "gap": 0.46
+  },
+  {
+   "id": "hand",
+   "who": "N",
+   "text": "You're holding *all* of us in your *hand*.",
+   "tone": "amazed, whispering",
+   "gap": 0.4
+  },
+  {
+   "id": "please",
+   "who": "N",
+   "text": "So whatever you do, don't let *go*.",
+   "tone": "begging, serious",
+   "gap": 0.32
+  }
+ ]
+}

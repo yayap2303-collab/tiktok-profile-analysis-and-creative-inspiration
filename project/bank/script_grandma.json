@@ -1,0 +1,165 @@
+{
+ "title": "In this town, every grandma has a superpower. Except mine.",
+ "caption": "In this town every grandma has a superpower… except mine 👵 #huss #inthistown #grandma #christmas #robloxanimation",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every grandma has a superpower."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "fly",
+   "who": "N",
+   "text": "You see, Tyler's grandma can fly. She does the Christmas lights.",
+   "gap": 0.14
+  },
+  {
+   "id": "lift",
+   "who": "N",
+   "text": "The mayor's grandma can lift a bus. She parks it wherever she wants."
+  },
+  {
+   "id": "laser",
+   "who": "N",
+   "text": "The baker's grandma shoots lasers. Perfect toast. Every time."
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "My grandma? She bakes cookies.",
+   "gap": 0.2
+  },
+  {
+   "id": "normal",
+   "who": "N",
+   "text": "Normal cookies."
+  },
+  {
+   "id": "cant",
+   "who": "N",
+   "text": "She can't fly. She can't lift a bus. She just bakes."
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro, your grandma is just a grandma."
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "So I trained. She baked."
+  },
+  {
+   "id": "percookie",
+   "who": "N",
+   "text": "Every morning. One push-up per cookie."
+  },
+  {
+   "id": "huss2",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "partying",
+   "who": "N",
+   "text": "While they're out partying, by the way, I'm eating cookies in the snow. Doing push-ups."
+  },
+  {
+   "id": "storm",
+   "who": "N",
+   "text": "Then came the biggest snowstorm in history.",
+   "gap": 0.3
+  },
+  {
+   "id": "buried",
+   "who": "N",
+   "text": "It buried the whole town. Up to the roofs."
+  },
+  {
+   "id": "powers",
+   "who": "N",
+   "text": "The cold froze every grandma’s superpower."
+  },
+  {
+   "id": "roof",
+   "who": "N",
+   "text": "Tyler's grandma was stuck on a roof. With the Christmas lights."
+  },
+  {
+   "id": "mayorq",
+   "who": "M",
+   "text": "We are not getting out of here!",
+   "gap": 0.08
+  },
+  {
+   "id": "still",
+   "who": "N",
+   "text": "Everybody looked at my grandma. She was still baking."
+  },
+  {
+   "id": "cookie",
+   "who": "N",
+   "text": "That’s when grandma handed me one cookie.",
+   "gap": 0.4
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "I ate it. And took the deepest breath of my life."
+  },
+  {
+   "id": "bighuss",
+   "who": "N",
+   "text": "Huss!",
+   "huss": 1,
+   "style": "big",
+   "gap": 0.6
+  },
+  {
+   "id": "melted",
+   "who": "N",
+   "text": "The snow blew right off every house in town."
+  },
+  {
+   "id": "landed",
+   "who": "N",
+   "text": "Tyler's grandma landed safely."
+  },
+  {
+   "id": "turns",
+   "who": "N",
+   "text": "Turns out, grandma’s cookies were the superpower the whole time."
+  },
+  {
+   "id": "now",
+   "who": "N",
+   "text": "Now every grandma wants her recipe.",
+   "gap": 0.4
+  },
+  {
+   "id": "training",
+   "who": "N",
+   "text": "She’s too busy training.",
+   "gap": 0.12
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

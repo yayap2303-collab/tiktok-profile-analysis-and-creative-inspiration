@@ -1,0 +1,13 @@
+numpy
+scipy
+soundfile
+soxr
+librosa
+pyloudnorm
+pyworld
+sherpa-onnx
+onnx
+onnxruntime
+pillow
+matplotlib
+yt-dlp

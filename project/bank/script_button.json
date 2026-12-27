@@ -1,0 +1,188 @@
+{
+ "title": "In this town, NOBODY is allowed to press the GIANT RED BUTTON 🔴😳",
+ "caption": "In this town, nobody is allowed to press the giant red button… would YOU press it? 🔴👀 #inthistown #roblox #robloxanimation #shortstory #storytime #plottwist #wouldyourather #fyp #huss",
+ "voices": {
+  "N": {
+   "speed": 0.9,
+   "k": 1.25,
+   "up": 0.5,
+   "pause": 0.07,
+   "lift": 3.0
+  },
+  "G": {
+   "voice": "am_santa",
+   "speed": 1.0,
+   "rate": 1.0,
+   "gain": 0,
+   "k": 1.25,
+   "pause": 0.1
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, *nobody* is allowed to press the giant red *button*."
+  },
+  {
+   "id": "ends",
+   "who": "N",
+   "text": "Half the town says it ends the *world*.",
+   "gap": 0.06
+  },
+  {
+   "id": "pizza",
+   "who": "N",
+   "text": "The other half says it makes *pizza*.",
+   "gap": 0.06
+  },
+  {
+   "id": "guard",
+   "who": "N",
+   "text": "So every night, one kid has to *guard* it. And tonight, it's *me*.",
+   "gap": 0.08
+  },
+  {
+   "id": "nine",
+   "who": "N",
+   "text": "At nine, a *pigeon* landed on it.",
+   "gap": 0.14
+  },
+  {
+   "id": "fine",
+   "who": "N",
+   "text": "*One* pigeon is fine. *Eleven* pigeons are fine.",
+   "gap": 0.28
+  },
+  {
+   "id": "steve",
+   "who": "N",
+   "text": "*Steve* is *not* fine.",
+   "gap": 0.4
+  },
+  {
+   "id": "ten",
+   "who": "N",
+   "text": "At ten, the *pizza* people came with a *very* long breadstick.",
+   "gap": 1.5
+  },
+  {
+   "id": "ate",
+   "who": "N",
+   "text": "So I *ate* it.",
+   "gap": 0.3
+  },
+  {
+   "id": "mid",
+   "who": "N",
+   "text": "At *midnight*, it was just me and the button.",
+   "gap": 1.15
+  },
+  {
+   "id": "want",
+   "who": "N",
+   "text": "I only wanted to *touch* it.",
+   "gap": 0.2
+  },
+  {
+   "id": "alm",
+   "who": "N",
+   "text": "Almost, almost, almost.",
+   "gap": 0.15
+  },
+  {
+   "id": "no",
+   "who": "N",
+   "text": "*No!* Rules are *rules*.",
+   "gap": 0.15
+  },
+  {
+   "id": "cold",
+   "who": "N",
+   "text": "But it was *freezing*.",
+   "gap": 0.2
+  },
+  {
+   "id": "huss",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3,
+   "gap": 0.1
+  },
+  {
+   "id": "leaf",
+   "who": "N",
+   "text": "And the leaves fell off the *sign*.",
+   "gap": 0.1
+  },
+  {
+   "id": "sign",
+   "who": "N",
+   "text": "Do not *forget* to press.",
+   "gap": 0.35,
+   "speed": 0.84
+  },
+  {
+   "id": "oh",
+   "who": "N",
+   "text": "We *forgot*. For a *hundred* years.",
+   "gap": 0.4
+  },
+  {
+   "id": "shake",
+   "who": "N",
+   "text": "And then the *ground* started to shake.",
+   "gap": 0.25
+  },
+  {
+   "id": "mob",
+   "who": "N",
+   "text": "The whole town ran to *stop* me.",
+   "gap": 0.2
+  },
+  {
+   "id": "jump",
+   "who": "N",
+   "text": "So I *jumped*.",
+   "gap": 0.7
+  },
+  {
+   "id": "hills",
+   "who": "N",
+   "text": "And the *hills* opened their *eyes*.",
+   "gap": 2.9
+  },
+  {
+   "id": "nose",
+   "who": "N",
+   "text": "It wasn't a button. It was a *nose*.",
+   "gap": 0.9
+  },
+  {
+   "id": "giant",
+   "who": "G",
+   "text": "Finally! That itched for a hundred years!",
+   "gap": 1.1,
+   "fx": "titan"
+  },
+  {
+   "id": "morn",
+   "who": "N",
+   "text": "So now we press it every *single* morning.",
+   "gap": 0.2
+  },
+  {
+   "id": "right",
+   "who": "N",
+   "text": "And the *pizza* people? They were right, *too*.",
+   "gap": 1.3
+  },
+  {
+   "id": "basil",
+   "who": "N",
+   "text": "That's *not* basil.",
+   "gap": 2.5
+  }
+ ]
+}

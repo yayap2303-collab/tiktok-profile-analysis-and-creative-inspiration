@@ -1,0 +1,162 @@
+{
+ "title": "In this town, every Christmas tree has a shining star on top. Except mine.",
+ "caption": "In this town every Christmas tree has a star… except mine 🐦 #huss #inthistown #christmastree #pigeon #robloxanimation #robloxstory",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every Christmas tree has a shining star on top."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "baker",
+   "who": "N",
+   "text": "The baker's star spins like a disco ball.",
+   "gap": 0.12
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Grandma's star is so bright, she wears sunglasses indoors.",
+   "gap": 0.12
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor's star is made of solid gold.",
+   "gap": 0.12
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "Patrick? His star shoots fireworks.",
+   "gap": 0.12
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "Mine has a pigeon.",
+   "gap": 0.15
+  },
+  {
+   "id": "name",
+   "who": "N",
+   "text": "His name is Gerald.",
+   "gap": 0.1
+  },
+  {
+   "id": "eats",
+   "who": "N",
+   "text": "He doesn't shine. He just eats the popcorn.",
+   "gap": 0.1
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro, your tree has a roommate.",
+   "gap": 0.15,
+   "speed": 0.98
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "So every day, I trained him to shine. I covered him in glitter. I gave him a flashlight. I wrapped him in Christmas lights.",
+   "gap": 0.12
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost. Almost. Almost.",
+   "gap": 0.12
+  },
+  {
+   "id": "eve",
+   "who": "N",
+   "text": "Then came Christmas Eve. The thickest fog in a hundred years.",
+   "gap": 0.15
+  },
+  {
+   "id": "lost",
+   "who": "N",
+   "text": "Santa got lost in the fog. Not even the stars could guide him.",
+   "gap": 0.1
+  },
+  {
+   "id": "mayorq",
+   "who": "M",
+   "text": "Christmas is ruined!",
+   "gap": 0.12
+  },
+  {
+   "id": "looked",
+   "who": "N",
+   "text": "Everybody looked at Gerald. He was eating popcorn.",
+   "gap": 0.12
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "I took the deepest breath of my life.",
+   "gap": 0.12
+  },
+  {
+   "id": "bighuss",
+   "who": "S",
+   "text": "Huss!",
+   "gap": 0.25,
+   "huss": 1
+  },
+  {
+   "id": "fly",
+   "who": "N",
+   "text": "Gerald flew straight into the fog.",
+   "gap": 0.15
+  },
+  {
+   "id": "back",
+   "who": "N",
+   "text": "One minute later, he came back. With Santa.",
+   "gap": 0.12
+  },
+  {
+   "id": "turns",
+   "who": "N",
+   "text": "Turns out, Gerald wasn't just a pigeon. He was a homing pigeon.",
+   "gap": 0.12
+  },
+  {
+   "id": "now",
+   "who": "N",
+   "text": "Now every tree in town has a pigeon on top.",
+   "gap": 0.15
+  },
+  {
+   "id": "except3",
+   "who": "N",
+   "text": "Except mine."
+  },
+  {
+   "id": "final",
+   "who": "N",
+   "text": "Mine has Santa.",
+   "gap": 0.1
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

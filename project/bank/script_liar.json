@@ -1,0 +1,261 @@
+{
+ "title": "In this town, if you LIE your PANTS catch FIRE 🔥👖😭",
+ "caption": "In this town, if you lie, your pants catch fire… and I told the biggest lie of all 😭🔥 what's the last lie YOU told? 👇 #inthistown #roblox #shortstory #robloxanimation #storytime #liarliar #fyp #plottwist #huss",
+ "voices": {
+  "T": {
+   "voice": "am_adam",
+   "speed": 0.98,
+   "rate": 1.0,
+   "gain": 0
+  },
+  "D": {
+   "voice": "am_michael",
+   "speed": 1.0,
+   "rate": 0.96,
+   "gain": 0
+  },
+  "G": {
+   "voice": "am_eric",
+   "speed": 1.05,
+   "rate": 1.0,
+   "gain": 0
+  },
+  "A": {
+   "voice": "af_bella",
+   "speed": 0.92,
+   "rate": 1.04,
+   "gain": 0
+  },
+  "M": {
+   "voice": "am_onyx",
+   "speed": 1.02,
+   "rate": 1.0,
+   "gain": 0
+  },
+  "B": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "rate": 1.2,
+   "gain": 0
+  },
+  "K": {
+   "voice": "af_sky",
+   "speed": 1.0,
+   "rate": 1.32,
+   "gain": 0
+  }
+ },
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, if you tell a lie, your pants catch fire."
+  },
+  {
+   "id": "teach",
+   "who": "N",
+   "text": "Teachers.",
+   "gap": 0.3
+  },
+  {
+   "id": "teachv",
+   "who": "T",
+   "text": "There are no bad questions.",
+   "gap": 0.06
+  },
+  {
+   "id": "dads",
+   "who": "N",
+   "text": "Dads.",
+   "gap": 0.5
+  },
+  {
+   "id": "dadsv",
+   "who": "G",
+   "text": "We're almost there!",
+   "gap": 0.06
+  },
+  {
+   "id": "dent",
+   "who": "N",
+   "text": "Dentists.",
+   "gap": 0.5
+  },
+  {
+   "id": "dentv",
+   "who": "D",
+   "text": "You won't feel a thing.",
+   "gap": 0.06
+  },
+  {
+   "id": "moms",
+   "who": "N",
+   "text": "Moms.",
+   "gap": 0.5
+  },
+  {
+   "id": "momsv",
+   "who": "A",
+   "text": "I'm not mad.",
+   "gap": 0.2
+  },
+  {
+   "id": "lake",
+   "who": "N",
+   "text": "The mayor gives all his speeches in a lake.",
+   "gap": 0.9
+  },
+  {
+   "id": "me",
+   "who": "N",
+   "text": "My name is Huss, and I have never told a lie.",
+   "gap": 0.45
+  },
+  {
+   "id": "once",
+   "who": "N",
+   "text": "Okay, once.",
+   "gap": 0.5
+  },
+  {
+   "id": "alot",
+   "who": "N",
+   "text": "Okay, a lot.",
+   "gap": 0.5
+  },
+  {
+   "id": "statue",
+   "who": "N",
+   "text": "Then one night, somebody broke the mayor's golden statue.",
+   "gap": 0.45
+  },
+  {
+   "id": "who",
+   "who": "M",
+   "text": "Who did this?!",
+   "gap": 0.14
+  },
+  {
+   "id": "n1",
+   "who": "A",
+   "text": "Not me.",
+   "gap": 0.2
+  },
+  {
+   "id": "n2",
+   "who": "D",
+   "text": "Not me.",
+   "gap": 0.12
+  },
+  {
+   "id": "n3",
+   "who": "K",
+   "text": "Not me!",
+   "gap": 0.12
+  },
+  {
+   "id": "pat",
+   "who": "N",
+   "text": "It was Patrick.",
+   "gap": 0.22
+  },
+  {
+   "id": "toast",
+   "who": "N",
+   "text": "He's my best friend. One lie, and he's toast.",
+   "gap": 0.16
+  },
+  {
+   "id": "big",
+   "who": "N",
+   "text": "So I told the biggest lie of my life.",
+   "gap": 0.16
+  },
+  {
+   "id": "it",
+   "who": "N",
+   "text": "It was me.",
+   "gap": 0.5
+  },
+  {
+   "id": "fire",
+   "who": "N",
+   "text": "The fire was so big, I took off.",
+   "gap": 1.2
+  },
+  {
+   "id": "pole",
+   "who": "N",
+   "text": "I grabbed the flagpole.",
+   "gap": 0.12
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost, almost, almost",
+   "gap": 0.1
+  },
+  {
+   "id": "planet",
+   "who": "N",
+   "text": "And then I left the planet.",
+   "gap": 0.28
+  },
+  {
+   "id": "true",
+   "who": "B",
+   "text": "It was me! He lied for me!",
+   "gap": 0.28
+  },
+  {
+   "id": "chant",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3,
+   "gap": 0.25
+  },
+  {
+   "id": "star",
+   "who": "N",
+   "text": "So now I'm a shooting star. Kids make wishes on me.",
+   "gap": 0.2
+  },
+  {
+   "id": "pony",
+   "who": "K",
+   "text": "I wish for a pony!",
+   "gap": 0.1
+  },
+  {
+   "id": "cant",
+   "who": "N",
+   "text": "I can't do ponies.",
+   "gap": 0.12
+  },
+  {
+   "id": "fall",
+   "who": "N",
+   "text": "And if I ever start to fall, I just say...",
+   "gap": 0.2
+  },
+  {
+   "id": "love",
+   "who": "N",
+   "text": "I love homework!",
+   "gap": 0.3
+  },
+  {
+   "id": "home",
+   "who": "N",
+   "text": "And no, I don't miss home at all.",
+   "gap": 0.75
+  },
+  {
+   "id": "last",
+   "who": "N",
+   "text": "Okay, a lot.",
+   "gap": 2.2
+  }
+ ]
+}

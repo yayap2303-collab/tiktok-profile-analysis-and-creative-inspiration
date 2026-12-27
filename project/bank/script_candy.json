@@ -1,0 +1,202 @@
+{
+ "title": "In this town, every house is made of candy. Except mine.",
+ "caption": "In this town every house is made of candy… except mine 🍭🥦 #fyp #inthistown #Roblox #robloxanimation #candy #huss",
+ "voices": {
+  "W": {
+   "voice": "am_adam",
+   "speed": 0.82,
+   "rate": 1.02,
+   "gain": 0
+  }
+ },
+ "tail": 1.7,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every house is made of candy.",
+   "gap": 0.1
+  },
+  {
+   "id": "roofs",
+   "who": "N",
+   "text": "Gumdrop roofs.",
+   "gap": 0.05
+  },
+  {
+   "id": "trees",
+   "who": "N",
+   "text": "Lollipop trees.",
+   "gap": 0.05
+  },
+  {
+   "id": "hydrant",
+   "who": "N",
+   "text": "Even the fire hydrants pour hot chocolate.",
+   "gap": 0.2
+  },
+  {
+   "id": "except",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.25
+  },
+  {
+   "id": "broc",
+   "who": "N",
+   "text": "My house is made of broccoli.",
+   "gap": 0.35
+  },
+  {
+   "id": "dentist",
+   "who": "N",
+   "text": "Because my dad is a dentist.",
+   "gap": 0.15
+  },
+  {
+   "id": "enemy",
+   "who": "D",
+   "text": "Candy... is the enemy.",
+   "gap": 0.35,
+   "speed": 0.85
+  },
+  {
+   "id": "zoe",
+   "who": "N",
+   "text": "Zoe's roof is cotton candy.",
+   "gap": 0.1
+  },
+  {
+   "id": "liam",
+   "who": "N",
+   "text": "Liam eats his front door for breakfast.",
+   "gap": 0.25
+  },
+  {
+   "id": "smell",
+   "who": "N",
+   "text": "My house smells like a salad bar.",
+   "gap": 0.1
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Hey Huss! Nice salad!",
+   "gap": 0.3
+  },
+  {
+   "id": "bday",
+   "who": "N",
+   "text": "On my birthday, nobody came.",
+   "gap": 0.15
+  },
+  {
+   "id": "cake",
+   "who": "N",
+   "text": "Dad made a broccoli cake.",
+   "gap": 0.45
+  },
+  {
+   "id": "then",
+   "who": "N",
+   "text": "Then the weatherman said three words.",
+   "gap": 0.2
+  },
+  {
+   "id": "rain",
+   "who": "W",
+   "text": "Rain. All. Week.",
+   "gap": 0.35
+  },
+  {
+   "id": "lava",
+   "who": "N",
+   "text": "In a candy town, rain is basically lava.",
+   "gap": 0.2
+  },
+  {
+   "id": "melt1",
+   "who": "N",
+   "text": "The cotton candy went first.",
+   "gap": 0.1
+  },
+  {
+   "id": "melt2",
+   "who": "N",
+   "text": "Then the cookie doors got soggy.",
+   "gap": 0.1
+  },
+  {
+   "id": "soup",
+   "who": "N",
+   "text": "By Friday, the whole town was soup.",
+   "gap": 0.35
+  },
+  {
+   "id": "except2",
+   "who": "N",
+   "text": "Except one house.",
+   "gap": 0.3
+  },
+  {
+   "id": "why",
+   "who": "N",
+   "text": "Turns out, broccoli doesn't melt.",
+   "gap": 0.15
+  },
+  {
+   "id": "told",
+   "who": "D",
+   "text": "Told you.",
+   "gap": 0.3
+  },
+  {
+   "id": "now",
+   "who": "N",
+   "text": "Now everyone lives at my house.",
+   "gap": 0.1
+  },
+  {
+   "id": "all",
+   "who": "N",
+   "text": "All forty-seven of them.",
+   "gap": 0.15
+  },
+  {
+   "id": "even",
+   "who": "N",
+   "text": "Even him.",
+   "gap": 0.2
+  },
+  {
+   "id": "nice",
+   "who": "B",
+   "text": "Nice house.",
+   "gap": 0.4
+  },
+  {
+   "id": "hungry",
+   "who": "N",
+   "text": "But on the first night, everyone got hungry.",
+   "gap": 0.25
+  },
+  {
+   "id": "really",
+   "who": "N",
+   "text": "Really hungry.",
+   "gap": 0.55
+  },
+  {
+   "id": "morning",
+   "who": "N",
+   "text": "By morning, I didn't have a house.",
+   "gap": 1.15
+  },
+  {
+   "id": "grow",
+   "who": "D",
+   "text": "Don't worry, son. I'll grow a bigger one.",
+   "gap": 0.2
+  }
+ ]
+}

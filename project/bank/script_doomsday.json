@@ -1,0 +1,175 @@
+{
+ "title": "In this town, EVERYONE has seen Avengers Doomsday… except ME 😭🙉 (no spoilers)",
+ "caption": "In this town, everyone has seen Avengers Doomsday… except me 🙉 (0 real spoilers, I promise) did you spot HIM in every scene? 👀 #avengersdoomsday #doomsday #marvel #roblox #inthistown #shortstory #robloxanimation #fyp #plottwist #huss",
+ "voices": {
+  "B": {
+   "voice": "am_puck",
+   "speed": 0.98,
+   "rate": 1.2,
+   "gain": 0
+  },
+  "K": {
+   "voice": "af_sky",
+   "speed": 0.92,
+   "rate": 1.5,
+   "gain": 0
+  }
+ },
+ "tail": 1.5,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, everyone has seen Avengers Doomsday... except me."
+  },
+  {
+   "id": "every",
+   "who": "N",
+   "text": "And every single day, somebody tries to spoil it.",
+   "gap": 0.12
+  },
+  {
+   "id": "mon",
+   "who": "N",
+   "text": "Monday. Patrick.",
+   "gap": 0.16
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "He took a deep breath. I took the window.",
+   "gap": 0.14
+  },
+  {
+   "id": "tue",
+   "who": "N",
+   "text": "Tuesday. My soup spelled out the ending.",
+   "gap": 0.2
+  },
+  {
+   "id": "ate",
+   "who": "N",
+   "text": "So I ate the evidence.",
+   "gap": 0.1
+  },
+  {
+   "id": "wed",
+   "who": "N",
+   "text": "Wednesday. It was on the math test.",
+   "gap": 0.2
+  },
+  {
+   "id": "too",
+   "who": "N",
+   "text": "I ate that too.",
+   "gap": 0.1
+  },
+  {
+   "id": "thu",
+   "who": "N",
+   "text": "Thursday. A baby said his first words.",
+   "gap": 0.2
+  },
+  {
+   "id": "goo",
+   "who": "K",
+   "text": "Goo goo, ga ga, and then the hero",
+   "gap": 0.1
+  },
+  {
+   "id": "baby",
+   "who": "N",
+   "text": "I did not eat the baby.",
+   "gap": 0.62
+  },
+  {
+   "id": "fri",
+   "who": "N",
+   "text": "Friday. They wrote it in the sky.",
+   "gap": 0.2
+  },
+  {
+   "id": "bucket",
+   "who": "N",
+   "text": "So I started wearing a bucket.",
+   "gap": 0.1
+  },
+  {
+   "id": "sat",
+   "who": "N",
+   "text": "Saturday. Even the captions tried.",
+   "gap": 0.42
+  },
+  {
+   "id": "sun",
+   "who": "N",
+   "text": "Sunday. Six days. Zero spoilers. One ticket.",
+   "gap": 1.75
+  },
+  {
+   "id": "chant",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "movie",
+   "who": "N",
+   "text": "Front row. Three hours. One giant soda.",
+   "gap": 0.16
+  },
+  {
+   "id": "mistake",
+   "who": "N",
+   "text": "That was a mistake.",
+   "gap": 0.2
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost, almost, almost..."
+  },
+  {
+   "id": "run",
+   "who": "N",
+   "text": "One minute left, I ran to the bathroom.",
+   "gap": 0.14
+  },
+  {
+   "id": "door",
+   "who": "N",
+   "text": "And there it was. On the door. The entire ending.",
+   "gap": 0.42
+  },
+  {
+   "id": "sign",
+   "who": "N",
+   "text": "And it was signed.",
+   "gap": 0.24
+  },
+  {
+   "id": "him",
+   "who": "N",
+   "text": "The soup. The test. The baby. The sky.",
+   "gap": 0.2
+  },
+  {
+   "id": "every2",
+   "who": "N",
+   "text": "Every single time, it was him.",
+   "gap": 0.2
+  },
+  {
+   "id": "name",
+   "who": "N",
+   "text": "Patrick!",
+   "gap": 0.14
+  },
+  {
+   "id": "post",
+   "who": "B",
+   "text": "Wanna hear the post credits scene?",
+   "gap": 0.9
+  }
+ ]
+}

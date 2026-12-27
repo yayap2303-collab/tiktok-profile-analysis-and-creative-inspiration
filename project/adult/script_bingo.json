@@ -1,0 +1,221 @@
+{
+ "title": "In This Town, Every Friday Night, All the Wives Scream YES... Except Mine",
+ "engine": "fish",
+ "takes": 4,
+ "tail": 1.6,
+ "voices": {
+  "N": {
+   "fish": "6eb2ba32c27f4b7fbe149036cc973097",
+   "rate": 1.0,
+   "f0": 195
+  },
+  "L": {
+   "fish": "ee2fa25a56364be9a80d0028eecc6ea4",
+   "rate": 0.98,
+   "f0": 240
+  },
+  "W": {
+   "fish": "ee2fa25a56364be9a80d0028eecc6ea4",
+   "rate": 1.1,
+   "f0": 270
+  },
+  "G": {
+   "fish": "001262690f2a4eea84aa764cc536df24",
+   "rate": 1.06,
+   "f0": 190
+  },
+  "V": {
+   "fish": "001262690f2a4eea84aa764cc536df24",
+   "rate": 1.18,
+   "f0": 212
+  },
+  "O": {
+   "fish": "b0f79e4bac084142a2ca8266bd959ae5",
+   "rate": 0.98,
+   "f0": 128
+  },
+  "T": {
+   "fish": "9ef1568dbcb041969b70f17a83a2d9a9",
+   "rate": 1.04,
+   "f0": 103
+  }
+ },
+ "lines": [
+  {
+   "id": "yes1",
+   "who": "C",
+   "text": "YES! YES! YES!",
+   "tone": "excited women cheering after winning a prize, shouting",
+   "chorus": [
+    "L",
+    "G",
+    "W",
+    "V"
+   ],
+   "gap": 0
+  },
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, *every* wife screams like that on Friday night.",
+   "tone": "confident storyteller, dry comedy",
+   "gap": 0.16
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "Except *mine*.",
+   "tone": "flat, dry, disappointed",
+   "gap": 0.22
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor's wife screamed so *loud*, she cracked a *window*.",
+   "tone": "dry comedy storyteller, jealous",
+   "gap": 0.42
+  },
+  {
+   "id": "doug",
+   "who": "N",
+   "text": "Doug's wife did it *three* times in one night. And came home with a *toaster*.",
+   "tone": "dry comedy storyteller, jealous, then confused",
+   "gap": 0.22
+  },
+  {
+   "id": "earl",
+   "who": "N",
+   "text": "Grandpa Earl can go for four *hours*. He's ninety-*one*.",
+   "tone": "dry comedy storyteller, impressed and hurt",
+   "gap": 0.22
+  },
+  {
+   "id": "nothing",
+   "who": "N",
+   "text": "But my Linda? Eleven *years*. *Nothing*.",
+   "tone": "sad, dry",
+   "gap": 0.26
+  },
+  {
+   "id": "tried",
+   "who": "N",
+   "text": "I tried *everything*. Faster. Slower. Lights *off*.",
+   "tone": "desperate, dry comedy",
+   "gap": 0.36
+  },
+  {
+   "id": "done",
+   "who": "L",
+   "text": "Are you *done*?",
+   "tone": "bored, deadpan, tired",
+   "gap": 0.3,
+   "solo": true
+  },
+  {
+   "id": "prof",
+   "who": "N",
+   "text": "So I went to see a *professional*.",
+   "tone": "embarrassed storyteller, quiet",
+   "gap": 0.3
+  },
+  {
+   "id": "balls",
+   "who": "O",
+   "text": "Well... there's nothing wrong with your *balls*.",
+   "tone": "serious old doctor, thoughtful",
+   "gap": 0.4,
+   "solo": true
+  },
+  {
+   "id": "group",
+   "who": "L",
+   "text": "Honey... maybe it's just better in a *group*.",
+   "tone": "gentle, honest, a little shy",
+   "gap": 0.42,
+   "solo": true
+  },
+  {
+   "id": "mother",
+   "who": "N",
+   "text": "Then last Friday, Linda said she was visiting her *mother*.",
+   "tone": "suspicious storyteller, low",
+   "gap": 0.85
+  },
+  {
+   "id": "florida",
+   "who": "N",
+   "text": "Her mother lives in *Florida*.",
+   "tone": "suspicious, dry",
+   "gap": 0.3
+  },
+  {
+   "id": "heard",
+   "who": "N",
+   "text": "And at nine o'clock... I *heard* it.",
+   "tone": "whispering, scared",
+   "gap": 0.34
+  },
+  {
+   "id": "yes2",
+   "who": "L",
+   "text": "YES! YES! YES!",
+   "tone": "extremely excited, shouting with joy like winning the lottery",
+   "gap": 0.22,
+   "solo": true
+  },
+  {
+   "id": "chad",
+   "who": "N",
+   "text": "That was *Linda*. At *Chad's* house.",
+   "tone": "shocked, heartbroken",
+   "gap": 0.24
+  },
+  {
+   "id": "how",
+   "who": "N",
+   "text": "LINDA! How *COULD* you?!",
+   "tone": "screaming, heartbroken, dramatic",
+   "gap": 1.55,
+   "solo": true
+  },
+  {
+   "id": "bingo",
+   "who": "L",
+   "text": "Um... *bingo*?",
+   "tone": "confused, small voice",
+   "gap": 1.45,
+   "solo": true
+  },
+  {
+   "id": "think",
+   "who": "L",
+   "text": "Gary... what did you *think* we were doing?",
+   "tone": "confused, a little suspicious",
+   "gap": 1.05,
+   "solo": true
+  },
+  {
+   "id": "sat",
+   "who": "N",
+   "text": "So I sat down. One card. One *ball*. And...",
+   "tone": "quiet storyteller, building suspense",
+   "gap": 1.25
+  },
+  {
+   "id": "yes3",
+   "who": "N",
+   "text": "YES! YES! *YES!*",
+   "tone": "screaming with joy, going crazy",
+   "gap": 0.4,
+   "solo": true
+  },
+  {
+   "id": "good",
+   "who": "O",
+   "text": "Good for *Linda*.",
+   "tone": "calm, warm, pleased old man",
+   "gap": 0.75,
+   "solo": true
+  }
+ ]
+}

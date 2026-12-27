@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const canvas = document.getElementById('c');
+const r = new THREE.WebGLRenderer({canvas, antialias:true, preserveDrawingBuffer:true});
+r.setSize(1080,1920,false); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+const s = new THREE.Scene(); s.background = new THREE.Color(0x7ec0ff);
+const cam = new THREE.PerspectiveCamera(50, 1080/1920, 0.1, 500); cam.position.set(0,3,10); cam.lookAt(0,1.5,0);
+s.add(new THREE.HemisphereLight(0xcfe8ff, 0x6a8f4a, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(8,14,6); sun.castShadow = true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20}); s.add(sun);
+const g = new THREE.Mesh(new THREE.PlaneGeometry(200,200), new THREE.MeshStandardMaterial({color:0x7cc35b, roughness:1})); g.rotation.x=-Math.PI/2; g.receiveShadow=true; s.add(g);
+const geo = new RoundedBoxGeometry(1,1,1,4,0.12);
+for (let i=0;i<300;i++){ const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(Math.random(),0.6,0.6), roughness:0.85})); m.position.set((Math.random()-0.5)*30, 0.5+Math.random()*2, -Math.random()*40); m.castShadow=true; m.receiveShadow=true; s.add(m);}
+window.renderAt = (t) => { cam.position.x = Math.sin(t)*3; cam.lookAt(0,1.5,0); r.render(s,cam); return true; };
+window.ready = true;
+</script></body></html>

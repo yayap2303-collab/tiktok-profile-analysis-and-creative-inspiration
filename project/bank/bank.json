@@ -1,0 +1,1022 @@
+[
+ {
+  "slug": "shadow",
+  "title": "In this town, every shadow goes out partying at night. Except mine.",
+  "caption": "In this town every shadow goes out partying… except mine 🌑 #huss #inthistown #shadow #newyear #robloxanimation #robloxstory",
+  "trend": "New Year’s Eve countdown + fireworks (Dec 31), \"Huss Huss Huss\" chant meme",
+  "twist": "Fireworks wipe out every shadow at the party; the boring shadow that copied the kid’s training all year is the only one strong enough to bring them back. Ending: at noon every shadow is tiny… except his.",
+  "visual_notes": [
+   "Shadows = flat matte-black versions of each character (same rig, black material, glowing white eyes)",
+   "Shadow Club = party house with UV lights",
+   "Climax: white-out flash from fireworks, shadows fade to nothing",
+   "Final shot: noon sun overhead, everyone stands on a dot of shadow, the kid’s shadow stretches across the whole street"
+  ],
+  "lines": [
+   {
+    "id": "hook",
+    "who": "N",
+    "text": "In this town, every shadow goes out partying at night."
+   },
+   {
+    "id": "except1",
+    "who": "N",
+    "text": "Except mine.",
+    "gap": 0.15
+   },
+   {
+    "id": "huss1",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "mail",
+    "who": "N",
+    "text": "You see, the mailman's shadow delivers the mail. Faster than him.",
+    "gap": 0.14
+   },
+   {
+    "id": "grandma",
+    "who": "N",
+    "text": "Grandma's shadow does her knitting. Mostly scarves for other shadows."
+   },
+   {
+    "id": "mayor",
+    "who": "N",
+    "text": "The mayor's shadow got elected. The mayor still doesn't know."
+   },
+   {
+    "id": "club",
+    "who": "N",
+    "text": "And every night, every shadow in town sneaks off to the Shadow Club.",
+    "gap": 0.16
+   },
+   {
+    "id": "except2",
+    "who": "N",
+    "text": "Except mine.",
+    "gap": 0.22
+   },
+   {
+    "id": "wall",
+    "who": "N",
+    "text": "Mine just stays on the wall. Doing exactly what I do."
+   },
+   {
+    "id": "bully",
+    "who": "B",
+    "text": "Bro, your shadow is so boring."
+   },
+   {
+    "id": "train",
+    "who": "N",
+    "text": "So I started training. And he started training. Because he has to."
+   },
+   {
+    "id": "huss2",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "partying",
+    "who": "N",
+    "text": "While they're out partying, by the way, we're doing push-ups. Same push-ups. Same time."
+   },
+   {
+    "id": "nye",
+    "who": "N",
+    "text": "Then came New Year’s Eve. The biggest Shadow Club party ever.",
+    "gap": 0.3
+   },
+   {
+    "id": "fireworks",
+    "who": "N",
+    "text": "At midnight, the fireworks went off. So bright, every shadow in the club vanished."
+   },
+   {
+    "id": "lost",
+    "who": "N",
+    "text": "The whole town lost their shadows."
+   },
+   {
+    "id": "mayorq",
+    "who": "M",
+    "text": "Who is going to give my speeches?!",
+    "gap": 0.08
+   },
+   {
+    "id": "peeled",
+    "who": "N",
+    "text": "That’s when my shadow peeled off the wall. For the first time ever.",
+    "gap": 0.55
+   },
+   {
+    "id": "breath",
+    "who": "N",
+    "text": "He walked into the light. He took the deepest breath in history."
+   },
+   {
+    "id": "bighuss",
+    "who": "S",
+    "text": "Huss!",
+    "huss": 1,
+    "gap": 0.6
+   },
+   {
+    "id": "back",
+    "who": "N",
+    "text": "The fireworks blew out. Every shadow came right back."
+   },
+   {
+    "id": "copy",
+    "who": "N",
+    "text": "Turns out, copying me all year made him the strongest shadow in town."
+   },
+   {
+    "id": "noon",
+    "who": "N",
+    "text": "Now it’s noon. Every shadow in town is tiny.",
+    "gap": 0.5
+   },
+   {
+    "id": "except3",
+    "who": "N",
+    "text": "Except mine.",
+    "gap": 0.12
+   },
+   {
+    "id": "huss3",
+    "who": "N",
+    "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+    "huss": 6
+   }
+  ]
+ },
+ {
+  "slug": "resolution",
+  "title": "In this town, every New Year’s resolution comes true at midnight. Except mine.",
+  "caption": "In this town every New Year’s resolution comes true… except mine 🎆 #huss #inthistown #newyearsresolution #2027 #robloxanimation",
+  "trend": "New Year’s resolutions / \"new year new me\" (late Dec – early Jan)",
+  "twist": "His resolution (“a huss so loud it changes the weather”) fails for a whole year, then unjams the stuck countdown ball. Ending: in July, every huss makes it snow on the beach.",
+  "visual_notes": [
+   "Resolutions shown as floating glowing text bubbles above each head at 11:59",
+   "Baker literally floats (“rise early”), grandma becomes a triangle (“get in shape”), the mayor is followed by 400 people",
+   "Giant countdown ball on the town hall roof, jammed at “2”",
+   "Final shot: summer beach, kid husses, snow falls on sunbathers"
+  ],
+  "lines": [
+   {
+    "id": "hook",
+    "who": "N",
+    "text": "In this town, every New Year’s resolution comes true at midnight."
+   },
+   {
+    "id": "except1",
+    "who": "N",
+    "text": "Except mine.",
+    "gap": 0.15
+   },
+   {
+    "id": "huss1",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "baker",
+    "who": "N",
+    "text": "You see, the baker wanted to rise early. Now he floats.",
+    "gap": 0.14
+   },
+   {
+    "id": "grandma",
+    "who": "N",
+    "text": "Grandma wanted to get in shape. She’s a triangle now."
+   },
+   {
+    "id": "mayor",
+    "who": "N",
+    "text": "The mayor wanted more followers. Now four hundred people follow him everywhere."
+   },
+   {
+    "id": "mayor2",
+    "who": "N",
+    "text": "Even to the bathroom."
+   },
+   {
+    "id": "mine",
+    "who": "N",
+    "text": "My resolution? A huss so loud it changes the weather.",
+    "gap": 0.2
+   },
+   {
+    "id": "midnight",
+    "who": "N",
+    "text": "At midnight, everyone’s resolution came true. Mine just didn’t.",
+    "gap": 0.2
+   },
+   {
+    "id": "nothing",
+    "who": "N",
+    "text": "Nothing. Not even a breeze."
+   },
+   {
+    "id": "bully",
+    "who": "B",
+    "text": "Bro, your resolution is broken."
+   },
+   {
+    "id": "bully2",
+    "who": "N",
+    "text": "His resolution was to be meaner. It worked."
+   },
+   {
+    "id": "train",
+    "who": "N",
+    "text": "So I trained. Every single day."
+   },
+   {
+    "id": "huss2",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "partying",
+    "who": "N",
+    "text": "While they're out partying, by the way, I'm doing huss reps in the snow. Three hundred and sixty five days."
+   },
+   {
+    "id": "nextyear",
+    "who": "N",
+    "text": "Then came next New Year’s Eve.",
+    "gap": 0.3
+   },
+   {
+    "id": "stuck",
+    "who": "N",
+    "text": "The countdown ball got stuck. Two seconds before midnight."
+   },
+   {
+    "id": "frozen",
+    "who": "N",
+    "text": "If the ball doesn’t drop, nobody’s resolution comes true."
+   },
+   {
+    "id": "triangle",
+    "who": "N",
+    "text": "Grandma was going to be a triangle forever."
+   },
+   {
+    "id": "mayorq",
+    "who": "M",
+    "text": "My followers are leaving!",
+    "gap": 0.08
+   },
+   {
+    "id": "looked",
+    "who": "N",
+    "text": "Everybody looked at the sky. Then at me."
+   },
+   {
+    "id": "stepped",
+    "who": "N",
+    "text": "I stepped up. And took the deepest breath of my life.",
+    "gap": 0.4
+   },
+   {
+    "id": "bighuss",
+    "who": "N",
+    "text": "Huss!",
+    "huss": 1,
+    "style": "big",
+    "gap": 0.6
+   },
+   {
+    "id": "dropped",
+    "who": "N",
+    "text": "The ball dropped. The fireworks went off. And then, it started snowing."
+   },
+   {
+    "id": "needed",
+    "who": "N",
+    "text": "Turns out, my resolution came true. It just needed a year."
+   },
+   {
+    "id": "july",
+    "who": "N",
+    "text": "Now, it’s July.",
+    "speed": 0.98,
+    "gap": 0.5
+   },
+   {
+    "id": "snow",
+    "who": "N",
+    "text": "And every time I huss, it snows.",
+    "gap": 0.12
+   },
+   {
+    "id": "huss3",
+    "who": "N",
+    "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+    "huss": 6
+   }
+  ]
+ },
+ {
+  "slug": "charge",
+  "title": "In this town, every huss charges your phone. Except mine.",
+  "caption": "In this town every huss charges your phone… except mine 🔋 #huss #inthistown #christmas #blackout #robloxanimation",
+  "trend": "Christmas Eve + \"phone on 1%\" relatable humour",
+  "twist": "His huss only gives 1%. On Christmas Eve the whole town blacks out and Santa can’t find it; a year of training lets him power every light at once. Ending: his phone is still on 1%, but the whole town plugs into him.",
+  "visual_notes": [
+   "Battery HUD pops above each character after a huss (green 100% vs his red 1%)",
+   "Grandma charges the whole bingo hall, the mayor’s huss lights the town Christmas tree",
+   "Climax on the town hall roof: one huss turns on every window, lamp and string light in sequence",
+   "Final shot: a power strip of townsfolk cables plugged into the kid"
+  ],
+  "lines": [
+   {
+    "id": "hook",
+    "who": "N",
+    "text": "In this town, every huss charges your phone."
+   },
+   {
+    "id": "except1",
+    "who": "N",
+    "text": "Except mine.",
+    "gap": 0.15
+   },
+   {
+    "id": "huss1",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "dj",
+    "who": "N",
+    "text": "You see, the DJ husses once and his phone lasts a week.",
+    "gap": 0.14
+   },
+   {
+    "id": "grandma",
+    "who": "N",
+    "text": "Grandma husses so hard she powers the whole bingo hall."
+   },
+   {
+    "id": "mayor",
+    "who": "N",
+    "text": "The mayor’s huss lights up the town Christmas tree."
+   },
+   {
+    "id": "couch",
+    "who": "N",
+    "text": "From his couch."
+   },
+   {
+    "id": "mine",
+    "who": "N",
+    "text": "My huss? One percent.",
+    "gap": 0.2
+   },
+   {
+    "id": "mine2",
+    "who": "N",
+    "text": "Sometimes it takes one percent."
+   },
+   {
+    "id": "party",
+    "who": "N",
+    "text": "And every night, the whole town throws a huss party. Everyone at a hundred percent. Except me.",
+    "gap": 0.2
+   },
+   {
+    "id": "bully",
+    "who": "B",
+    "text": "Bro, your huss is on low power mode."
+   },
+   {
+    "id": "train",
+    "who": "N",
+    "text": "So I trained."
+   },
+   {
+    "id": "train2",
+    "who": "N",
+    "text": "Every morning. Every night. Even on one percent."
+   },
+   {
+    "id": "huss2",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "partying",
+    "who": "N",
+    "text": "While they're out partying, by the way, I'm in my room hussing into a potato battery."
+   },
+   {
+    "id": "eve",
+    "who": "N",
+    "text": "Then came Christmas Eve.",
+    "gap": 0.3
+   },
+   {
+    "id": "blackout",
+    "who": "N",
+    "text": "Everybody hussed so much at the party, the whole town blacked out."
+   },
+   {
+    "id": "dark",
+    "who": "N",
+    "text": "Every phone died. Every light went off. Santa couldn’t find us."
+   },
+   {
+    "id": "dj2",
+    "who": "D",
+    "text": "Bro... the music stopped.",
+    "gap": 0.4
+   },
+   {
+    "id": "mayorq",
+    "who": "M",
+    "text": "Somebody huss something!",
+    "gap": 0.08
+   },
+   {
+    "id": "roof",
+    "who": "N",
+    "text": "I climbed to the top of the town hall. And took the deepest breath ever.",
+    "gap": 0.4
+   },
+   {
+    "id": "lookup",
+    "who": "N",
+    "text": "Everybody looked up."
+   },
+   {
+    "id": "bighuss",
+    "who": "N",
+    "text": "Huss!",
+    "huss": 1,
+    "style": "big",
+    "gap": 0.6
+   },
+   {
+    "id": "lights",
+    "who": "N",
+    "text": "Every light in town came on. Every phone hit a hundred. Santa landed."
+   },
+   {
+    "id": "charging",
+    "who": "N",
+    "text": "Turns out, all that training was charging something. It was me."
+   },
+   {
+    "id": "now",
+    "who": "N",
+    "text": "Now my phone is still on one percent.",
+    "gap": 0.4
+   },
+   {
+    "id": "honest",
+    "who": "N",
+    "text": "Honestly? I stopped checking."
+   },
+   {
+    "id": "plug",
+    "who": "N",
+    "text": "But the whole town plugs into me.",
+    "gap": 0.12
+   },
+   {
+    "id": "huss3",
+    "who": "N",
+    "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+    "huss": 6
+   }
+  ]
+ },
+ {
+  "slug": "petrock",
+  "title": "In this town, every pet can talk on Christmas Eve. Except mine.",
+  "caption": "In this town every pet can talk on Christmas Eve… except mine 🪨 #huss #inthistown #petrock #christmas #robloxanimation",
+  "trend": "Christmas Eve folklore (“animals talk at midnight”) + pet content",
+  "twist": "His pet is a rock named Kevin. When the chatter of every talking pet drowns out Santa’s sleigh bells, silent Kevin delivers one huss that quiets the whole town. Ending: next Christmas every pet is talking… except Kevin. He’s training.",
+  "visual_notes": [
+   "Kevin = grey rounded rock with a tiny sweatband and painted eyebrows",
+   "Talking pets get speech bubbles that stack up until they cover the sky",
+   "Kevin “does the weight”: the kid curls him during training",
+   "Climax: Kevin rolls to the middle of the town square, frost shockwave"
+  ],
+  "lines": [
+   {
+    "id": "hook",
+    "who": "N",
+    "text": "In this town, every pet can talk on Christmas Eve."
+   },
+   {
+    "id": "except1",
+    "who": "N",
+    "text": "Except mine.",
+    "gap": 0.15
+   },
+   {
+    "id": "huss1",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "cat",
+    "who": "N",
+    "text": "You see, the baker's cat gives cooking advice. Mostly about fish.",
+    "gap": 0.14
+   },
+   {
+    "id": "parrot",
+    "who": "N",
+    "text": "Grandma's parrot does her taxes."
+   },
+   {
+    "id": "refund",
+    "who": "N",
+    "text": "She gets a refund every year."
+   },
+   {
+    "id": "dog",
+    "who": "N",
+    "text": "The mayor's dog runs for mayor every year. He's winning."
+   },
+   {
+    "id": "rock",
+    "who": "N",
+    "text": "And mine? Mine is a rock.",
+    "gap": 0.2
+   },
+   {
+    "id": "kevin",
+    "who": "N",
+    "text": "His name is Kevin.",
+    "gap": 0.2
+   },
+   {
+    "id": "bully",
+    "who": "B",
+    "text": "Bro, your pet is literally a rock."
+   },
+   {
+    "id": "believes",
+    "who": "N",
+    "text": "He doesn't bark. He doesn't blink. He just believes in me."
+   },
+   {
+    "id": "train",
+    "who": "N",
+    "text": "So every night, we train. I do the push-ups. Kevin does the weight."
+   },
+   {
+    "id": "huss2",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "partying",
+    "who": "N",
+    "text": "While they're out partying, by the way, Kevin and I are in the snow."
+   },
+   {
+    "id": "eve",
+    "who": "N",
+    "text": "Then came Christmas Eve.",
+    "gap": 0.3
+   },
+   {
+    "id": "talking",
+    "who": "N",
+    "text": "Every pet in town started talking at once. And they would not stop."
+   },
+   {
+    "id": "santa",
+    "who": "N",
+    "text": "Nobody could hear Santa's sleigh bells. He was about to fly right past us."
+   },
+   {
+    "id": "speech",
+    "who": "N",
+    "text": "The mayor's dog was giving a speech. To himself."
+   },
+   {
+    "id": "mayorq",
+    "who": "M",
+    "text": "Everybody be quiet!",
+    "gap": 0.08
+   },
+   {
+    "id": "nobody",
+    "who": "N",
+    "text": "Nobody was quiet.",
+    "gap": 0.3
+   },
+   {
+    "id": "rolled",
+    "who": "N",
+    "text": "That’s when Kevin rolled into the town square.",
+    "gap": 0.4
+   },
+   {
+    "id": "breath",
+    "who": "N",
+    "text": "He took the deepest breath in rock history."
+   },
+   {
+    "id": "bighuss",
+    "who": "S",
+    "text": "Huss!",
+    "huss": 1,
+    "gap": 0.6
+   },
+   {
+    "id": "silent",
+    "who": "N",
+    "text": "The whole town went silent. Santa landed."
+   },
+   {
+    "id": "sat",
+    "who": "N",
+    "text": "Every pet sat down."
+   },
+   {
+    "id": "listening",
+    "who": "N",
+    "text": "Turns out, Kevin was the only one listening the whole time."
+   },
+   {
+    "id": "again",
+    "who": "N",
+    "text": "Now it’s Christmas again. Every pet is talking.",
+    "gap": 0.4
+   },
+   {
+    "id": "except3",
+    "who": "N",
+    "text": "Except Kevin. He’s training.",
+    "gap": 0.12
+   },
+   {
+    "id": "huss3",
+    "who": "N",
+    "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+    "huss": 6
+   }
+  ]
+ },
+ {
+  "slug": "gingerbread",
+  "title": "In this town, every gingerbread man runs away. Except mine.",
+  "caption": "In this town every gingerbread man runs away… except mine 🍪 #huss #inthistown #gingerbread #christmasbaking #robloxanimation",
+  "trend": "Holiday baking + the public-domain “run, run, as fast as you can” folk tale",
+  "twist": "His gingerbread man refuses to run. When every runaway cookie is cornered by the fox at the frozen river, the one that never ran scares the fox off with a single huss. Ending: in July every gingerbread man is stale… except his.",
+  "visual_notes": [
+   "Gingerbread men = flat brown cookie rigs with icing faces and gumdrop buttons",
+   "Runaway cookies leave crumb trails and shout “catch me!”",
+   "Fox = orange low-poly fox with a napkin tied around its neck",
+   "Final: summer kitchen, all cookies crumbling, his flexes"
+  ],
+  "lines": [
+   {
+    "id": "hook",
+    "who": "N",
+    "text": "In this town, every gingerbread man runs away."
+   },
+   {
+    "id": "except1",
+    "who": "N",
+    "text": "Except mine.",
+    "gap": 0.15
+   },
+   {
+    "id": "huss1",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "baker",
+    "who": "N",
+    "text": "You see, the baker's gingerbread men run marathons.",
+    "gap": 0.14
+   },
+   {
+    "id": "grandma",
+    "who": "N",
+    "text": "Grandma's run parkour off the cookie jar."
+   },
+   {
+    "id": "mayor",
+    "who": "N",
+    "text": "The mayor's run for office. One of them is the mayor now."
+   },
+   {
+    "id": "mine",
+    "who": "N",
+    "text": "My cookie? He walks.",
+    "gap": 0.2
+   },
+   {
+    "id": "mine2",
+    "who": "N",
+    "text": "Slowly. Like he’s got somewhere better to be."
+   },
+   {
+    "id": "race",
+    "who": "N",
+    "text": "And every night, every gingerbread man in town races to the bakery. Except mine.",
+    "gap": 0.2
+   },
+   {
+    "id": "bully",
+    "who": "B",
+    "text": "Bro, your cookie is lazy."
+   },
+   {
+    "id": "stares",
+    "who": "N",
+    "text": "He doesn't run. He doesn't jump. He just stares at the oven."
+   },
+   {
+    "id": "train",
+    "who": "N",
+    "text": "So we started training. I run. He watches me run."
+   },
+   {
+    "id": "huss2",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "partying",
+    "who": "N",
+    "text": "While they're out partying, by the way, we're doing laps around the oven."
+   },
+   {
+    "id": "eve",
+    "who": "N",
+    "text": "Then came Christmas Eve.",
+    "gap": 0.3
+   },
+   {
+    "id": "river",
+    "who": "N",
+    "text": "Every gingerbread man in town ran all the way to the frozen river."
+   },
+   {
+    "id": "fox",
+    "who": "N",
+    "text": "Where the fox was waiting. With a napkin."
+   },
+   {
+    "id": "backflip",
+    "who": "N",
+    "text": "Grandma's parkour cookie tried a backflip. Into the river."
+   },
+   {
+    "id": "grandmaq",
+    "who": "M",
+    "text": "Somebody save the cookies!",
+    "gap": 0.08
+   },
+   {
+    "id": "walked",
+    "who": "N",
+    "text": "That’s when mine walked up. Slowly.",
+    "gap": 0.4
+   },
+   {
+    "id": "quiet",
+    "who": "N",
+    "text": "Everybody went quiet."
+   },
+   {
+    "id": "breath",
+    "who": "N",
+    "text": "He looked at the fox. And took the deepest breath a cookie ever took."
+   },
+   {
+    "id": "bighuss",
+    "who": "S",
+    "text": "Huss!",
+    "huss": 1,
+    "gap": 0.6
+   },
+   {
+    "id": "ran",
+    "who": "N",
+    "text": "The fox ran. For the first time in his life."
+   },
+   {
+    "id": "turns",
+    "who": "N",
+    "text": "Turns out, he never ran because he never had to."
+   },
+   {
+    "id": "july",
+    "who": "N",
+    "text": "Now, it’s July.",
+    "speed": 0.98,
+    "gap": 0.5
+   },
+   {
+    "id": "stale",
+    "who": "N",
+    "text": "Every gingerbread man in town is stale. Except mine.",
+    "gap": 0.12
+   },
+   {
+    "id": "huss3",
+    "who": "N",
+    "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+    "huss": 6
+   }
+  ]
+ },
+ {
+  "slug": "grandma",
+  "title": "In this town, every grandma has a superpower. Except mine.",
+  "caption": "In this town every grandma has a superpower… except mine 👵 #huss #inthistown #grandma #christmas #robloxanimation",
+  "trend": "Wholesome grandma content + Christmas cookies",
+  "twist": "Every grandma flies, lifts cars or shoots lasers; his just bakes normal cookies. When a giant snowstorm buries the town, her cookies are the only fuel for his record huss. Ending: every grandma wants her recipe now; she is training.",
+  "visual_notes": [
+   "Superhero grandmas with capes over cardigans, glowing hair buns",
+   "His grandma’s cookie tray glows like a power-up in the climax",
+   "Snowstorm buries houses up to the roofs, kid eats one cookie: eyes glow, huss clears the street like a snowplough",
+   "Final: grandma in a sweatband doing push-ups"
+  ],
+  "lines": [
+   {
+    "id": "hook",
+    "who": "N",
+    "text": "In this town, every grandma has a superpower."
+   },
+   {
+    "id": "except1",
+    "who": "N",
+    "text": "Except mine.",
+    "gap": 0.15
+   },
+   {
+    "id": "huss1",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "fly",
+    "who": "N",
+    "text": "You see, Tyler's grandma can fly. She does the Christmas lights.",
+    "gap": 0.14
+   },
+   {
+    "id": "lift",
+    "who": "N",
+    "text": "The mayor's grandma can lift a bus. She parks it wherever she wants."
+   },
+   {
+    "id": "laser",
+    "who": "N",
+    "text": "The baker's grandma shoots lasers. Perfect toast. Every time."
+   },
+   {
+    "id": "mine",
+    "who": "N",
+    "text": "My grandma? She bakes cookies.",
+    "gap": 0.2
+   },
+   {
+    "id": "normal",
+    "who": "N",
+    "text": "Normal cookies."
+   },
+   {
+    "id": "cant",
+    "who": "N",
+    "text": "She can't fly. She can't lift a bus. She just bakes."
+   },
+   {
+    "id": "bully",
+    "who": "B",
+    "text": "Bro, your grandma is just a grandma."
+   },
+   {
+    "id": "train",
+    "who": "N",
+    "text": "So I trained. She baked."
+   },
+   {
+    "id": "percookie",
+    "who": "N",
+    "text": "Every morning. One push-up per cookie."
+   },
+   {
+    "id": "huss2",
+    "who": "N",
+    "text": "Huss! Huss! Huss!",
+    "huss": 3
+   },
+   {
+    "id": "partying",
+    "who": "N",
+    "text": "While they're out partying, by the way, I'm eating cookies in the snow. Doing push-ups."
+   },
+   {
+    "id": "storm",
+    "who": "N",
+    "text": "Then came the biggest snowstorm in history.",
+    "gap": 0.3
+   },
+   {
+    "id": "buried",
+    "who": "N",
+    "text": "It buried the whole town. Up to the roofs."
+   },
+   {
+    "id": "powers",
+    "who": "N",
+    "text": "The cold froze every grandma’s superpower."
+   },
+   {
+    "id": "roof",
+    "who": "N",
+    "text": "Tyler's grandma was stuck on a roof. With the Christmas lights."
+   },
+   {
+    "id": "mayorq",
+    "who": "M",
+    "text": "We are not getting out of here!",
+    "gap": 0.08
+   },
+   {
+    "id": "still",
+    "who": "N",
+    "text": "Everybody looked at my grandma. She was still baking."
+   },
+   {
+    "id": "cookie",
+    "who": "N",
+    "text": "That’s when grandma handed me one cookie.",
+    "gap": 0.4
+   },
+   {
+    "id": "breath",
+    "who": "N",
+    "text": "I ate it. And took the deepest breath of my life."
+   },
+   {
+    "id": "bighuss",
+    "who": "N",
+    "text": "Huss!",
+    "huss": 1,
+    "style": "big",
+    "gap": 0.6
+   },
+   {
+    "id": "melted",
+    "who": "N",
+    "text": "The snow blew right off every house in town."
+   },
+   {
+    "id": "landed",
+    "who": "N",
+    "text": "Tyler's grandma landed safely."
+   },
+   {
+    "id": "turns",
+    "who": "N",
+    "text": "Turns out, grandma’s cookies were the superpower the whole time."
+   },
+   {
+    "id": "now",
+    "who": "N",
+    "text": "Now every grandma wants her recipe.",
+    "gap": 0.4
+   },
+   {
+    "id": "training",
+    "who": "N",
+    "text": "She’s too busy training.",
+    "gap": 0.12
+   },
+   {
+    "id": "huss3",
+    "who": "N",
+    "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+    "huss": 6
+   }
+  ]
+ }
+]

@@ -1,0 +1,173 @@
+{
+ "title": "The Boy With One Color, Part 1",
+ "engine": "fish",
+ "takes": 3,
+ "tail": 0.55,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, if you *lose* a dance battle, you lose your *COLOR*.",
+   "tone": "excited storyteller, urgent",
+   "gap": 0
+  },
+  {
+   "id": "ever",
+   "who": "N",
+   "text": "*Forever*.",
+   "tone": "low, serious",
+   "gap": 0.12,
+   "solo": true
+  },
+  {
+   "id": "gray",
+   "who": "N",
+   "text": "And gray people can't hear *music*.",
+   "tone": "serious storyteller",
+   "gap": 0.18
+  },
+  {
+   "id": "prism",
+   "who": "N",
+   "text": "This is Prism. He has nine hundred ninety-nine colors.",
+   "tone": "awed storyteller",
+   "gap": 0.26
+  },
+  {
+   "id": "sit",
+   "who": "N",
+   "text": "He's so good, he wins sitting *DOWN*.",
+   "tone": "excited",
+   "gap": 0.1
+  },
+  {
+   "id": "one",
+   "who": "N",
+   "text": "Me? I have *one*.",
+   "tone": "small, honest",
+   "gap": 0.42
+  },
+  {
+   "id": "gran",
+   "who": "N",
+   "text": "Grandma gave it to me, the night Prism took all of hers.",
+   "tone": "soft, sad storyteller",
+   "gap": 0.16
+  },
+  {
+   "id": "since",
+   "who": "N",
+   "text": "She hasn't danced since.",
+   "tone": "soft, sad",
+   "gap": 0.14
+  },
+  {
+   "id": "plan",
+   "who": "N",
+   "text": "So I signed up, to win them *back*.",
+   "tone": "determined",
+   "gap": 0.24
+  },
+  {
+   "id": "prob",
+   "who": "N",
+   "text": "One problem. I only know one *move*.",
+   "tone": "nervous, funny",
+   "gap": 0.16
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3,
+   "gap": 0.2
+  },
+  {
+   "id": "flash",
+   "who": "N",
+   "text": "First round: Flash. *Twelve* colors, and he can floss at two hundred miles an *hour*!",
+   "tone": "excited sports commentator",
+   "gap": 0.95
+  },
+  {
+   "id": "turn",
+   "who": "N",
+   "text": "My turn.",
+   "tone": "nervous, quiet",
+   "gap": 4.6,
+   "solo": true
+  },
+  {
+   "id": "huss2",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3,
+   "gap": 0.35
+  },
+  {
+   "id": "fade",
+   "who": "N",
+   "text": "Nobody clapped. And my orange started to *fade*.",
+   "tone": "worried, quiet",
+   "gap": 0.85
+  },
+  {
+   "id": "stomp",
+   "who": "N",
+   "text": "Then I heard a *stomp*.",
+   "tone": "surprised whisper",
+   "gap": 0.22
+  },
+  {
+   "id": "feel",
+   "who": "N",
+   "text": "It was Grandma. She couldn't *hear* my beat, but she could *FEEL* it.",
+   "tone": "excited, moved, building",
+   "gap": 1.0
+  },
+  {
+   "id": "all",
+   "who": "N",
+   "text": "And so could every gray person in *TOWN*!",
+   "tone": "very excited, shouting",
+   "gap": 0.14
+  },
+  {
+   "id": "music",
+   "who": "G",
+   "text": "Is that... *music*?",
+   "tone": "amazed, moved to tears",
+   "gap": 11.0,
+   "solo": true
+  },
+  {
+   "id": "back",
+   "who": "N",
+   "text": "One by one, their colors came *back*.",
+   "tone": "happy, amazed",
+   "gap": 0.2
+  },
+  {
+   "id": "stood",
+   "who": "N",
+   "text": "And for the first time in forty *years*, the champion stood *UP*.",
+   "tone": "dramatic, slow, awed",
+   "gap": 0.35
+  },
+  {
+   "id": "me",
+   "who": "T",
+   "text": "Tomorrow, you dance against *ME*.",
+   "tone": "deep, menacing giant",
+   "gap": 0.75,
+   "solo": true
+  },
+  {
+   "id": "part",
+   "who": "N",
+   "text": "Part two is coming. What *color* should I wear? Comment it!",
+   "tone": "excited, clear",
+   "gap": 0.35
+  }
+ ]
+}

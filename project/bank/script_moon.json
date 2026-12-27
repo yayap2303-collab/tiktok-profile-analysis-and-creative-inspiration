@@ -1,0 +1,196 @@
+{
+ "title": "In this town, everyone flies to school in a rocket. Except me.",
+ "caption": "In this town everyone flies to school in a rocket… except me 🚀 #huss #inthistown #space #moon #robloxanimation",
+ "lines": [
+  {
+   "id": "cold",
+   "who": "N",
+   "text": "This is me. Stuck in space. On a pogo stick.",
+   "gap": 0.15
+  },
+  {
+   "id": "wonder",
+   "who": "N",
+   "text": "You're probably wondering how I got here.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, everyone flies to school in a rocket.",
+   "gap": 0.1
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except me.",
+   "gap": 0.2
+  },
+  {
+   "id": "mom",
+   "who": "N",
+   "text": "My mom says rockets are too dangerous.",
+   "gap": 0.1
+  },
+  {
+   "id": "gave",
+   "who": "N",
+   "text": "So she got me this.",
+   "gap": 0.25
+  },
+  {
+   "id": "pogo",
+   "who": "N",
+   "text": "A pogo stick.",
+   "gap": 0.2
+  },
+  {
+   "id": "ava",
+   "who": "N",
+   "text": "Ruby's rocket has a hot tub.",
+   "gap": 0.08
+  },
+  {
+   "id": "leo",
+   "who": "N",
+   "text": "Leo's rocket has a water slide.",
+   "gap": 0.08
+  },
+  {
+   "id": "dog",
+   "who": "N",
+   "text": "Even the dog has a rocket. With a cup holder.",
+   "gap": 0.15
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Hey pogo boy! See you at school. Next week.",
+   "gap": 0.15
+  },
+  {
+   "id": "every",
+   "who": "N",
+   "text": "So every morning, they blasted off. And every morning, I bounced.",
+   "gap": 0.12
+  },
+  {
+   "id": "late",
+   "who": "N",
+   "text": "I was late. Every. Single. Day.",
+   "gap": 0.12
+  },
+  {
+   "id": "attend",
+   "who": "M",
+   "text": "Ruby? Leo? Huss?",
+   "gap": 0.15,
+   "speed": 0.72
+  },
+  {
+   "id": "still",
+   "who": "B",
+   "text": "Still bouncing!",
+   "gap": 0.2
+  },
+  {
+   "id": "trip",
+   "who": "N",
+   "text": "Then came the big field trip. To the Space Zoo, on the dark side of the moon.",
+   "gap": 0.1
+  },
+  {
+   "id": "count",
+   "who": "N",
+   "text": "Everybody got in their rockets. Three. Two. One.",
+   "gap": 0.3
+  },
+  {
+   "id": "nothing",
+   "who": "N",
+   "text": "Nothing.",
+   "gap": 0.45
+  },
+  {
+   "id": "fuel",
+   "who": "N",
+   "text": "Somebody forgot to fill up the rockets.",
+   "gap": 0.1
+  },
+  {
+   "id": "teacher",
+   "who": "M",
+   "text": "Field trip's canceled!",
+   "gap": 0.15
+  },
+  {
+   "id": "looked",
+   "who": "N",
+   "text": "And then everybody looked at me.",
+   "gap": 0.12
+  },
+  {
+   "id": "legs",
+   "who": "N",
+   "text": "I don't need fuel. I have legs.",
+   "gap": 0.12
+  },
+  {
+   "id": "bounce",
+   "who": "N",
+   "text": "One bounce. Two bounces. Three bounces.",
+   "gap": 0.12
+  },
+  {
+   "id": "hard",
+   "who": "N",
+   "text": "And on the fourth bounce, I pushed a little too hard.",
+   "gap": 0.6
+  },
+  {
+   "id": "back",
+   "who": "N",
+   "text": "So yeah. That's how I got here.",
+   "gap": 0.15
+  },
+  {
+   "id": "good",
+   "who": "N",
+   "text": "Good news? I made it to the Space Zoo.",
+   "gap": 0.2
+  },
+  {
+   "id": "bad",
+   "who": "N",
+   "text": "Bad news?",
+   "gap": 0.4
+  },
+  {
+   "id": "exhibit",
+   "who": "N",
+   "text": "I'm the new exhibit.",
+   "gap": 0.2
+  },
+  {
+   "id": "alien",
+   "who": "A",
+   "text": "Mommy, look! It does tricks!",
+   "gap": 0.2
+  },
+  {
+   "id": "chant",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  }
+ ],
+ "voices": {
+  "A": {
+   "voice": "af_sky",
+   "speed": 0.95,
+   "rate": 1.32,
+   "gain": 0
+  }
+ },
+ "tail": 1.7
+}

@@ -1,0 +1,4881 @@
+<roblox version="4">
+  <Item class="Lighting" referent="0">
+    <Properties>
+      <string name="Name">Lighting</string>
+      <float name="Brightness">2.6</float>
+      <float name="ClockTime">14.3</float>
+      <bool name="GlobalShadows">true</bool>
+      <token name="Technology">4</token>
+    </Properties>
+  </Item>
+  <Item class="Players" referent="1">
+    <Properties>
+      <string name="Name">Players</string>
+      <bool name="CharacterAutoLoads">false</bool>
+    </Properties>
+  </Item>
+  <Item class="ReplicatedStorage" referent="2">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="3">
+      <Properties>
+        <string name="Name">HussCutscene</string>
+      </Properties>
+      <Item class="ModuleScript" referent="4">
+        <Properties>
+          <string name="Name">Actors</string>
+          <string name="Source"><![CDATA[--[[
+=======================================================================
+  Actors                                               (ModuleScript)
+  Where it goes:  ReplicatedStorage > HussCutscene > Actors
+  Used by:        Director (client)
+=======================================================================
+  One Actor = one character on the stage. It can play animations,
+  take procedural poses, walk, turn, hide and hold a sword.
+
+  POSES rotate body joints on top of whatever animation is playing.
+  Values are degrees {X, Y, Z} for R15 joints:
+     Shoulders: +X raises the arm forward. RightShoulder +Z / LeftShoulder
+                -Z raise the arm out to the side.
+     Elbows:    +X bends the forearm forward.
+     Neck:      -X looks down, +X looks up, Y turns the head.
+     Waist:     -X leans forward, Y twists.
+  "grip" = how the sword sits in the right hand (see GRIPS).
+  Timelines can add their own poses:  T.poses = { myPose = {...} }
+--]]
+
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local Config = require(script.Parent:WaitForChild("Config"))
+
+local CONFIG = {
+	WalkSpeed = 12,
+	RunSpeed = 22,
+	PoseTime = 0.3, -- default seconds to blend into a pose
+}
+
+local POSES: { [string]: { [string]: any } } = {
+	none = {},
+	hold = { RightShoulder = { 18, 0, 0 }, RightElbow = { 72, 0, 0 }, grip = "forward" },
+	lowHold = { RightShoulder = { 6, 0, 0 }, grip = "forwardDown" },
+	catch = { RightShoulder = { 150, 0, 12 }, RightElbow = { 10, 0, 0 }, Neck = { 14, 0, 0 }, grip = "extend" },
+	raise = { RightShoulder = { 168, 0, 8 }, LeftShoulder = { 0, 0, -14 }, Neck = { 10, 0, 0 }, grip = "extend" },
+	flex = {
+		RightShoulder = { 55, 0, 18 },
+		RightElbow = { 118, 0, 0 },
+		LeftShoulder = { 0, 0, -22 },
+		LeftElbow = { 40, 0, 0 },
+		Neck = { 8, -14, 0 },
+		Waist = { 0, 12, 0 },
+		grip = "forward",
+	},
+	lookUp = { Neck = { 22, 0, 0 } },
+	hopeful = {
+		Neck = { 18, 0, 0 },
+		RightShoulder = { 38, 0, -12 },
+		RightElbow = { 72, 0, 0 },
+		LeftShoulder = { 38, 0, 12 },
+		LeftElbow = { 72, 0, 0 },
+	},
+	shocked = {
+		Neck = { 12, 0, 0 },
+		Waist = { 6, 0, 0 },
+		RightShoulder = { 55, 0, 35 },
+		RightElbow = { 60, 0, 0 },
+		LeftShoulder = { 55, 0, -35 },
+		LeftElbow = { 60, 0, 0 },
+	},
+	shockedHold = {
+		Neck = { 10, 0, 0 },
+		Waist = { 8, 0, 0 },
+		RightShoulder = { 28, 0, 0 },
+		RightElbow = { 62, 0, 0 },
+		LeftShoulder = { 62, 0, -30 },
+		LeftElbow = { 70, 0, 0 },
+		grip = "forward",
+	},
+	sad = { Neck = { -32, 0, 0 }, Waist = { -10, 0, 0 }, RightShoulder = { 4, 0, 0 }, LeftShoulder = { 4, 0, 0 } },
+	sadHold = { Neck = { -30, 0, 0 }, Waist = { -10, 0, 0 }, RightShoulder = { 10, 0, 0 }, LeftShoulder = { 4, 0, 0 }, grip = "forwardDown" },
+	lookSword = { Neck = { -14, 0, 0 }, Waist = { -4, 0, 0 }, RightShoulder = { 22, 0, -8 }, RightElbow = { 80, 0, 0 }, grip = "forward" },
+	swingUp = { RightShoulder = { 175, 0, 10 }, Waist = { 4, 0, 0 }, grip = "extend" },
+	swingDown = { RightShoulder = { 55, 0, -10 }, Waist = { -14, 0, 0 }, grip = "extend" },
+	point = { RightShoulder = { 90, 0, 0 } },
+}
+
+-- Sword grips, in hand space. The sword's blade is its local +Y axis.
+local GRIPS: { [string]: CFrame } = {
+	forward = CFrame.Angles(math.rad(-90), 0, 0), -- blade sticks out of the fist (vertical when the forearm points forward)
+	forwardDown = CFrame.Angles(math.rad(-115), 0, 0), -- same, tilted down 25 degrees
+	extend = CFrame.Angles(math.rad(180), 0, 0), -- blade continues the arm line (sword to the sky when the arm is up)
+}
+
+local Actor = {}
+Actor.__index = Actor
+
+local Actors = {}
+Actors.Actor = Actor
+Actors.POSES = POSES
+Actors.GRIPS = GRIPS
+Actors.CONFIG = CONFIG
+
+-----------------------------------------------------------------------
+function Actors.groundY(pos: Vector3, ignore: { Instance }): number
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = ignore
+	params.IgnoreWater = true
+	local hit = workspace:Raycast(pos + Vector3.new(0, 60, 0), Vector3.new(0, -200, 0), params)
+	if hit then
+		return hit.Position.Y
+	end
+	return 0
+end
+
+function Actors.new(m: Model, director: any)
+	local self = setmetatable({}, Actor)
+	self.model = m
+	self.name = m.Name
+	self.director = director
+	self.humanoid = m:FindFirstChildOfClass("Humanoid") :: Humanoid
+	self.root = m:FindFirstChild("HumanoidRootPart") :: BasePart
+	local animator = self.humanoid and self.humanoid:FindFirstChildOfClass("Animator")
+	if self.humanoid and not animator then
+		animator = Instance.new("Animator")
+		animator.Parent = self.humanoid
+	end
+	self.animator = animator
+	self.isR15 = self.humanoid ~= nil and self.humanoid.RigType == Enum.HumanoidRigType.R15
+	self.animIds = self.isR15 and Config.Animations or Config.AnimationsR6
+	self.tracks = {}
+	self.joints = {}
+	self.restC0 = {}
+	for _, d in ipairs(m:GetDescendants()) do
+		if d:IsA("Motor6D") then
+			self.joints[d.Name] = d
+			self.restC0[d.Name] = d.C0
+		end
+	end
+	self.sword = nil
+	self.gripWeld = nil
+	self.grip = "forward"
+	self.homeParent = m.Parent
+	return self
+end
+
+-----------------------------------------------------------------------
+-- placing, hiding
+-----------------------------------------------------------------------
+function Actor:place(pos: Vector3, faceToward: Vector3?)
+	local look = faceToward and Vector3.new(faceToward.X, pos.Y, faceToward.Z) or (pos + Vector3.new(0, 0, 1))
+	if (look - pos).Magnitude < 0.01 then
+		look = pos + Vector3.new(0, 0, 1)
+	end
+	local cf = CFrame.lookAt(pos, look)
+	self.model:PivotTo(cf)
+	local ground = Actors.groundY(pos, { self.model, self.director and self.director.stage or self.model })
+	local bb, size = self.model:GetBoundingBox()
+	local bottom = bb.Position.Y - size.Y / 2
+	self.model:PivotTo(cf + Vector3.new(0, ground - bottom + 0.05, 0))
+	if self.root then
+		self.root.AssemblyLinearVelocity = Vector3.zero
+		self.root.AssemblyAngularVelocity = Vector3.zero
+	end
+end
+
+function Actor:hide()
+	if self.model.Parent then
+		self.homeParent = self.model.Parent
+		self.model.Parent = nil
+	end
+end
+
+function Actor:show()
+	if not self.model.Parent then
+		self.model.Parent = self.homeParent
+	end
+end
+
+function Actor:part(name: string?): BasePart?
+	local p = self.model:FindFirstChild(name or "Head")
+	if p and p:IsA("BasePart") then
+		return p
+	end
+	return self.root
+end
+
+-----------------------------------------------------------------------
+-- animations
+-----------------------------------------------------------------------
+function Actor:track(name: string): AnimationTrack?
+	if self.tracks[name] then
+		return self.tracks[name]
+	end
+	local id = self.animIds[name]
+	if not id or id == "" or not self.animator then
+		return nil
+	end
+	local anim = Instance.new("Animation")
+	anim.AnimationId = id
+	local ok, track = pcall(function()
+		return self.animator:LoadAnimation(anim)
+	end)
+	if ok and track then
+		self.tracks[name] = track
+		return track
+	end
+	warn("[HussTown] Could not load animation", name, id, track)
+	return nil
+end
+
+function Actor:play(name: string, opts: { [string]: any }?)
+	local o = opts or {}
+	local track = self:track(name)
+	if not track then
+		return
+	end
+	if name == "idle" then
+		track.Priority = Enum.AnimationPriority.Idle
+	elseif name == "walk" or name == "run" then
+		track.Priority = Enum.AnimationPriority.Movement
+	else
+		track.Priority = Enum.AnimationPriority.Action
+	end
+	if o.loop ~= nil then
+		track.Looped = o.loop
+	else
+		track.Looped = (name == "idle" or name == "walk" or name == "run" or name == "dance")
+	end
+	track:Play(o.fade or 0.2, o.weight or 1, o.speed or 1)
+end
+
+function Actor:stopAnim(name: string?, fade: number?)
+	for trackName, track in pairs(self.tracks) do
+		if (name == nil and trackName ~= "idle") or trackName == name then
+			track:Stop(fade or 0.25)
+		end
+	end
+end
+
+-----------------------------------------------------------------------
+-- poses
+-----------------------------------------------------------------------
+function Actor:pose(name: string, time: number?, extraPoses: { [string]: any }?)
+	local def = (extraPoses and extraPoses[name]) or POSES[name]
+	if not def then
+		warn("[HussTown] Unknown pose:", name)
+		return
+	end
+	local t = time or CONFIG.PoseTime
+	local info = TweenInfo.new(math.max(t, 0.01), Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	for jointName, joint in pairs(self.joints) do
+		if jointName ~= "Root" then
+			local rest = self.restC0[jointName]
+			local r = self.isR15 and def[jointName] or nil
+			local goal = rest
+			if r then
+				goal = rest * CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3]))
+			end
+			if t <= 0 then
+				joint.C0 = goal
+			else
+				self:_tween(joint, info, { C0 = goal })
+			end
+		end
+	end
+	if def.grip then
+		self:setGrip(def.grip, t)
+	end
+end
+
+function Actor:_tween(inst: Instance, info: TweenInfo, goal: { [string]: any }): Tween
+	local tw = TweenService:Create(inst, info, goal)
+	if self.director then
+		self.director:trackTween(tw)
+	end
+	tw:Play()
+	return tw
+end
+
+-----------------------------------------------------------------------
+-- moving
+-----------------------------------------------------------------------
+function Actor:walkTo(pos: Vector3, run: boolean?, speed: number?)
+	if not self.humanoid then
+		return
+	end
+	local animName = run and "run" or "walk"
+	local ws = speed or (run and CONFIG.RunSpeed or CONFIG.WalkSpeed)
+	self.humanoid.WalkSpeed = ws
+	self:play(animName, { speed = run and ws / 20 or ws / 13, fade = 0.2 })
+	self.humanoid:MoveTo(pos)
+	local conn
+	conn = self.humanoid.MoveToFinished:Connect(function()
+		conn:Disconnect()
+		local track = self.tracks[animName]
+		if track then
+			track:Stop(0.25)
+		end
+	end)
+	if self.director then
+		self.director:trackConnection(conn)
+	end
+end
+
+function Actor:face(target: Vector3, time: number?)
+	local root = self.root
+	if not root then
+		return
+	end
+	local from = root.CFrame
+	local flat = Vector3.new(target.X, from.Position.Y, target.Z)
+	if (flat - from.Position).Magnitude < 0.05 then
+		return
+	end
+	local goal = CFrame.lookAt(from.Position, flat)
+	local t = time or 0.35
+	if t <= 0 then
+		root.CFrame = goal
+		return
+	end
+	local elapsed = 0
+	local conn
+	conn = RunService.Heartbeat:Connect(function(dt)
+		elapsed += dt
+		local a = math.clamp(elapsed / t, 0, 1)
+		a = a * a * (3 - 2 * a)
+		root.CFrame = CFrame.new(root.Position) * from.Rotation:Lerp(goal.Rotation, a)
+		if a >= 1 then
+			conn:Disconnect()
+		end
+	end)
+	if self.director then
+		self.director:trackConnection(conn)
+	end
+end
+
+-----------------------------------------------------------------------
+-- holding a sword
+-----------------------------------------------------------------------
+function Actor:hand(): BasePart?
+	local h = self.model:FindFirstChild("RightHand") or self.model:FindFirstChild("Right Arm")
+	if h and h:IsA("BasePart") then
+		return h
+	end
+	return nil
+end
+
+function Actor:gripCFrame(gripName: string?): CFrame
+	local hand = self:hand()
+	local base = CFrame.new(0, -0.15, 0)
+	if hand then
+		local att = hand:FindFirstChild("RightGripAttachment")
+		if att and att:IsA("Attachment") then
+			base = CFrame.new(att.Position)
+		elseif hand.Name == "Right Arm" then
+			base = CFrame.new(0, -1, 0)
+		end
+	end
+	return base * (GRIPS[gripName or "forward"] or GRIPS.forward)
+end
+
+-- Where the sword handle would be right now with this grip (world space).
+function Actor:gripWorld(gripName: string?): CFrame
+	local hand = self:hand()
+	if not hand then
+		return (self.root and self.root.CFrame or CFrame.new()) * CFrame.new(0, 0, -1)
+	end
+	return hand.CFrame * self:gripCFrame(gripName)
+end
+
+function Actor:hold(sword: Model, gripName: string?)
+	local hand = self:hand()
+	local handle = sword.PrimaryPart
+	if not hand or not handle then
+		return
+	end
+	self:release()
+	local grip = gripName or self.grip or "forward"
+	for _, d in ipairs(sword:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.Anchored = false
+			d.CanCollide = false
+			d.Massless = true
+		end
+	end
+	local weld = Instance.new("Weld")
+	weld.Name = "SwordGrip"
+	weld.Part0 = hand
+	weld.Part1 = handle
+	weld.C0 = self:gripCFrame(grip)
+	weld.C1 = CFrame.new()
+	weld.Parent = handle
+	sword.Parent = self.model
+	self.sword = sword
+	self.gripWeld = weld
+	self.grip = grip
+end
+
+function Actor:release(): Model?
+	local sword = self.sword
+	if self.gripWeld then
+		self.gripWeld:Destroy()
+	end
+	self.sword = nil
+	self.gripWeld = nil
+	return sword
+end
+
+function Actor:setGrip(gripName: string, time: number?)
+	self.grip = gripName
+	if not self.gripWeld then
+		return
+	end
+	local goal = self:gripCFrame(gripName)
+	local t = time or 0.3
+	if t <= 0 then
+		self.gripWeld.C0 = goal
+	else
+		self:_tween(self.gripWeld, TweenInfo.new(t, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { C0 = goal })
+	end
+end
+
+return Actors
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="5">
+        <Properties>
+          <string name="Name">CameraRig</string>
+          <string name="Source"><![CDATA[--[[
+=======================================================================
+  CameraRig                                            (ModuleScript)
+  Where it goes:  ReplicatedStorage > HussCutscene > CameraRig
+  Used by:        Director (client)
+=======================================================================
+  A scriptable camera with cuts, smooth moves (TweenService), follow
+  shots, zoom punches and a shake that is layered on top of any move.
+  Framing tip: Roblox's FieldOfView is vertical. At FOV 70 the middle
+  third of a widescreen picture (the 9:16 crop) shows about 21 degrees
+  to each side of the center, so keep the action close to the middle.
+--]]
+
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local CONFIG = {
+	RenderName = "HussCutsceneCamera",
+	FollowSharpness = 8, -- higher = follow shots stick tighter
+	ShakeMove = 0.35, -- studs of movement at shake intensity 1
+	ShakeTurn = 1.8, -- degrees of rotation at shake intensity 1
+}
+
+local CameraRig = {}
+CameraRig.__index = CameraRig
+CameraRig.CONFIG = CONFIG
+
+function CameraRig.new()
+	local self = setmetatable({}, CameraRig)
+	self.base = Instance.new("CFrameValue")
+	self.base.Value = CFrame.new(0, 10, 30)
+	self.fov = Instance.new("NumberValue")
+	self.fov.Value = 60
+	self.punch = Instance.new("NumberValue")
+	self.punch.Value = 0
+	self.active = false
+	self.clock = 0
+	self.shakeAmp = 0
+	self.shakeTime = 0
+	self.shakeLeft = 0
+	self.followFn = nil :: (() -> CFrame?)?
+	self.tweens = {}
+	RunService:BindToRenderStep(CONFIG.RenderName, Enum.RenderPriority.Camera.Value + 1, function(dt)
+		self:_step(dt)
+	end)
+	return self
+end
+
+function CameraRig:_step(dt: number)
+	if not self.active then
+		return
+	end
+	local cam = workspace.CurrentCamera
+	if not cam then
+		return
+	end
+	if cam.CameraType ~= Enum.CameraType.Scriptable then
+		cam.CameraType = Enum.CameraType.Scriptable
+	end
+	self.clock += dt
+	if self.followFn then
+		local ok, goal = pcall(self.followFn)
+		if ok and goal then
+			local a = 1 - math.exp(-dt * CONFIG.FollowSharpness)
+			self.base.Value = self.base.Value:Lerp(goal, a)
+		end
+	end
+	local cf = self.base.Value
+	if self.shakeLeft > 0 then
+		self.shakeLeft = math.max(0, self.shakeLeft - dt)
+		local k = self.shakeAmp * (self.shakeLeft / math.max(self.shakeTime, 0.01))
+		local t = self.clock * 22
+		local move = Vector3.new(math.noise(t, 0.3, 1.7), math.noise(2.1, t, 0.4), math.noise(0.9, 4.2, t)) * CONFIG.ShakeMove * k
+		local turn = math.rad(CONFIG.ShakeTurn) * k
+		cf = cf * CFrame.new(move) * CFrame.Angles(math.noise(t, 7.7, 2.2) * turn, math.noise(3.3, t, 9.1) * turn, math.noise(5.5, 1.1, t) * turn * 1.3)
+	end
+	cam.CFrame = cf
+	cam.FieldOfView = math.clamp(self.fov.Value + self.punch.Value, 5, 110)
+end
+
+function CameraRig:_cancel()
+	for _, tw in ipairs(self.tweens) do
+		tw:Cancel()
+	end
+	table.clear(self.tweens)
+	self.followFn = nil
+end
+
+-- Jump straight to a shot.
+function CameraRig:cut(cf: CFrame, fov: number?)
+	self:_cancel()
+	self.base.Value = cf
+	if fov then
+		self.fov.Value = fov
+	end
+	self.active = true
+end
+
+-- Glide to a shot over `time` seconds.
+function CameraRig:move(cf: CFrame, fov: number?, time: number, style: Enum.EasingStyle?, dir: Enum.EasingDirection?)
+	self:_cancel()
+	self.active = true
+	local info = TweenInfo.new(time, style or Enum.EasingStyle.Sine, dir or Enum.EasingDirection.InOut)
+	local a = TweenService:Create(self.base, info, { Value = cf })
+	a:Play()
+	table.insert(self.tweens, a)
+	if fov then
+		local b = TweenService:Create(self.fov, info, { Value = fov })
+		b:Play()
+		table.insert(self.tweens, b)
+	end
+end
+
+-- Keep re-aiming every frame (for moving subjects).
+function CameraRig:follow(fn: () -> CFrame?, fov: number?, fovTime: number?)
+	self:_cancel()
+	self.active = true
+	self.followFn = fn
+	if fov then
+		local b = TweenService:Create(self.fov, TweenInfo.new(fovTime or 0.5, Enum.EasingStyle.Sine), { Value = fov })
+		b:Play()
+		table.insert(self.tweens, b)
+	end
+end
+
+function CameraRig:shake(intensity: number, time: number)
+	self.shakeAmp = intensity
+	self.shakeTime = time
+	self.shakeLeft = time
+end
+
+-- Quick zoom kick: FOV jumps by -amount and settles back.
+function CameraRig:zoomPunch(amount: number, time: number?)
+	self.punch.Value = -amount
+	TweenService:Create(self.punch, TweenInfo.new(time or 0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Value = 0 }):Play()
+end
+
+function CameraRig:stopEffects()
+	self.shakeLeft = 0
+	self.punch.Value = 0
+end
+
+-- Hand the camera back to Roblox (not used while recording).
+function CameraRig:release()
+	self:_cancel()
+	self.active = false
+	local cam = workspace.CurrentCamera
+	if cam then
+		cam.CameraType = Enum.CameraType.Custom
+	end
+end
+
+function CameraRig:destroy()
+	self:release()
+	RunService:UnbindFromRenderStep(CONFIG.RenderName)
+end
+
+return CameraRig
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="6">
+        <Properties>
+          <string name="Name">Cast</string>
+          <string name="Source"><![CDATA[--[[
+=======================================================================
+  Cast                                                 (ModuleScript)
+  Where it goes:  ReplicatedStorage > HussCutscene > Cast
+  Used by:        HussServer (server only)
+=======================================================================
+  Builds one character model per actor and stores them as templates in
+  ReplicatedStorage > HussActors. The client clones these templates, so
+  every take starts from a fresh copy.
+    - "Huss": your own avatar (Players:CreateHumanoidModelFromUserId or,
+      with ForceR15, your outfit rebuilt as R15).
+    - FireKid, IceKid, Rex and CrowdN: built from HumanoidDescription.
+--]]
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(script.Parent:WaitForChild("Config"))
+
+local CONFIG = {
+	FolderName = "HussActors",
+	WaitForPlayerSeconds = 20, -- how long to wait for a player when UserId = 0
+}
+
+local Cast = {}
+Cast.CONFIG = CONFIG
+
+-----------------------------------------------------------------------
+-- building models
+-----------------------------------------------------------------------
+local function fromDescription(desc: HumanoidDescription, rig: Enum.HumanoidRigType): Model?
+	-- Newer API first, then the classic one.
+	local ok, result = pcall(function()
+		return Players:CreateHumanoidModelFromDescriptionAsync(desc, rig)
+	end)
+	if ok and result then
+		return result
+	end
+	ok, result = pcall(function()
+		return Players:CreateHumanoidModelFromDescription(desc, rig)
+	end)
+	if ok and result then
+		return result
+	end
+	warn("[HussTown] Could not build a character from a description:", result)
+	return nil
+end
+
+local function fromUserId(userId: number): Model?
+	local ok, result = pcall(function()
+		return Players:CreateHumanoidModelFromUserIdAsync(userId)
+	end)
+	if ok and result then
+		return result
+	end
+	ok, result = pcall(function()
+		return Players:CreateHumanoidModelFromUserId(userId)
+	end)
+	if ok and result then
+		return result
+	end
+	warn("[HussTown] Could not load the avatar of UserId", userId, result)
+	return nil
+end
+
+local function descriptionOf(userId: number): HumanoidDescription?
+	local ok, result = pcall(function()
+		return Players:GetHumanoidDescriptionFromUserIdAsync(userId)
+	end)
+	if ok and result then
+		return result
+	end
+	ok, result = pcall(function()
+		return Players:GetHumanoidDescriptionFromUserId(userId)
+	end)
+	if ok and result then
+		return result
+	end
+	warn("[HussTown] Could not read the outfit of UserId", userId, result)
+	return nil
+end
+
+local function colorDescription(skin: Color3, shirt: Color3, pants: Color3): HumanoidDescription
+	local d = Instance.new("HumanoidDescription")
+	d.HeadColor = skin
+	d.TorsoColor = shirt
+	d.LeftArmColor = shirt
+	d.RightArmColor = shirt
+	d.LeftLegColor = pants
+	d.RightLegColor = pants
+	d.BodyTypeScale = 0
+	d.ProportionScale = 0
+	return d
+end
+
+-- Short sleeves: lower arms and hands in skin color (R15 only).
+local function skinHands(m: Model, skin: Color3)
+	for _, name in ipairs({ "LeftLowerArm", "RightLowerArm", "LeftHand", "RightHand" }) do
+		local p = m:FindFirstChild(name)
+		if p and p:IsA("BasePart") then
+			p.Color = skin
+		end
+	end
+end
+
+local function ensureFace(m: Model)
+	local head = m:FindFirstChild("Head")
+	if head and head:IsA("BasePart") then
+		if not head:FindFirstChildOfClass("Decal") and not head:FindFirstChildOfClass("FaceControls") then
+			local face = Instance.new("Decal")
+			face.Name = "face"
+			face.Texture = "rbxasset://textures/face.png"
+			face.Face = Enum.NormalId.Front
+			face.Parent = head
+		end
+	end
+end
+
+-----------------------------------------------------------------------
+-- little accessories made from parts (welded to the head)
+-----------------------------------------------------------------------
+local function headFrame(head: BasePart): (CFrame, Vector3)
+	-- Returns the head center CFrame and an estimate of its size.
+	local center = head.CFrame
+	local size = Vector3.new(1.2, 1.2, 1.2)
+	local faceCenter = head:FindFirstChild("FaceCenterAttachment")
+	local faceFront = head:FindFirstChild("FaceFrontAttachment")
+	local hat = head:FindFirstChild("HatAttachment")
+	if faceCenter and faceCenter:IsA("Attachment") then
+		center = CFrame.new(faceCenter.WorldPosition) * head.CFrame.Rotation
+		if faceFront and faceFront:IsA("Attachment") and hat and hat:IsA("Attachment") then
+			local depth = (faceFront.WorldPosition - faceCenter.WorldPosition).Magnitude * 2
+			local height = (hat.WorldPosition - faceCenter.WorldPosition).Magnitude * 2
+			if depth > 0.3 and height > 0.3 then
+				size = Vector3.new(depth * 1.05, height, depth)
+			end
+		end
+	elseif head.Size.Y < 3 then
+		size = Vector3.new(math.min(head.Size.X, 1.4), head.Size.Y, math.min(head.Size.Z, 1.4))
+	end
+	return center, size
+end
+
+local function extraPart(parent: Instance, head: BasePart, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material?, shape: Enum.PartType?): Part
+	local p = Instance.new("Part")
+	if shape then
+		p.Shape = shape
+	end
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.Anchored = false
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.Massless = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = head
+	weld.Part1 = p
+	weld.Parent = p
+	return p
+end
+
+local function addExtra(m: Model, kind: string, tint: Color3?)
+	if kind == "" then
+		return
+	end
+	local head = m:FindFirstChild("Head")
+	if not (head and head:IsA("BasePart")) then
+		return
+	end
+	local folder = Instance.new("Model")
+	folder.Name = "Extras"
+	folder.Parent = m
+	local c, s = headFrame(head)
+	local w, h, d = s.X, s.Y, s.Z
+	if kind == "Sunglasses" then
+		local black = Color3.fromRGB(12, 12, 14)
+		local y = h * 0.08
+		local z = -d / 2 - 0.04
+		extraPart(folder, head, Vector3.new(w * 0.98, 0.1, 0.08), c * CFrame.new(0, y + h * 0.12, z), black, Enum.Material.Metal)
+		for _, side in ipairs({ -1, 1 }) do
+			local lens = extraPart(folder, head, Vector3.new(w * 0.4, h * 0.24, 0.07), c * CFrame.new(side * w * 0.23, y, z), black, Enum.Material.Glass)
+			lens.Reflectance = 0.35
+			extraPart(folder, head, Vector3.new(0.07, 0.08, d * 0.75), c * CFrame.new(side * (w / 2 + 0.02), y + h * 0.12, -d * 0.12), black, Enum.Material.Metal)
+		end
+	elseif kind == "Beanie" then
+		local color = tint or Color3.fromRGB(70, 140, 230)
+		local cap = extraPart(folder, head, Vector3.new(h * 0.42, w * 1.1, w * 1.1), c * CFrame.new(0, h * 0.36, 0) * CFrame.Angles(0, 0, math.rad(90)), color, Enum.Material.Fabric, Enum.PartType.Cylinder)
+		cap.Name = "Beanie"
+		extraPart(folder, head, Vector3.new(h * 0.16, w * 1.16, w * 1.16), c * CFrame.new(0, h * 0.2, 0) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(240, 248, 255), Enum.Material.Fabric, Enum.PartType.Cylinder)
+		extraPart(folder, head, Vector3.new(w * 0.34, w * 0.34, w * 0.34), c * CFrame.new(0, h * 0.62, 0), Color3.fromRGB(255, 255, 255), Enum.Material.Fabric, Enum.PartType.Ball)
+	elseif kind == "FlameHair" then
+		local colors = { Color3.fromRGB(255, 70, 20), Color3.fromRGB(255, 150, 30), Color3.fromRGB(255, 70, 20), Color3.fromRGB(255, 200, 60) }
+		for i = 1, 4 do
+			local x = (i - 2.5) * w * 0.22
+			local tilt = (i - 2.5) * -9
+			local spike = Instance.new("WedgePart")
+			spike.Size = Vector3.new(w * 0.24, h * (0.45 + (i % 2) * 0.15), d * 0.55)
+			spike.CFrame = c * CFrame.new(x, h * 0.62, d * 0.08) * CFrame.Angles(0, 0, math.rad(tilt))
+			spike.Color = colors[i]
+			spike.Material = Enum.Material.Neon
+			spike.Anchored = false
+			spike.CanCollide = false
+			spike.CanQuery = false
+			spike.CanTouch = false
+			spike.Massless = true
+			spike.Parent = folder
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = head
+			weld.Part1 = spike
+			weld.Parent = spike
+		end
+	elseif kind == "Cap" then
+		local color = tint or Color3.fromRGB(230, 60, 60)
+		extraPart(folder, head, Vector3.new(h * 0.3, w * 1.06, w * 1.06), c * CFrame.new(0, h * 0.42, 0) * CFrame.Angles(0, 0, math.rad(90)), color, Enum.Material.Fabric, Enum.PartType.Cylinder)
+		extraPart(folder, head, Vector3.new(w * 0.8, 0.1, d * 0.5), c * CFrame.new(0, h * 0.3, -d * 0.62), color, Enum.Material.Fabric)
+	end
+end
+
+-----------------------------------------------------------------------
+-- final touches every actor gets
+-----------------------------------------------------------------------
+local function prepare(m: Model, name: string)
+	m.Name = name
+	for _, d in ipairs(m:GetDescendants()) do
+		if d:IsA("Script") or d:IsA("LocalScript") then
+			d:Destroy() -- e.g. the default Animate script; the Director animates
+		end
+	end
+	local humanoid = m:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+		humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
+		humanoid.NameDisplayDistance = 0
+		humanoid.BreakJointsOnDeath = false
+		humanoid.RequiresNeck = false
+		if not humanoid:FindFirstChildOfClass("Animator") then
+			Instance.new("Animator").Parent = humanoid
+		end
+	end
+	local root = m:FindFirstChild("HumanoidRootPart")
+	if root and root:IsA("BasePart") then
+		m.PrimaryPart = root
+		root.Anchored = false
+	end
+	m.Archivable = true
+end
+
+-----------------------------------------------------------------------
+-- the hero
+-----------------------------------------------------------------------
+local function resolveUserId(): number
+	if Config.UserId and Config.UserId > 0 then
+		return Config.UserId
+	end
+	local waited = 0
+	while waited < CONFIG.WaitForPlayerSeconds do
+		local first = Players:GetPlayers()[1]
+		if first then
+			return first.UserId
+		end
+		waited += task.wait(0.2)
+	end
+	return 0
+end
+
+local function buildHero(): Model?
+	local userId = resolveUserId()
+	if userId > 0 then
+		if Config.ForceR15 then
+			local desc = descriptionOf(userId)
+			if desc then
+				local m = fromDescription(desc, Enum.HumanoidRigType.R15)
+				if m then
+					return m
+				end
+			end
+		else
+			local m = fromUserId(userId)
+			if m then
+				return m
+			end
+		end
+	else
+		warn("[HussTown] No UserId (Config.UserId is 0 and no player joined). Using the fallback look.")
+	end
+	local f = Config.HeroFallback
+	local m = fromDescription(colorDescription(f.Skin, f.Shirt, f.Pants), Enum.HumanoidRigType.R15)
+	if m then
+		skinHands(m, f.Skin)
+		ensureFace(m)
+	end
+	return m
+end
+
+-----------------------------------------------------------------------
+-- supporting cast
+-----------------------------------------------------------------------
+local function buildNpc(spec: { [string]: any }, tint: Color3?): Model?
+	local d = colorDescription(spec.Skin, spec.Shirt, spec.Pants)
+	if (spec.ShirtId or 0) > 0 then
+		d.Shirt = spec.ShirtId
+	end
+	if (spec.PantsId or 0) > 0 then
+		d.Pants = spec.PantsId
+	end
+	if (spec.FaceId or 0) > 0 then
+		d.Face = spec.FaceId
+	end
+	d.HatAccessory = spec.Hats or ""
+	d.HairAccessory = spec.Hair or ""
+	d.FaceAccessory = spec.FaceAcc or ""
+	local m = fromDescription(d, Enum.HumanoidRigType.R15)
+	if not m and (d.HatAccessory ~= "" or d.HairAccessory ~= "" or d.FaceAccessory ~= "" or d.Shirt > 0 or d.Pants > 0 or d.Face > 0) then
+		-- an item id was wrong: try again with colors only
+		m = fromDescription(colorDescription(spec.Skin, spec.Shirt, spec.Pants), Enum.HumanoidRigType.R15)
+	end
+	if not m then
+		return nil
+	end
+	if (spec.ShirtId or 0) == 0 then
+		skinHands(m, spec.Skin)
+	end
+	ensureFace(m)
+	addExtra(m, spec.Extra or "", tint)
+	return m
+end
+
+-----------------------------------------------------------------------
+-- public
+-----------------------------------------------------------------------
+function Cast.build(): Folder
+	local old = ReplicatedStorage:FindFirstChild(CONFIG.FolderName)
+	if old then
+		old:Destroy()
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = CONFIG.FolderName
+	folder:SetAttribute("Ready", false)
+	folder.Parent = ReplicatedStorage
+
+	local hero = buildHero()
+	if hero then
+		prepare(hero, Config.HeroName)
+		hero.Parent = folder
+	end
+
+	for name, spec in pairs(Config.Cast) do
+		local m = buildNpc(spec, nil)
+		if m then
+			prepare(m, name)
+			m.Parent = folder
+		end
+	end
+
+	local skins = { Color3.fromRGB(255, 214, 170), Color3.fromRGB(206, 150, 110), Color3.fromRGB(140, 96, 66), Color3.fromRGB(240, 190, 150) }
+	local pants = { Color3.fromRGB(50, 60, 90), Color3.fromRGB(70, 50, 40), Color3.fromRGB(40, 40, 46), Color3.fromRGB(90, 90, 100) }
+	local extras = { "Cap", "", "Beanie", "", "Cap", "" }
+	for i = 1, Config.CrowdCount do
+		local shirt = Config.CrowdShirts[(i - 1) % #Config.CrowdShirts + 1]
+		local spec = {
+			Skin = skins[(i - 1) % #skins + 1],
+			Shirt = shirt,
+			Pants = pants[(i - 1) % #pants + 1],
+			Extra = extras[(i - 1) % #extras + 1],
+		}
+		local m = buildNpc(spec, Color3.new(1 - shirt.R * 0.5, 1 - shirt.G * 0.5, 1 - shirt.B * 0.5))
+		if m then
+			prepare(m, "Crowd" .. i)
+			m.Parent = folder
+		end
+	end
+
+	folder:SetAttribute("Ready", true)
+	return folder
+end
+
+return Cast
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="7">
+        <Properties>
+          <string name="Name">Config</string>
+          <string name="Source"><![CDATA[--[[
+=======================================================================
+  HUSS TOWN - CUTSCENE CONFIG                         (ModuleScript)
+  Where it goes:  ReplicatedStorage > HussCutscene > Config
+=======================================================================
+  This is the file you change for normal use. Lines starting with --
+  are notes; Roblox ignores them.
+=======================================================================
+--]]
+
+local CONFIG = {}
+
+-----------------------------------------------------------------------
+-- 1. THE HERO "HUSS" = YOUR OWN AVATAR
+-----------------------------------------------------------------------
+-- Your Roblox UserId. Open your profile on roblox.com; the number in
+-- the address bar is your UserId:
+--     https://www.roblox.com/users/123456789/profile   ->   123456789
+-- Leave it at 0 to use whoever presses Play (in Studio that is you).
+CONFIG.UserId = 0
+
+-- The emotes and sword poses need an R15 body. With true, an avatar
+-- that is set to R6 on the website is rebuilt as R15 from its outfit.
+-- With false, the model comes straight from
+-- Players:CreateHumanoidModelFromUserId (R6 avatars then get R6
+-- animations and no sword poses).
+CONFIG.ForceR15 = true
+
+CONFIG.HeroName = "Huss"
+
+-- Look used only if your avatar can't be loaded (for example in "Run").
+CONFIG.HeroFallback = {
+	Skin = Color3.fromRGB(234, 184, 146),
+	Shirt = Color3.fromRGB(255, 170, 0),
+	Pants = Color3.fromRGB(70, 70, 82),
+}
+
+-----------------------------------------------------------------------
+-- 2. SUPPORTING CAST (built from HumanoidDescription)
+-----------------------------------------------------------------------
+-- Skin / Shirt / Pants are body colors; they work as simple clothes.
+-- Extra = a small accessory built from parts:
+--         "FlameHair", "Beanie", "Sunglasses", "Cap" or "" for none.
+-- Optional catalog items (0 or "" = none). The number is in the item's
+-- Marketplace address, e.g. roblox.com/catalog/4819740796/... -> 4819740796
+--     ShirtId, PantsId, FaceId : one number each
+--     Hats, Hair, FaceAcc      : "id" or "id,id"
+CONFIG.Cast = {
+	FireKid = {
+		Skin = Color3.fromRGB(255, 205, 160),
+		Shirt = Color3.fromRGB(228, 38, 26),
+		Pants = Color3.fromRGB(120, 22, 16),
+		Extra = "FlameHair",
+		ShirtId = 0, PantsId = 0, FaceId = 0, Hats = "", Hair = "", FaceAcc = "",
+	},
+	IceKid = {
+		Skin = Color3.fromRGB(241, 196, 170),
+		Shirt = Color3.fromRGB(150, 215, 255),
+		Pants = Color3.fromRGB(40, 90, 170),
+		Extra = "Beanie",
+		ShirtId = 0, PantsId = 0, FaceId = 0, Hats = "", Hair = "", FaceAcc = "",
+	},
+	Rex = { -- the bully
+		Skin = Color3.fromRGB(198, 140, 104),
+		Shirt = Color3.fromRGB(22, 22, 26),
+		Pants = Color3.fromRGB(12, 12, 14),
+		Extra = "Sunglasses",
+		ShirtId = 0, PantsId = 0, FaceId = 0, Hats = "", Hair = "", FaceAcc = "",
+	},
+}
+
+-- Extra townspeople in the background (named Crowd1, Crowd2, ...).
+-- Set to 0 for none.
+CONFIG.CrowdCount = 5
+CONFIG.CrowdShirts = {
+	Color3.fromRGB(255, 196, 0),
+	Color3.fromRGB(90, 200, 110),
+	Color3.fromRGB(255, 120, 190),
+	Color3.fromRGB(120, 120, 255),
+	Color3.fromRGB(255, 150, 60),
+	Color3.fromRGB(60, 200, 200),
+}
+
+-----------------------------------------------------------------------
+-- 3. ANIMATIONS (Roblox's own default animations, free to use)
+-----------------------------------------------------------------------
+CONFIG.Animations = { -- R15
+	idle = "rbxassetid://507766666",
+	walk = "rbxassetid://507777826",
+	run = "rbxassetid://507767714",
+	wave = "rbxassetid://507770239",
+	point = "rbxassetid://507770453",
+	laugh = "rbxassetid://507770818",
+	cheer = "rbxassetid://507770677",
+	dance = "rbxassetid://507771019",
+}
+CONFIG.AnimationsR6 = { -- only used for R6 bodies
+	idle = "rbxassetid://180435571",
+	walk = "rbxassetid://180426354",
+	run = "rbxassetid://180426354",
+	wave = "rbxassetid://128777973",
+	point = "rbxassetid://128853357",
+	laugh = "rbxassetid://129423131",
+	cheer = "rbxassetid://129423030",
+	dance = "rbxassetid://182435998",
+}
+
+-----------------------------------------------------------------------
+-- 4. SOUNDS
+-----------------------------------------------------------------------
+-- Id = "rbxassetid://NUMBER". An empty Id ("") is skipped silently.
+-- The "rbxasset://sounds/..." ones are built into Roblox and work at
+-- once. For the rest, see "Finding free sounds" in the README.
+CONFIG.Sounds = {
+	Whoosh = { Id = "rbxassetid://12222216", Volume = 0.9 }, -- classic sword slash
+	SwordGet = { Id = "rbxassetid://12222225", Volume = 0.9 }, -- classic unsheath
+	Sparkle = { Id = "", Volume = 0.6 }, -- magic sparkle
+	Zap = { Id = "", Volume = 0.8 }, -- lightning crackle
+	Splat = { Id = "rbxasset://sounds/impact_water.mp3", Volume = 1, Speed = 0.6 },
+	Squish = { Id = "rbxasset://sounds/impact_water.mp3", Volume = 0.35, Speed = 1.5 },
+	Thud = { Id = "rbxasset://sounds/action_jump_land.mp3", Volume = 1 },
+	Drumroll = { Id = "", Volume = 0.7 },
+	CrowdLaugh = { Id = "", Volume = 0.7 },
+	NightAmbience = { Id = "", Volume = 0.5 }, -- crickets / night loop
+	Sting = { Id = "", Volume = 1 }, -- dramatic sting for the eye
+	Pop = { Id = "", Volume = 0.5 }, -- cartoon pop / boing
+	Music = { Id = "", Volume = 0.25 }, -- optional background music
+}
+
+-----------------------------------------------------------------------
+-- 5. CAPTIONS AND SCREEN TEXT
+-----------------------------------------------------------------------
+CONFIG.CaptionFont = Enum.Font.FredokaOne -- or Enum.Font.GothamBlack
+CONFIG.CaptionColor = Color3.fromRGB(255, 255, 255)
+CONFIG.CaptionStrokeColor = Color3.fromRGB(0, 0, 0)
+CONFIG.CaptionStroke = 0.0055 -- outline thickness, as a share of screen height
+CONFIG.CaptionY = 0.19 -- 0 = top of the 9:16 frame, 1 = bottom
+CONFIG.CaptionHeight = 0.17 -- size of the caption box (share of frame height)
+CONFIG.BubbleFont = Enum.Font.FredokaOne
+CONFIG.EndCardFont = Enum.Font.GothamBlack
+
+-----------------------------------------------------------------------
+-- 6. CONTROLS AND PLAYBACK
+-----------------------------------------------------------------------
+CONFIG.Timeline = "Part1" -- which file in HussCutscene > Timelines plays
+CONFIG.PlayKey = Enum.KeyCode.P
+CONFIG.ResetKey = Enum.KeyCode.R
+CONFIG.PartKeys = true -- number keys 1-9 switch to Part1..Part9 (and reset)
+CONFIG.StartDelay = 0.4 -- seconds between pressing P and the first frame
+CONFIG.HideCoreGui = true -- hide chat, leaderboard, backpack, top bar
+CONFIG.ShowHint = true -- small "P = play" hint (hidden while playing)
+CONFIG.ShowCropGuides = true -- thin lines showing the 9:16 crop (hidden while playing)
+
+-----------------------------------------------------------------------
+-- 7. LIGHTING PRESETS (used by the "lighting" step)
+-----------------------------------------------------------------------
+CONFIG.Lighting = {
+	Day = {
+		ClockTime = 14.3,
+		Brightness = 2.6,
+		ExposureCompensation = 0.05,
+		Ambient = Color3.fromRGB(110, 110, 120),
+		OutdoorAmbient = Color3.fromRGB(160, 160, 170),
+		Saturation = 0.2,
+		Contrast = 0.08,
+		Tint = Color3.fromRGB(255, 255, 255),
+		AtmosphereDensity = 0.25,
+		AtmosphereColor = Color3.fromRGB(200, 220, 255),
+		Haze = 0.5,
+		NightLights = false,
+	},
+	Night = {
+		ClockTime = 21.4,
+		Brightness = 1.0,
+		ExposureCompensation = 0.35,
+		Ambient = Color3.fromRGB(40, 44, 78),
+		OutdoorAmbient = Color3.fromRGB(58, 64, 112),
+		Saturation = 0.05,
+		Contrast = 0.14,
+		Tint = Color3.fromRGB(205, 214, 255),
+		AtmosphereDensity = 0.34,
+		AtmosphereColor = Color3.fromRGB(45, 55, 100),
+		Haze = 1.4,
+		NightLights = true,
+	},
+}
+
+return CONFIG
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="8">
+        <Properties>
+          <string name="Name">Director</string>
+          <string name="Source"><![CDATA[--[[
+=======================================================================
+  Director                                             (ModuleScript)
+  Where it goes:  ReplicatedStorage > HussCutscene > Director
+  Used by:        HussClient (LocalScript)
+=======================================================================
+  Plays a timeline: a table of steps, each with a time `t` (seconds
+  from the start) and an `action`. Every step runs on its own, so a
+  slow camera move never delays a caption. To make Part 3, copy
+  Timelines > Part2, rename it Part3 and edit the steps.
+
+  TIMELINE FILE
+    return {
+      length = 42,                         -- seconds until the end
+      groups = { Kids = {"FireKid", "IceKid", "Rex"} },
+      poses  = { myPose = { Neck = {10, 0, 0} } },   -- optional extra poses
+      setup  = {
+        lighting = "Day",                  -- a preset from Config.Lighting
+        camera = { pos = Vector3, look = Vector3, fov = 60 },
+        actors = { Huss = { pos = Vector3, face = Vector3, anim = "idle",
+                            pose = "hold", sword = "Mud", grip = "forward" } },
+      },
+      steps = { { t = 0, action = "caption", text = "Hello" }, ... },
+    }
+  `who` can be an actor name, a group name, "All" or a list of names.
+
+  ACTIONS (fields marked ? are optional)
+    caption     text, time?, color?        text "" hides the caption
+    badge       text, color?, time?        small red label (PART 1)
+    clearUI
+    bubble      who, text, time?, style?, part?, offset?, shift?, size?
+                style: "speech", "comic", "emote". Bubbles stay on screen and
+                under the caption by themselves; offset (Vector3, studs) moves
+                the point they follow, shift (Vector2, share of the frame)
+                nudges them on screen, size 1.3 = 30% bigger
+    camera      pos + look  OR  target, part?, front?, up?, side?, lookUp?, lookSide?
+                fov?, time? (0 = cut), style?, dir?, follow?, from? {same fields}
+    shake       intensity?, time?
+    zoomPunch   amount?, time?
+    anim        who, name, loop?, speed?, fade?   (names from Config.Animations)
+    stopAnim    who, name?, fade?
+    pose        who, name, time?           (poses listed in Actors)
+    walk        who, to (Vector3 or list), run?, speed?
+    face        who, toward (Vector3 or actor name), time?
+    place       who, pos, face?
+    hide / show who
+    swordDrop   who, sword ("Fire", "Ice", "Lightning", "Mud", "Stone"), name?,
+                mode? ("hand" or "ground"), time?, height?, grip?, thenPose?,
+                front? (ground mode), sound?, landSound?
+    hold        who, sword (prop name), grip?
+    grip        who, grip, time?
+    swordTwitch sword, strength?, time?
+    dragonEye   sword, mode ("open", "close", "blink", "glow"), time?, level?
+    glint       who                        sparkle on sunglasses
+    sound       name, volume?, speed?, loop?, fadeIn?   (names from Config.Sounds)
+    stopSound   name, fade?
+    lighting    preset, time?
+    dof         on, focus?, radius?, far?, near?
+    fade        to (1 = black), time?, color?
+    flash       color?, time?
+    endCard     title, subtitle
+    spawnSlime  name?, at, face?, size?
+    slimeHop    name?, to, hops?, time?, height?
+    slimeGrow   name?, by?, time?
+    slimeSplat  name?, text?
+    swing       who, after?
+    upgradeSword sword, to
+    zap         from (prop), to (prop or actor), time?
+    custom      fn = function(director, step) ... end
+--]]
+
+local CollectionService = game:GetService("CollectionService")
+local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local Root = script.Parent
+local Config = require(Root:WaitForChild("Config"))
+local Actors = require(Root:WaitForChild("Actors"))
+local Props = require(Root:WaitForChild("Props"))
+local UI = require(Root:WaitForChild("UI"))
+local CameraRig = require(Root:WaitForChild("CameraRig"))
+local Sfx = require(Root:WaitForChild("Sfx"))
+local TownBuilder = require(Root:WaitForChild("TownBuilder"))
+
+local CONFIG = {
+	ActorsFolder = "HussActors",
+	StageName = "HussCutsceneStage",
+	WindowNightColor = Color3.fromRGB(255, 214, 130),
+	WindowDarkColor = Color3.fromRGB(40, 50, 80),
+	LitWindowShare = 0.7,
+}
+
+local Director = {}
+Director.__index = Director
+
+type Step = { [string]: any }
+local ACTIONS: { [string]: (any, Step) -> () } = {}
+Director.ACTIONS = ACTIONS
+
+-----------------------------------------------------------------------
+-- creation
+-----------------------------------------------------------------------
+function Director.new(player: Player)
+	local self = setmetatable({}, Director)
+	self.player = player
+	self.ui = UI.new(player:WaitForChild("PlayerGui") :: PlayerGui)
+	self.cam = CameraRig.new()
+	self.sfx = Sfx.new()
+	self.sfx:preload()
+	self.templates = nil :: Instance?
+	self.state = "idle"
+	self.t = 0
+	self.threads = {} :: { thread }
+	self.tweens = {} :: { Tween }
+	self.conns = {} :: { RBXScriptConnection }
+	self.actors = {} :: { [string]: any }
+	self.props = {} :: { [string]: Model }
+	self.eyes = {} :: { [string]: any }
+	self.timeline = nil :: { [string]: any }?
+	self.timelineName = ""
+	self.stage = nil :: Folder?
+	self.heartbeat = nil :: RBXScriptConnection?
+	return self
+end
+
+-----------------------------------------------------------------------
+-- bookkeeping (everything here is undone by reset)
+-----------------------------------------------------------------------
+function Director:trackTween(tw: Tween)
+	table.insert(self.tweens, tw)
+end
+
+function Director:trackConnection(c: RBXScriptConnection)
+	table.insert(self.conns, c)
+end
+
+function Director:tween(inst: Instance, time: number, goal: { [string]: any }, style: Enum.EasingStyle?, dir: Enum.EasingDirection?): Tween
+	local tw = TweenService:Create(inst, TweenInfo.new(time, style or Enum.EasingStyle.Sine, dir or Enum.EasingDirection.InOut), goal)
+	self:trackTween(tw)
+	tw:Play()
+	return tw
+end
+
+function Director:spawn(fn: () -> ()): thread
+	local th = task.spawn(fn)
+	table.insert(self.threads, th)
+	return th
+end
+
+function Director:delay(seconds: number, fn: () -> ()): thread
+	local th = task.delay(seconds, fn)
+	table.insert(self.threads, th)
+	return th
+end
+
+function Director:_cleanup()
+	if self.heartbeat then
+		self.heartbeat:Disconnect()
+		self.heartbeat = nil
+	end
+	local current = coroutine.running()
+	for _, th in ipairs(self.threads) do
+		if th ~= current and coroutine.status(th) ~= "dead" then
+			pcall(task.cancel, th)
+		end
+	end
+	table.clear(self.threads)
+	for _, tw in ipairs(self.tweens) do
+		tw:Cancel()
+	end
+	table.clear(self.tweens)
+	for _, c in ipairs(self.conns) do
+		c:Disconnect()
+	end
+	table.clear(self.conns)
+	self.sfx:stopAll()
+	self.ui:clear()
+	self.cam:stopEffects()
+	if self.stage then
+		self.stage:Destroy()
+		self.stage = nil
+	end
+	table.clear(self.actors)
+	table.clear(self.props)
+	table.clear(self.eyes)
+	local fx = self:_effects()
+	fx.dof.Enabled = false
+	UserInputService.MouseIconEnabled = true
+end
+
+-----------------------------------------------------------------------
+-- lighting
+-----------------------------------------------------------------------
+function Director:_effects()
+	local grade = Lighting:FindFirstChild("HussGrade") :: ColorCorrectionEffect?
+	if not grade then
+		local g = Instance.new("ColorCorrectionEffect")
+		g.Name = "HussGrade"
+		g.Parent = Lighting
+		grade = g
+	end
+	local bloom = Lighting:FindFirstChild("HussBloom") :: BloomEffect?
+	if not bloom then
+		local b = Instance.new("BloomEffect")
+		b.Name = "HussBloom"
+		b.Intensity = 0.6
+		b.Size = 24
+		b.Threshold = 0.95
+		b.Parent = Lighting
+		bloom = b
+	end
+	local dof = Lighting:FindFirstChild("HussDOF") :: DepthOfFieldEffect?
+	if not dof then
+		local d = Instance.new("DepthOfFieldEffect")
+		d.Name = "HussDOF"
+		d.Enabled = false
+		d.Parent = Lighting
+		dof = d
+	end
+	local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
+	if not atmo then
+		local a = Instance.new("Atmosphere")
+		a.Name = "HussAtmosphere"
+		a.Parent = Lighting
+		atmo = a
+	end
+	return { grade = grade :: ColorCorrectionEffect, bloom = bloom :: BloomEffect, dof = dof :: DepthOfFieldEffect, atmo = atmo :: Atmosphere }
+end
+
+function Director:_nightLights(on: boolean)
+	for _, l in ipairs(CollectionService:GetTagged(TownBuilder.LIGHT_TAG)) do
+		if l:IsA("Light") then
+			l.Enabled = on
+		end
+	end
+	for _, g in ipairs(CollectionService:GetTagged(TownBuilder.LAMP_TAG)) do
+		if g:IsA("BasePart") then
+			g.Material = on and Enum.Material.Neon or Enum.Material.SmoothPlastic
+		end
+	end
+	for i, w in ipairs(CollectionService:GetTagged(TownBuilder.WINDOW_TAG)) do
+		if w:IsA("BasePart") then
+			if w:GetAttribute("DayColor") == nil then
+				w:SetAttribute("DayColor", w.Color)
+			end
+			local lit = on and ((i * 7) % 10) < CONFIG.LitWindowShare * 10
+			if lit then
+				w.Material = Enum.Material.Neon
+				w.Color = CONFIG.WindowNightColor
+			else
+				w.Material = Enum.Material.SmoothPlastic
+				w.Color = on and CONFIG.WindowDarkColor or (w:GetAttribute("DayColor") :: Color3)
+			end
+		end
+	end
+end
+
+function Director:_lighting(name: string, time: number)
+	local p = Config.Lighting[name]
+	if not p then
+		warn("[HussTown] No lighting preset named " .. tostring(name))
+		return
+	end
+	local fx = self:_effects()
+	local function set(inst: Instance, goal: { [string]: any })
+		if time > 0 then
+			self:tween(inst, time, goal)
+		else
+			for k, v in pairs(goal) do
+				(inst :: any)[k] = v
+			end
+		end
+	end
+	set(Lighting, {
+		ClockTime = p.ClockTime,
+		Brightness = p.Brightness,
+		ExposureCompensation = p.ExposureCompensation,
+		Ambient = p.Ambient,
+		OutdoorAmbient = p.OutdoorAmbient,
+	})
+	set(fx.grade, { Saturation = p.Saturation, Contrast = p.Contrast, TintColor = p.Tint })
+	set(fx.atmo, { Density = p.AtmosphereDensity, Color = p.AtmosphereColor, Haze = p.Haze })
+	if time > 0 then
+		self:delay(time * 0.55, function()
+			self:_nightLights(p.NightLights)
+		end)
+	else
+		self:_nightLights(p.NightLights)
+	end
+end
+
+-----------------------------------------------------------------------
+-- finding things
+-----------------------------------------------------------------------
+function Director:_names(who: any): { string }
+	local out = {}
+	local groups = self.timeline and self.timeline.groups or {}
+	local function add(n: string, depth: number)
+		if depth > 5 then
+			return
+		end
+		local g = groups[n]
+		if g then
+			for _, m in ipairs(g) do
+				add(m, depth + 1)
+			end
+		elseif n == "All" then
+			for k in pairs(self.actors) do
+				table.insert(out, k)
+			end
+		else
+			table.insert(out, n)
+		end
+	end
+	if type(who) == "table" then
+		for _, n in ipairs(who) do
+			add(n, 0)
+		end
+	elseif type(who) == "string" then
+		add(who, 0)
+	end
+	return out
+end
+
+function Director:_actorsOf(who: any): { any }
+	local list = {}
+	for _, n in ipairs(self:_names(who)) do
+		local a = self.actors[n]
+		if a then
+			table.insert(list, a)
+		end
+	end
+	return list
+end
+
+function Director:_part(target: string, partName: string?): BasePart?
+	local actor = self.actors[target]
+	if actor then
+		return actor:part(partName)
+	end
+	local prop = self.props[target]
+	if prop then
+		if partName then
+			local p = prop:FindFirstChild(partName, true)
+			if p and p:IsA("BasePart") then
+				return p
+			end
+		end
+		return prop.PrimaryPart
+	end
+	return nil
+end
+
+function Director:_point(v: any): Vector3?
+	if typeof(v) == "Vector3" then
+		return v
+	end
+	if type(v) == "string" then
+		local p = self:_part(v, "HumanoidRootPart")
+		return p and p.Position
+	end
+	return nil
+end
+
+-- Builds a function that returns the camera CFrame for a shot table.
+function Director:_shotFn(s: Step): (() -> CFrame?)?
+	if s.pos and s.look then
+		local cf = CFrame.lookAt(s.pos, s.look)
+		return function()
+			return cf
+		end
+	end
+	if s.target then
+		return function()
+			local part = self:_part(s.target, s.part)
+			if not part then
+				return nil
+			end
+			local actor = self.actors[s.target]
+			local base: CFrame
+			if actor and actor.root and s.useRoot ~= false then
+				base = CFrame.new(part.Position) * actor.root.CFrame.Rotation
+			else
+				base = part.CFrame
+			end
+			local pos = base.Position + base.LookVector * (s.front or 6) + base.UpVector * (s.up or 0) + base.RightVector * (s.side or 0)
+			local look = base.Position + base.UpVector * (s.lookUp or 0) + base.RightVector * (s.lookSide or 0)
+			return CFrame.lookAt(pos, look)
+		end
+	end
+	warn("[HussTown] A camera shot needs pos + look, or a target")
+	return nil
+end
+
+-----------------------------------------------------------------------
+-- timeline control
+-----------------------------------------------------------------------
+function Director:load(name: string): boolean
+	local folder = Root:FindFirstChild("Timelines")
+	local mod = folder and folder:FindFirstChild(name)
+	if not (mod and mod:IsA("ModuleScript")) then
+		warn("[HussTown] No timeline named " .. name .. " in HussCutscene > Timelines")
+		return false
+	end
+	local ok, data = pcall(require, mod)
+	if not ok or type(data) ~= "table" then
+		warn("[HussTown] Timeline " .. name .. " has an error: " .. tostring(data))
+		return false
+	end
+	self.timeline = data
+	self.timelineName = name
+	return true
+end
+
+function Director:_spawnActor(name: string, spec: { [string]: any })
+	if not self.templates then
+		self.templates = ReplicatedStorage:WaitForChild(CONFIG.ActorsFolder)
+	end
+	local template = self.templates:FindFirstChild(name)
+	if not (template and template:IsA("Model")) then
+		warn("[HussTown] The timeline uses an actor called " .. name .. " but HussActors has no model with that name")
+		return
+	end
+	local m = template:Clone()
+	m.Parent = self.stage
+	local actor = Actors.new(m, self)
+	self.actors[name] = actor
+	actor:place(spec.pos or Vector3.zero, spec.face)
+	actor:play(spec.anim or "idle", { fade = 0 })
+	if spec.sword then
+		local swordName = spec.swordName or (spec.sword .. "Sword")
+		local sword = Props.sword(spec.sword)
+		sword.Name = swordName
+		sword.Parent = self.stage
+		actor:hold(sword, spec.grip)
+		self.props[swordName] = sword
+	end
+	if spec.pose then
+		actor:pose(spec.pose, 0, self.timeline and self.timeline.poses)
+	end
+	if spec.hidden then
+		actor:hide()
+	end
+end
+
+function Director:prepare()
+	self:_cleanup()
+	local T = self.timeline
+	if not T then
+		return
+	end
+	local stage = Instance.new("Folder")
+	stage.Name = CONFIG.StageName
+	local fx = Instance.new("Folder")
+	fx.Name = "Fx"
+	fx.Parent = stage
+	stage.Parent = workspace
+	self.stage = stage
+	Props.setFxParent(fx)
+
+	local setup = T.setup or {}
+	for name, spec in pairs(setup.actors or {}) do
+		self:_spawnActor(name, spec)
+	end
+	self:_lighting(setup.lighting or "Day", 0)
+	if setup.camera then
+		local fn = self:_shotFn(setup.camera)
+		local cf = fn and fn()
+		if cf then
+			self.cam:cut(cf, setup.camera.fov)
+		end
+	end
+	self.t = 0
+	self.ui:setIdle(true)
+	self.state = "ready"
+end
+
+function Director:_run(step: Step)
+	local handler = ACTIONS[step.action]
+	if not handler then
+		warn("[HussTown] Unknown action '" .. tostring(step.action) .. "' at t=" .. tostring(step.t))
+		return
+	end
+	local ok, err = pcall(handler, self, step)
+	if not ok then
+		warn(("[HussTown] Step %s at %.2fs failed: %s"):format(tostring(step.action), step.t or -1, tostring(err)))
+	end
+end
+
+function Director:play()
+	local T = self.timeline
+	if not T or self.state == "playing" then
+		return
+	end
+	if self.state ~= "ready" then
+		self:prepare()
+	end
+	self.state = "playing"
+	self.ui:setIdle(false)
+	if Config.HideCoreGui then
+		UserInputService.MouseIconEnabled = false
+	end
+
+	local steps = {}
+	local order = {}
+	for i, st in ipairs(T.steps or {}) do
+		if type(st.t) == "number" and type(st.action) == "string" then
+			table.insert(steps, st)
+			order[st] = i
+		else
+			warn("[HussTown] Skipping a step without t or action (step #" .. i .. ")")
+		end
+	end
+	table.sort(steps, function(a, b)
+		if a.t == b.t then
+			return order[a] < order[b]
+		end
+		return a.t < b.t
+	end)
+
+	local length = T.length or (steps[#steps] and steps[#steps].t + 2) or 0
+	local index = 1
+	self.t = -(Config.StartDelay or 0)
+	self.heartbeat = RunService.Heartbeat:Connect(function(dt)
+		self.t += dt
+		while index <= #steps and steps[index].t <= self.t do
+			local step = steps[index]
+			index += 1
+			self:spawn(function()
+				self:_run(step)
+			end)
+		end
+		if index > #steps and self.t >= length then
+			if self.heartbeat then
+				self.heartbeat:Disconnect()
+				self.heartbeat = nil
+			end
+			self.state = "finished"
+			UserInputService.MouseIconEnabled = true
+		end
+	end)
+end
+
+function Director:reset()
+	self:prepare()
+end
+
+-----------------------------------------------------------------------
+-- ACTIONS: screen
+-----------------------------------------------------------------------
+ACTIONS.caption = function(self, s)
+	self.ui:caption(s.text or "", s.time or 2.6, s.color)
+end
+
+ACTIONS.badge = function(self, s)
+	self.ui:badgeShow(s.text or "PART 1", s.color, s.time)
+end
+
+ACTIONS.clearUI = function(self, _s)
+	self.ui:clear()
+end
+
+ACTIONS.bubble = function(self, s)
+	for _, n in ipairs(self:_names(s.who)) do
+		local actor = self.actors[n]
+		local part = actor and actor:part(s.part or "Head") or self:_part(n, s.part)
+		if part then
+			self.ui:bubble(part, s.text or "...", s.time, s.style, { offset = s.offset, shift = s.shift, size = s.size })
+		end
+	end
+end
+
+ACTIONS.fade = function(self, s)
+	self.ui:fade(s.to or 1, s.time, s.color)
+end
+
+ACTIONS.flash = function(self, s)
+	self.ui:flash(s.color, s.time)
+end
+
+ACTIONS.endCard = function(self, s)
+	self.ui:endCard(s.title or "PART 2 TOMORROW", s.subtitle or "Follow so you don't miss it")
+end
+
+-----------------------------------------------------------------------
+-- ACTIONS: camera
+-----------------------------------------------------------------------
+ACTIONS.camera = function(self, s)
+	local fn = self:_shotFn(s)
+	if not fn then
+		return
+	end
+	if s.from then
+		local fromFn = self:_shotFn(s.from)
+		local fromCF = fromFn and fromFn()
+		if fromCF then
+			self.cam:cut(fromCF, s.from.fov)
+		end
+	end
+	if s.follow then
+		self.cam:follow(fn, s.fov, s.time)
+		return
+	end
+	local cf = fn()
+	if not cf then
+		return
+	end
+	local time = s.time or 0
+	if time <= 0 then
+		self.cam:cut(cf, s.fov)
+	else
+		local style = (Enum.EasingStyle :: any)[s.style or "Sine"]
+		local dir = (Enum.EasingDirection :: any)[s.dir or "InOut"]
+		self.cam:move(cf, s.fov, time, style, dir)
+	end
+end
+
+ACTIONS.shake = function(self, s)
+	self.cam:shake(s.intensity or 0.6, s.time or 0.5)
+end
+
+ACTIONS.zoomPunch = function(self, s)
+	self.cam:zoomPunch(s.amount or 8, s.time or 0.3)
+end
+
+ACTIONS.dof = function(self, s)
+	local dof = self:_effects().dof
+	if s.on == false then
+		dof.Enabled = false
+		return
+	end
+	dof.FocusDistance = s.focus or 3
+	dof.InFocusRadius = s.radius or 1
+	dof.FarIntensity = s.far or 0.7
+	dof.NearIntensity = s.near or 0
+	dof.Enabled = true
+end
+
+-----------------------------------------------------------------------
+-- ACTIONS: actors
+-----------------------------------------------------------------------
+ACTIONS.anim = function(self, s)
+	for _, a in ipairs(self:_actorsOf(s.who)) do
+		a:play(s.name or "idle", { loop = s.loop, speed = s.speed, fade = s.fade })
+	end
+end
+
+ACTIONS.stopAnim = function(self, s)
+	for _, a in ipairs(self:_actorsOf(s.who)) do
+		a:stopAnim(s.name, s.fade)
+	end
+end
+
+ACTIONS.pose = function(self, s)
+	for _, a in ipairs(self:_actorsOf(s.who)) do
+		a:pose(s.name or "none", s.time, self.timeline and self.timeline.poses)
+	end
+end
+
+ACTIONS.walk = function(self, s)
+	for i, a in ipairs(self:_actorsOf(s.who)) do
+		local target = s.to
+		if type(target) == "table" then
+			target = target[i] or target[#target]
+		end
+		if typeof(target) == "Vector3" then
+			a:walkTo(target, s.run, s.speed)
+		end
+	end
+end
+
+ACTIONS.face = function(self, s)
+	local target = self:_point(s.toward)
+	if not target then
+		return
+	end
+	for _, a in ipairs(self:_actorsOf(s.who)) do
+		a:face(target, s.time)
+	end
+end
+
+ACTIONS.place = function(self, s)
+	for _, a in ipairs(self:_actorsOf(s.who)) do
+		a:place(s.pos, s.face)
+	end
+end
+
+ACTIONS.hide = function(self, s)
+	for _, a in ipairs(self:_actorsOf(s.who)) do
+		a:hide()
+	end
+end
+
+ACTIONS.show = function(self, s)
+	for _, a in ipairs(self:_actorsOf(s.who)) do
+		a:show()
+	end
+end
+
+ACTIONS.glint = function(self, s)
+	for _, a in ipairs(self:_actorsOf(s.who)) do
+		local head = a:part("Head")
+		if head then
+			local pos = (head.CFrame * CFrame.new(0.28, 0.12, -0.7)).Position
+			Props.burst(pos, Color3.new(1, 1, 1), 5, { size = 1.1, speedMin = 0, speedMax = 0.4, lifeMin = 0.25, lifeMax = 0.4 })
+		end
+	end
+	if s.sound ~= false then
+		self.sfx:play(s.sound or "Sparkle")
+	end
+end
+
+-----------------------------------------------------------------------
+-- ACTIONS: swords
+-----------------------------------------------------------------------
+ACTIONS.swordDrop = function(self, s)
+	local actor = self:_actorsOf(s.who)[1]
+	if not actor or not actor.root then
+		return
+	end
+	local kind = s.sword or "Fire"
+	local name = s.name or (kind .. "Sword")
+	local sword = Props.sword(kind)
+	sword.Name = name
+	self.props[name] = sword
+	local handle = sword.PrimaryPart :: BasePart
+	local mode = s.mode or "hand"
+	local dur = s.time or 0.9
+	local height = s.height or 38
+	local grip = s.grip or "extend"
+	local poses = self.timeline and self.timeline.poses
+
+	local targetFn: () -> CFrame
+	local groundPos = Vector3.zero
+	if mode == "ground" then
+		local rootCF = actor.root.CFrame
+		local p = rootCF.Position + rootCF.LookVector * (s.front or 2.2) + rootCF.RightVector * (s.side or 0)
+		groundPos = Vector3.new(p.X, Actors.groundY(p, { self.stage }), p.Z)
+		local tipY = (sword:GetAttribute("TipY") :: number?) or 4
+		local stuck = CFrame.new(groundPos + Vector3.new(0, tipY - (s.buried or 0.7), 0))
+			* rootCF.Rotation
+			* CFrame.Angles(math.rad(180 + (s.tilt or 12)), 0, math.rad(s.roll or 6))
+		targetFn = function()
+			return stuck
+		end
+	else
+		if s.catchPose ~= false then
+			actor:pose(s.catchPose or "catch", 0.35, poses)
+		end
+		targetFn = function()
+			return actor:gripWorld(grip)
+		end
+	end
+
+	handle.CFrame = targetFn() + Vector3.new(0, height, 0)
+	sword.Parent = self.stage
+	Props.setTrail(sword, true)
+	self.sfx:play(s.sound or "Whoosh", { speed = s.soundSpeed })
+
+	local elapsed = 0
+	local landed = false
+	local conn
+	conn = RunService.Heartbeat:Connect(function(dt)
+		elapsed += dt
+		local a = math.clamp(elapsed / dur, 0, 1)
+		local goal = targetFn()
+		local from = goal + Vector3.new(0, height, 0)
+		handle.CFrame = from:Lerp(goal, a * a) * CFrame.Angles(0, (1 - a) * math.pi * 4, 0)
+		if a >= 1 then
+			conn:Disconnect()
+			landed = true
+		end
+	end)
+	self:trackConnection(conn)
+	while not landed do
+		task.wait()
+	end
+	Props.setTrail(sword, false)
+
+	if mode == "ground" then
+		handle.CFrame = targetFn()
+		Props.mudSplat(groundPos)
+		self.sfx:play(s.landSound or "Splat")
+		self.cam:shake(s.shake or 0.35, 0.35)
+	else
+		actor:hold(sword, grip)
+		Props.glowBurst(sword)
+		self.sfx:play(s.landSound or "SwordGet")
+		if s.thenPose then
+			actor:pose(s.thenPose, 0.35, poses)
+		end
+	end
+end
+
+ACTIONS.hold = function(self, s)
+	local actor = self:_actorsOf(s.who)[1]
+	local sword = self.props[s.sword]
+	if actor and sword then
+		actor:hold(sword, s.grip)
+	end
+end
+
+ACTIONS.grip = function(self, s)
+	for _, a in ipairs(self:_actorsOf(s.who)) do
+		a:setGrip(s.grip or "forward", s.time)
+	end
+end
+
+ACTIONS.swordTwitch = function(self, s)
+	local sword = self.props[s.sword]
+	local handle = sword and sword.PrimaryPart
+	if not handle then
+		return
+	end
+	if s.sound ~= false then
+		self.sfx:play(s.sound or "Squish")
+	end
+	local strength = s.strength or 1
+	local dur = s.time or 0.35
+	local function jiggle(k: number): CFrame
+		return CFrame.Angles(math.rad((math.random() - 0.5) * 14 * k), math.rad((math.random() - 0.5) * 8 * k), math.rad((math.random() - 0.5) * 16 * k))
+	end
+	local weld = handle:FindFirstChild("SwordGrip")
+	local t = 0
+	if weld and weld:IsA("Weld") then
+		local base = weld.C0
+		while t < dur do
+			weld.C0 = base * jiggle(strength * (1 - t / dur))
+			t += task.wait(0.03)
+		end
+		weld.C0 = base
+	else
+		local base = handle.CFrame
+		while t < dur do
+			handle.CFrame = base * jiggle(strength * (1 - t / dur))
+			t += task.wait(0.03)
+		end
+		handle.CFrame = base
+	end
+end
+
+ACTIONS.dragonEye = function(self, s)
+	local sword = self.props[s.sword]
+	if not sword then
+		return
+	end
+	local eye = self.eyes[s.sword]
+	if not eye then
+		eye = Props.dragonEye(sword)
+		self.eyes[s.sword] = eye
+	end
+	if not eye then
+		return
+	end
+	local mode = s.mode or "open"
+	if mode == "open" then
+		eye.open(s.time)
+	elseif mode == "close" then
+		eye.close(s.time)
+	elseif mode == "blink" then
+		eye.blink()
+	elseif mode == "glow" then
+		eye.glow(s.level or 1, s.time)
+	end
+end
+
+ACTIONS.upgradeSword = function(self, s)
+	local sword = self.props[s.sword]
+	if sword then
+		Props.upgrade(sword, s.to or "Stone")
+		self.sfx:play(s.sound or "SwordGet")
+		self.ui:flash(Color3.new(1, 1, 1), 0.3)
+	end
+end
+
+ACTIONS.swing = function(self, s)
+	local poses = self.timeline and self.timeline.poses
+	for _, a in ipairs(self:_actorsOf(s.who)) do
+		self:spawn(function()
+			local windup = s.windup or 0.22
+			local strike = s.strike or 0.12
+			a:pose("swingUp", windup, poses)
+			task.wait(windup + (s.pause or 0.08))
+			self.sfx:play(s.sound or "Whoosh")
+			a:pose("swingDown", strike, poses)
+			task.wait(strike + 0.35)
+			a:pose(s.after or "hold", 0.4, poses)
+		end)
+	end
+end
+
+-----------------------------------------------------------------------
+-- ACTIONS: sound and light
+-----------------------------------------------------------------------
+ACTIONS.sound = function(self, s)
+	self.sfx:play(s.name, { volume = s.volume, speed = s.speed, loop = s.loop, fadeIn = s.fadeIn })
+end
+
+ACTIONS.stopSound = function(self, s)
+	self.sfx:stop(s.name, s.fade)
+end
+
+ACTIONS.lighting = function(self, s)
+	self:_lighting(s.preset or "Day", s.time or 2.5)
+end
+
+-----------------------------------------------------------------------
+-- ACTIONS: slime (Part 2)
+-----------------------------------------------------------------------
+function Director:_scaleModel(m: Model, to: number, time: number, keepOnGround: boolean)
+	local value = Instance.new("NumberValue")
+	value.Value = m:GetScale()
+	local body = m.PrimaryPart
+	local groundY = body and (body.Position.Y - body.Size.Y / 2) or 0
+	local conn = value.Changed:Connect(function(x)
+		if not m.Parent then
+			return
+		end
+		m:ScaleTo(math.max(x, 0.02))
+		if keepOnGround and body then
+			local pivot = m:GetPivot()
+			m:PivotTo(pivot + Vector3.new(0, groundY + body.Size.Y / 2 - body.Position.Y, 0))
+		end
+	end)
+	self:trackConnection(conn)
+	local tw = self:tween(value, time, { Value = to }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	tw.Completed:Once(function()
+		conn:Disconnect()
+		value:Destroy()
+	end)
+end
+
+ACTIONS.spawnSlime = function(self, s)
+	local name = s.name or "Slime"
+	local size = s.size or 6
+	local slime = Props.slime(size)
+	slime.Name = name
+	local at = s.at or Vector3.new(0, 0, -12)
+	local gy = Actors.groundY(at, { self.stage })
+	local center = Vector3.new(at.X, gy + size * 0.4, at.Z)
+	local toward = self:_point(s.face) or Vector3.new(at.X, center.Y, at.Z + 10)
+	slime:PivotTo(CFrame.lookAt(center, Vector3.new(toward.X, center.Y, toward.Z)))
+	slime.Parent = self.stage
+	self.props[name] = slime
+	slime:ScaleTo(0.05)
+	self:_scaleModel(slime, 1, s.time or 0.45, true)
+	self.sfx:play(s.sound or "Pop", { speed = 0.7 })
+end
+
+ACTIONS.slimeHop = function(self, s)
+	local slime = self.props[s.name or "Slime"]
+	local body = slime and slime.PrimaryPart
+	if not (slime and body) then
+		return
+	end
+	local hops = s.hops or 2
+	local per = (s.time or 1.2) / hops
+	local startPos = slime:GetPivot().Position
+	local goal = s.to or startPos
+	local goalPos = Vector3.new(goal.X, Actors.groundY(goal, { self.stage }) + body.Size.Y / 2, goal.Z)
+	for i = 1, hops do
+		local p0 = slime:GetPivot().Position
+		local p1 = startPos:Lerp(goalPos, i / hops)
+		local flat = Vector3.new(p1.X, p0.Y, p1.Z)
+		local rot = (flat - p0).Magnitude > 0.05 and CFrame.lookAt(p0, flat).Rotation or slime:GetPivot().Rotation
+		Props.squash(slime, 1.15, 0.8, 0.08)
+		task.wait(0.08)
+		Props.squash(slime, 0.9, 1.15, 0.1)
+		local t = 0
+		while t < per do
+			local a = math.clamp(t / per, 0, 1)
+			local pos = p0:Lerp(p1, a) + Vector3.new(0, math.sin(a * math.pi) * (s.height or 4), 0)
+			slime:PivotTo(CFrame.new(pos) * rot)
+			t += task.wait()
+		end
+		slime:PivotTo(CFrame.new(p1) * rot)
+		Props.squash(slime, 1.25, 0.7, 0.08)
+		self.sfx:play("Thud", { speed = 0.8, volume = 0.6 })
+		task.wait(0.1)
+		Props.squash(slime, 1, 1, 0.15)
+	end
+end
+
+ACTIONS.slimeGrow = function(self, s)
+	local slime = self.props[s.name or "Slime"]
+	if slime then
+		self:_scaleModel(slime, slime:GetScale() * (s.by or 1.5), s.time or 0.6, true)
+		self.sfx:play(s.sound or "Pop", { speed = 0.55 })
+	end
+end
+
+ACTIONS.slimeSplat = function(self, s)
+	local name = s.name or "Slime"
+	local slime = self.props[name]
+	if not slime then
+		return
+	end
+	local pos = slime:GetPivot().Position
+	local gy = Actors.groundY(pos, { self.stage })
+	Props.gooSplat(Vector3.new(pos.X, gy, pos.Z))
+	Props.burst(pos, Props.CONFIG.GooColor, 50, {
+		texture = Props.CONFIG.SMOKE_TEXTURE,
+		size = 1.4,
+		speedMin = 10,
+		speedMax = 26,
+		lightEmission = 0.2,
+		accel = Vector3.new(0, -30, 0),
+		drag = 1,
+	})
+	local marker = Props.marker(pos + Vector3.new(0, 1, 0))
+	self.ui:bubble(marker, s.text or "SPLAT!", 1.4, "comic")
+	slime:Destroy()
+	self.props[name] = nil
+	self.sfx:play(s.sound or "Splat")
+	self.cam:shake(s.shake or 0.8, 0.5)
+end
+
+ACTIONS.zap = function(self, s)
+	local from = self:_part(s.from, s.fromPart or "Blade")
+	local to = self:_part(s.to, s.toPart)
+	if from and to then
+		self:trackConnection(Props.zap(from, to.Position, s.time or 0.8))
+		self.sfx:play(s.sound or "Zap")
+	end
+end
+
+-----------------------------------------------------------------------
+-- ACTIONS: anything else
+-----------------------------------------------------------------------
+ACTIONS.custom = function(self, s)
+	if type(s.fn) == "function" then
+		s.fn(self, s)
+	end
+end
+
+return Director
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="9">
+        <Properties>
+          <string name="Name">Props</string>
+          <string name="Source"><![CDATA[--[[
+=======================================================================
+  Props                                                (ModuleScript)
+  Where it goes:  ReplicatedStorage > HussCutscene > Props
+  Used by:        Director (client)
+=======================================================================
+  Swords (Fire, Ice, Lightning, Mud, Stone), the dragon eye, mud and
+  goo splats, sparkle bursts, the slime and the lightning zap.
+  Every sword is a Model whose PrimaryPart is "Handle"; the blade
+  points along the Handle's +Y axis.
+--]]
+
+local Debris = game:GetService("Debris")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local CONFIG = {
+	SPARKLE_TEXTURE = "rbxasset://textures/particles/sparkles_main.dds",
+	SMOKE_TEXTURE = "rbxasset://textures/particles/smoke_main.dds",
+	FIRE_TEXTURE = "rbxasset://textures/particles/fire_main.dds",
+	EyeColor = Color3.fromRGB(255, 120, 0),
+	EyeCenterColor = Color3.fromRGB(255, 226, 60),
+	MudColor = Color3.fromRGB(104, 68, 38),
+	GooColor = Color3.fromRGB(110, 225, 90),
+}
+
+-- Looks of each sword. Blade sizes are in studs.
+local KINDS: { [string]: { [string]: any } } = {
+	Fire = {
+		Blade = Color3.fromRGB(255, 96, 24), BladeMat = Enum.Material.Neon,
+		Guard = Color3.fromRGB(255, 196, 46), GuardMat = Enum.Material.Metal,
+		Handle = Color3.fromRGB(90, 30, 20), Width = 0.55, Length = 3.3,
+		Glow = Color3.fromRGB(255, 140, 40),
+	},
+	Ice = {
+		Blade = Color3.fromRGB(160, 228, 255), BladeMat = Enum.Material.Ice,
+		Guard = Color3.fromRGB(230, 245, 255), GuardMat = Enum.Material.Metal,
+		Handle = Color3.fromRGB(40, 80, 140), Width = 0.55, Length = 3.3,
+		Glow = Color3.fromRGB(120, 210, 255),
+	},
+	Lightning = {
+		Blade = Color3.fromRGB(255, 226, 40), BladeMat = Enum.Material.Neon,
+		Guard = Color3.fromRGB(40, 40, 50), GuardMat = Enum.Material.Metal,
+		Handle = Color3.fromRGB(25, 25, 30), Width = 0.5, Length = 3.4,
+		Glow = Color3.fromRGB(255, 236, 90),
+	},
+	Mud = {
+		Blade = Color3.fromRGB(104, 68, 38), BladeMat = Enum.Material.Mud,
+		Guard = Color3.fromRGB(86, 58, 34), GuardMat = Enum.Material.Wood,
+		Handle = Color3.fromRGB(60, 40, 26), Width = 0.72, Length = 3.2,
+		Glow = nil,
+	},
+	Stone = {
+		Blade = Color3.fromRGB(150, 150, 158), BladeMat = Enum.Material.Slate,
+		Guard = Color3.fromRGB(110, 110, 118), GuardMat = Enum.Material.Rock,
+		Handle = Color3.fromRGB(70, 50, 34), Width = 0.78, Length = 3.3,
+		Glow = Color3.fromRGB(200, 220, 255),
+	},
+}
+
+local Props = {}
+Props.CONFIG = CONFIG
+Props.KINDS = KINDS
+
+local fxParent: Instance = workspace
+function Props.setFxParent(folder: Instance)
+	fxParent = folder
+end
+
+-----------------------------------------------------------------------
+-- helpers
+-----------------------------------------------------------------------
+local function looseFlags(p: BasePart)
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.Massless = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+end
+
+local function weld(a: BasePart, b: BasePart)
+	local w = Instance.new("WeldConstraint")
+	w.Part0 = a
+	w.Part1 = b
+	w.Parent = b
+end
+
+local function seq(a: number, b: number): NumberSequence
+	return NumberSequence.new({ NumberSequenceKeypoint.new(0, a), NumberSequenceKeypoint.new(1, b) })
+end
+
+local function tween(inst: Instance, time: number, goal: { [string]: any }, style: Enum.EasingStyle?, dir: Enum.EasingDirection?): Tween
+	local tw = TweenService:Create(inst, TweenInfo.new(time, style or Enum.EasingStyle.Quad, dir or Enum.EasingDirection.Out), goal)
+	tw:Play()
+	return tw
+end
+
+local function anchorPart(pos: Vector3): Part
+	local p = Instance.new("Part")
+	p.Anchored = true
+	p.Transparency = 1
+	p.Size = Vector3.new(0.2, 0.2, 0.2)
+	p.CFrame = CFrame.new(pos)
+	looseFlags(p)
+	p.Parent = fxParent
+	return p
+end
+
+-- Invisible anchor in the world (for a comic word floating in the air).
+function Props.marker(pos: Vector3): Part
+	local p = anchorPart(pos)
+	Debris:AddItem(p, 4)
+	return p
+end
+
+-----------------------------------------------------------------------
+-- sparkle / dust bursts
+-----------------------------------------------------------------------
+function Props.burst(pos: Vector3, color: Color3, count: number?, opts: { [string]: any }?)
+	local o = opts or {}
+	local p = anchorPart(pos)
+	local e = Instance.new("ParticleEmitter")
+	e.Enabled = false
+	e.Texture = o.texture or CONFIG.SPARKLE_TEXTURE
+	e.Color = ColorSequence.new(color)
+	e.LightEmission = o.lightEmission or 1
+	e.Size = seq(o.size or 0.6, 0)
+	e.Speed = NumberRange.new(o.speedMin or 6, o.speedMax or 14)
+	e.SpreadAngle = Vector2.new(180, 180)
+	e.Lifetime = NumberRange.new(o.lifeMin or 0.4, o.lifeMax or 0.9)
+	e.Drag = o.drag or 3
+	e.Acceleration = o.accel or Vector3.zero
+	e.RotSpeed = NumberRange.new(-200, 200)
+	e.Rotation = NumberRange.new(0, 360)
+	e.Transparency = seq(0, 1)
+	e.Parent = p
+	e:Emit(count or 30)
+	Debris:AddItem(p, 3)
+end
+
+-----------------------------------------------------------------------
+-- swords
+-----------------------------------------------------------------------
+local function swordPart(m: Model, name: string, class: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material): BasePart
+	local p: BasePart
+	if class == "WedgePart" then
+		p = Instance.new("WedgePart")
+	else
+		p = Instance.new("Part")
+	end
+	p.Name = name
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material
+	looseFlags(p)
+	p.Parent = m
+	return p
+end
+
+local function startLightning(m: Model, blade: BasePart, spec: { [string]: any })
+	local half = blade.Size.Y / 2
+	local beams = {}
+	for i = 1, 2 do
+		local a0 = Instance.new("Attachment")
+		a0.Position = Vector3.new(0, -half + 0.2, 0)
+		a0.Parent = blade
+		local a1 = Instance.new("Attachment")
+		a1.Position = Vector3.new(0, half + 0.4, 0)
+		a1.Parent = blade
+		local beam = Instance.new("Beam")
+		beam.Attachment0 = a0
+		beam.Attachment1 = a1
+		beam.Color = ColorSequence.new(Color3.fromRGB(255, 255, 200))
+		beam.LightEmission = 1
+		beam.Width0 = 0.12
+		beam.Width1 = 0.06
+		beam.Segments = 12
+		beam.FaceCamera = true
+		beam.Transparency = seq(0.1, 0.3)
+		beam.Parent = blade
+		beams[i] = beam
+	end
+	local light = blade:FindFirstChild("Glow")
+	local acc = 0
+	local conn = RunService.Heartbeat:Connect(function(dt)
+		acc += dt
+		if acc < 0.06 then
+			return
+		end
+		acc = 0
+		for _, beam in ipairs(beams) do
+			beam.CurveSize0 = math.random(-10, 10) / 10
+			beam.CurveSize1 = math.random(-10, 10) / 10
+			beam.Enabled = math.random() > 0.25
+		end
+		if light and light:IsA("PointLight") then
+			light.Brightness = 1.2 + math.random() * 2.2
+		end
+	end)
+	m.Destroying:Connect(function()
+		conn:Disconnect()
+	end)
+end
+
+local function startDrips(m: Model)
+	local acc = 0
+	local conn = RunService.Heartbeat:Connect(function(dt)
+		if not m:GetAttribute("Drips") or not m:IsDescendantOf(workspace) then
+			return
+		end
+		acc += dt
+		if acc < 0.26 then
+			return
+		end
+		acc = 0
+		local handle = m.PrimaryPart
+		if not handle then
+			return
+		end
+		local tipY = (m:GetAttribute("TipY") :: number?) or 4
+		local w = (m:GetAttribute("BladeWidth") :: number?) or 0.7
+		-- drip from whichever point of the sword is lowest right now
+		local candidates = {
+			handle.CFrame * Vector3.new(0, tipY - 0.25, 0),
+			handle.CFrame * Vector3.new(-w / 2, 1.2 + math.random() * (tipY - 1.6), 0),
+			handle.CFrame * Vector3.new(w / 2, 1.2 + math.random() * (tipY - 1.6), 0),
+		}
+		local best = candidates[1]
+		for _, c in ipairs(candidates) do
+			if c.Y < best.Y then
+				best = c
+			end
+		end
+		local drop = Instance.new("Part")
+		drop.Shape = Enum.PartType.Ball
+		drop.Size = Vector3.new(0.13, 0.13, 0.13)
+		drop.Color = CONFIG.MudColor
+		drop.Material = Enum.Material.SmoothPlastic
+		drop.CFrame = CFrame.new(best)
+		looseFlags(drop)
+		drop.Massless = false
+		drop.Parent = fxParent
+		Debris:AddItem(drop, 1.2)
+	end)
+	m.Destroying:Connect(function()
+		conn:Disconnect()
+	end)
+end
+
+local function addGlow(blade: BasePart, color: Color3, range: number, brightness: number)
+	local light = Instance.new("PointLight")
+	light.Name = "Glow"
+	light.Color = color
+	light.Range = range
+	light.Brightness = brightness
+	light.Shadows = false
+	light.Parent = blade
+end
+
+local function addFx(m: Model, kind: string, blade: BasePart, spec: { [string]: any })
+	if kind == "Fire" then
+		local fire = Instance.new("Fire")
+		fire.Size = 3
+		fire.Heat = 7
+		fire.Color = Color3.fromRGB(255, 120, 20)
+		fire.SecondaryColor = Color3.fromRGB(255, 220, 80)
+		fire.Parent = blade
+		local embers = Instance.new("ParticleEmitter")
+		embers.Name = "Embers"
+		embers.Texture = CONFIG.SPARKLE_TEXTURE
+		embers.Color = ColorSequence.new(Color3.fromRGB(255, 170, 60))
+		embers.LightEmission = 1
+		embers.Size = seq(0.25, 0)
+		embers.Speed = NumberRange.new(1, 3)
+		embers.SpreadAngle = Vector2.new(30, 30)
+		embers.Acceleration = Vector3.new(0, 6, 0)
+		embers.Lifetime = NumberRange.new(0.6, 1.1)
+		embers.Rate = 18
+		embers.Parent = blade
+		addGlow(blade, spec.Glow, 14, 2.2)
+	elseif kind == "Ice" then
+		local core = swordPart(m, "Core", "Part", Vector3.new(spec.Width * 0.22, spec.Length * 0.9, 0.16), blade.CFrame, Color3.fromRGB(200, 245, 255), Enum.Material.Neon)
+		weld(blade, core)
+		local frost = Instance.new("ParticleEmitter")
+		frost.Name = "Frost"
+		frost.Texture = CONFIG.SPARKLE_TEXTURE
+		frost.Color = ColorSequence.new(Color3.fromRGB(190, 240, 255))
+		frost.LightEmission = 0.8
+		frost.Size = seq(0.3, 0)
+		frost.Speed = NumberRange.new(0.3, 1)
+		frost.SpreadAngle = Vector2.new(180, 180)
+		frost.Lifetime = NumberRange.new(0.8, 1.4)
+		frost.Rate = 14
+		frost.Parent = blade
+		addGlow(blade, spec.Glow, 12, 1.8)
+	elseif kind == "Lightning" then
+		local sparks = Instance.new("ParticleEmitter")
+		sparks.Name = "Sparks"
+		sparks.Texture = CONFIG.SPARKLE_TEXTURE
+		sparks.Color = ColorSequence.new(Color3.fromRGB(255, 240, 120))
+		sparks.LightEmission = 1
+		sparks.Size = seq(0.3, 0)
+		sparks.Speed = NumberRange.new(4, 9)
+		sparks.SpreadAngle = Vector2.new(180, 180)
+		sparks.Drag = 6
+		sparks.Lifetime = NumberRange.new(0.15, 0.35)
+		sparks.Rate = 40
+		sparks.Parent = blade
+		addGlow(blade, spec.Glow, 13, 2)
+		startLightning(m, blade, spec)
+	elseif kind == "Mud" then
+		local blobs = {
+			Vector3.new(-0.2, -0.6, -0.1), Vector3.new(0.22, 0.4, 0.1), Vector3.new(-0.15, 1.1, 0.09), Vector3.new(0.1, -1.2, -0.09),
+		}
+		for i, offset in ipairs(blobs) do
+			local b = swordPart(m, "MudBlob", "Part", Vector3.new(0.3, 0.3, 0.3) * (0.8 + (i % 2) * 0.4), blade.CFrame * CFrame.new(offset), Color3.fromRGB(88, 56, 30), Enum.Material.Mud) :: Part
+			b.Shape = Enum.PartType.Ball
+			weld(blade, b)
+		end
+		m:SetAttribute("Drips", true)
+		startDrips(m)
+	elseif kind == "Stone" then
+		addGlow(blade, spec.Glow, 8, 0.8)
+	end
+end
+
+local function trail(m: Model, blade: BasePart, color: Color3)
+	local a0 = Instance.new("Attachment")
+	a0.Name = "TrailA"
+	a0.Position = Vector3.new(0, -blade.Size.Y / 2, 0)
+	a0.Parent = blade
+	local a1 = Instance.new("Attachment")
+	a1.Name = "TrailB"
+	a1.Position = Vector3.new(0, blade.Size.Y / 2, 0)
+	a1.Parent = blade
+	local t = Instance.new("Trail")
+	t.Name = "FallTrail"
+	t.Attachment0 = a0
+	t.Attachment1 = a1
+	t.Color = ColorSequence.new(color)
+	t.LightEmission = 1
+	t.Lifetime = 0.25
+	t.Transparency = seq(0.2, 1)
+	t.Enabled = false
+	t.Parent = blade
+end
+
+function Props.sword(kind: string): Model
+	local spec = KINDS[kind] or KINDS.Mud
+	local m = Instance.new("Model")
+	m.Name = kind .. "Sword"
+	m:SetAttribute("Kind", kind)
+	local origin = CFrame.new()
+	local handle = swordPart(m, "Handle", "Part", Vector3.new(0.3, 1.15, 0.3), origin, spec.Handle, Enum.Material.Fabric)
+	handle.Anchored = true
+	m.PrimaryPart = handle
+
+	local function add(name: string, class: string, size: Vector3, localCF: CFrame, color: Color3, material: Enum.Material): BasePart
+		local p = swordPart(m, name, class, size, origin * localCF, color, material)
+		weld(handle, p)
+		return p
+	end
+
+	local bw, bl, th = spec.Width, spec.Length, 0.16
+	add("Pommel", "Part", Vector3.new(0.44, 0.34, 0.44), CFrame.new(0, -0.72, 0), spec.Guard, spec.GuardMat)
+	add("Guard", "Part", Vector3.new(bw + 0.95, 0.28, 0.44), CFrame.new(0, 0.7, 0), spec.Guard, spec.GuardMat)
+	local blade = add("Blade", "Part", Vector3.new(bw, bl, th), CFrame.new(0, 0.84 + bl / 2, 0), spec.Blade, spec.BladeMat)
+	local top = 0.84 + bl
+	local tl = bw * 0.9
+	-- the point: two wedges side by side
+	add("TipL", "WedgePart", Vector3.new(th, tl, bw / 2), CFrame.fromMatrix(Vector3.new(-bw / 4, top + tl / 2, 0), Vector3.new(0, 0, -1), Vector3.new(0, 1, 0), Vector3.new(1, 0, 0)), spec.Blade, spec.BladeMat)
+	add("TipR", "WedgePart", Vector3.new(th, tl, bw / 2), CFrame.fromMatrix(Vector3.new(bw / 4, top + tl / 2, 0), Vector3.new(0, 0, 1), Vector3.new(0, 1, 0), Vector3.new(-1, 0, 0)), spec.Blade, spec.BladeMat)
+
+	m:SetAttribute("TipY", top + tl)
+	m:SetAttribute("BladeWidth", bw)
+	trail(m, blade, spec.Glow or Color3.fromRGB(150, 110, 70))
+	addFx(m, kind, blade, spec)
+	return m
+end
+
+function Props.setTrail(m: Model, on: boolean)
+	local blade = m:FindFirstChild("Blade")
+	local t = blade and blade:FindFirstChild("FallTrail")
+	if t and t:IsA("Trail") then
+		t.Enabled = on
+	end
+end
+
+-- Flash of light + sparkles when a sword lands in a hand.
+function Props.glowBurst(m: Model)
+	local blade = m:FindFirstChild("Blade")
+	if not (blade and blade:IsA("BasePart")) then
+		return
+	end
+	local kind = m:GetAttribute("Kind") :: string?
+	local spec = KINDS[kind or "Mud"] or KINDS.Mud
+	local color = spec.Glow or Color3.fromRGB(255, 255, 255)
+	Props.burst(blade.Position, color, 40, { size = 0.7, speedMin = 5, speedMax = 13 })
+	local light = blade:FindFirstChild("Glow")
+	if light and light:IsA("PointLight") then
+		local normal = light.Brightness
+		light.Brightness = 9
+		tween(light, 0.6, { Brightness = normal })
+	end
+end
+
+-- Swap a sword's look to another kind (Mud -> Stone). Mud flies off.
+function Props.upgrade(m: Model, toKind: string)
+	local spec = KINDS[toKind]
+	local blade = m:FindFirstChild("Blade")
+	if not spec or not (blade and blade:IsA("BasePart")) then
+		return
+	end
+	m:SetAttribute("Drips", false)
+	for i = 1, 14 do
+		local chunk = Instance.new("Part")
+		chunk.Size = Vector3.new(0.25, 0.18, 0.25) * (0.7 + math.random() * 0.8)
+		chunk.Color = CONFIG.MudColor
+		chunk.Material = Enum.Material.Mud
+		chunk.CFrame = blade.CFrame * CFrame.new((math.random() - 0.5) * blade.Size.X, (math.random() - 0.5) * blade.Size.Y, 0)
+		looseFlags(chunk)
+		chunk.Massless = false
+		chunk.CanCollide = true
+		chunk.Parent = fxParent
+		chunk.AssemblyLinearVelocity = Vector3.new((math.random() - 0.5) * 30, 12 + math.random() * 14, (math.random() - 0.5) * 30)
+		Debris:AddItem(chunk, 3 + i * 0.05)
+	end
+	for _, d in ipairs(m:GetChildren()) do
+		if d.Name == "MudBlob" then
+			d:Destroy()
+		end
+	end
+	for _, name in ipairs({ "Blade", "TipL", "TipR" }) do
+		local p = m:FindFirstChild(name)
+		if p and p:IsA("BasePart") then
+			p.Color = spec.Blade
+			p.Material = spec.BladeMat
+		end
+	end
+	for _, name in ipairs({ "Guard", "Pommel" }) do
+		local p = m:FindFirstChild(name)
+		if p and p:IsA("BasePart") then
+			p.Color = spec.Guard
+			p.Material = spec.GuardMat
+		end
+	end
+	m:SetAttribute("Kind", toKind)
+	if not blade:FindFirstChild("Glow") and spec.Glow then
+		addGlow(blade, spec.Glow, 10, 1)
+	end
+	Props.burst(blade.Position, Color3.fromRGB(230, 230, 240), 60, { size = 0.8, speedMin = 8, speedMax = 18, lightEmission = 0.4 })
+	Props.glowBurst(m)
+end
+
+-----------------------------------------------------------------------
+-- the dragon eye (two SurfaceGuis, one on each side of the blade)
+-----------------------------------------------------------------------
+export type Eye = {
+	open: (time: number?) -> (),
+	close: (time: number?) -> (),
+	blink: () -> (),
+	glow: (level: number, time: number?) -> (),
+}
+
+function Props.dragonEye(m: Model): Eye?
+	local blade = m:FindFirstChild("Blade")
+	if not (blade and blade:IsA("BasePart")) then
+		return nil
+	end
+	local existing = m:GetAttribute("EyeBuilt")
+	local eyes = {}
+	if not existing then
+		for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
+			local gui = Instance.new("SurfaceGui")
+			gui.Name = "DragonEye"
+			gui.Face = face
+			gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+			gui.PixelsPerStud = 260
+			gui.LightInfluence = 0
+			gui.Brightness = 2.5
+			gui.Parent = blade
+
+			local halo = Instance.new("Frame")
+			halo.Name = "Halo"
+			halo.AnchorPoint = Vector2.new(0.5, 0.5)
+			halo.Position = UDim2.fromScale(0.5, 0.3)
+			halo.Size = UDim2.fromScale(1, 0)
+			halo.BackgroundColor3 = CONFIG.EyeColor
+			halo.BackgroundTransparency = 0.55
+			halo.BorderSizePixel = 0
+			halo.Parent = gui
+			local hc = Instance.new("UICorner")
+			hc.CornerRadius = UDim.new(0.5, 0)
+			hc.Parent = halo
+
+			local eye = Instance.new("Frame")
+			eye.Name = "Eye"
+			eye.AnchorPoint = Vector2.new(0.5, 0.5)
+			eye.Position = UDim2.fromScale(0.5, 0.3)
+			eye.Size = UDim2.fromScale(0.86, 0)
+			eye.BackgroundColor3 = Color3.new(1, 1, 1)
+			eye.BorderSizePixel = 0
+			eye.ClipsDescendants = true
+			eye.ZIndex = 2
+			eye.Parent = gui
+			local ec = Instance.new("UICorner")
+			ec.CornerRadius = UDim.new(0.5, 0)
+			ec.Parent = eye
+			local grad = Instance.new("UIGradient")
+			grad.Rotation = 90
+			grad.Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, CONFIG.EyeColor),
+				ColorSequenceKeypoint.new(0.5, CONFIG.EyeCenterColor),
+				ColorSequenceKeypoint.new(1, CONFIG.EyeColor),
+			})
+			grad.Parent = eye
+
+			local pupil = Instance.new("Frame")
+			pupil.Name = "Pupil"
+			pupil.AnchorPoint = Vector2.new(0.5, 0.5)
+			pupil.Position = UDim2.fromScale(0.5, 0.5)
+			pupil.Size = UDim2.fromScale(0.3, 0.92)
+			pupil.BackgroundColor3 = Color3.fromRGB(15, 5, 0)
+			pupil.BorderSizePixel = 0
+			pupil.ZIndex = 3
+			pupil.Parent = eye
+			local pc = Instance.new("UICorner")
+			pc.CornerRadius = UDim.new(0.5, 0)
+			pc.Parent = pupil
+
+			local glint = Instance.new("Frame")
+			glint.Name = "Glint"
+			glint.AnchorPoint = Vector2.new(0.5, 0.5)
+			glint.Position = UDim2.fromScale(0.64, 0.3)
+			glint.Size = UDim2.fromScale(0.09, 0.2)
+			glint.BackgroundColor3 = Color3.new(1, 1, 1)
+			glint.BorderSizePixel = 0
+			glint.ZIndex = 4
+			glint.Parent = eye
+			local gc = Instance.new("UICorner")
+			gc.CornerRadius = UDim.new(0.5, 0)
+			gc.Parent = glint
+		end
+		local light = Instance.new("PointLight")
+		light.Name = "EyeLight"
+		light.Color = CONFIG.EyeColor
+		light.Range = 0
+		light.Brightness = 0
+		light.Shadows = false
+		light.Parent = blade
+		m:SetAttribute("EyeBuilt", true)
+	end
+	for _, gui in ipairs(blade:GetChildren()) do
+		if gui:IsA("SurfaceGui") and gui.Name == "DragonEye" then
+			table.insert(eyes, gui)
+		end
+	end
+	local light = blade:FindFirstChild("EyeLight") :: PointLight
+
+	local OPEN_H = 0.13
+	local function each(fn: (Frame, Frame, Frame) -> ())
+		for _, gui in ipairs(eyes) do
+			local eye = gui:FindFirstChild("Eye") :: Frame
+			local halo = gui:FindFirstChild("Halo") :: Frame
+			local pupil = eye and eye:FindFirstChild("Pupil") :: Frame
+			if eye and halo and pupil then
+				fn(eye, halo, pupil)
+			end
+		end
+	end
+
+	local api = {}
+	function api.open(time: number?)
+		local t = time or 0.5
+		each(function(eye, halo, pupil)
+			if t <= 0 then
+				eye.Size = UDim2.fromScale(0.86, OPEN_H)
+				halo.Size = UDim2.fromScale(1.05, OPEN_H * 1.7)
+				pupil.Size = UDim2.fromScale(0.13, 0.92)
+			else
+				tween(eye, t, { Size = UDim2.fromScale(0.86, OPEN_H) }, Enum.EasingStyle.Back)
+				tween(halo, t * 1.4, { Size = UDim2.fromScale(1.05, OPEN_H * 1.7) }, Enum.EasingStyle.Quad)
+				pupil.Size = UDim2.fromScale(0.34, 0.92)
+				tween(pupil, t * 2.2, { Size = UDim2.fromScale(0.13, 0.92) }, Enum.EasingStyle.Quad)
+			end
+		end)
+		if light then
+			if t <= 0 then
+				light.Range = 10
+				light.Brightness = 3
+			else
+				tween(light, t * 1.5, { Range = 10, Brightness = 3 })
+			end
+		end
+	end
+	function api.close(time: number?)
+		local t = time or 0.3
+		each(function(eye, halo, _pupil)
+			tween(eye, t, { Size = UDim2.fromScale(0.86, 0) })
+			tween(halo, t, { Size = UDim2.fromScale(1, 0) })
+		end)
+		if light then
+			tween(light, t, { Range = 0, Brightness = 0 })
+		end
+	end
+	function api.blink()
+		each(function(eye, _halo, _pupil)
+			local down = tween(eye, 0.07, { Size = UDim2.fromScale(0.86, 0.005) }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+			down.Completed:Once(function()
+				tween(eye, 0.12, { Size = UDim2.fromScale(0.86, OPEN_H) }, Enum.EasingStyle.Back)
+			end)
+		end)
+	end
+	function api.glow(level: number, time: number?)
+		local t = time or 0.4
+		if light then
+			tween(light, t, { Range = 6 + level * 4, Brightness = 1 + level * 2 })
+		end
+		for _, gui in ipairs(eyes) do
+			tween(gui, t, { Brightness = 1.5 + level })
+		end
+	end
+	return api
+end
+
+-----------------------------------------------------------------------
+-- splats
+-----------------------------------------------------------------------
+local function splat(groundPos: Vector3, color: Color3, material: Enum.Material, size: number)
+	local puddle = Instance.new("Part")
+	puddle.Shape = Enum.PartType.Cylinder
+	puddle.Size = Vector3.new(0.08, 0.5, 0.5)
+	puddle.CFrame = CFrame.new(groundPos + Vector3.new(0, 0.05, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	puddle.Color = color
+	puddle.Material = material
+	puddle.Anchored = true
+	looseFlags(puddle)
+	puddle.Parent = fxParent
+	tween(puddle, 0.35, { Size = Vector3.new(0.08, size, size) }, Enum.EasingStyle.Back)
+
+	for i = 1, 12 do
+		local chunk = Instance.new("Part")
+		chunk.Shape = Enum.PartType.Ball
+		local d = 0.2 + math.random() * 0.3
+		chunk.Size = Vector3.new(d, d, d)
+		chunk.Color = color
+		chunk.Material = material
+		chunk.CFrame = CFrame.new(groundPos + Vector3.new(0, 0.4, 0))
+		looseFlags(chunk)
+		chunk.Massless = false
+		chunk.CanCollide = true
+		chunk.Parent = fxParent
+		local a = math.random() * math.pi * 2
+		local sp = 10 + math.random() * 12
+		chunk.AssemblyLinearVelocity = Vector3.new(math.cos(a) * sp, 14 + math.random() * 12, math.sin(a) * sp)
+		Debris:AddItem(chunk, 4 + i * 0.05)
+	end
+	Props.burst(groundPos + Vector3.new(0, 0.5, 0), color, 30, {
+		texture = CONFIG.SMOKE_TEXTURE,
+		size = 0.9,
+		speedMin = 8,
+		speedMax = 16,
+		lightEmission = 0,
+		accel = Vector3.new(0, -40, 0),
+		drag = 1,
+	})
+	return puddle
+end
+
+function Props.mudSplat(groundPos: Vector3)
+	return splat(groundPos, CONFIG.MudColor, Enum.Material.Mud, 5)
+end
+
+function Props.gooSplat(groundPos: Vector3)
+	return splat(groundPos, CONFIG.GooColor, Enum.Material.SmoothPlastic, 8)
+end
+
+-----------------------------------------------------------------------
+-- slime (Part 2)
+-----------------------------------------------------------------------
+function Props.slime(size: number): Model
+	local m = Instance.new("Model")
+	m.Name = "Slime"
+	local body = Instance.new("Part")
+	body.Name = "Body"
+	body.Size = Vector3.new(size, size * 0.8, size)
+	body.Color = CONFIG.GooColor
+	body.Material = Enum.Material.SmoothPlastic
+	body.Transparency = 0.15
+	body.Reflectance = 0.1
+	body.Anchored = true
+	looseFlags(body)
+	body.Parent = m
+	local mesh = Instance.new("SpecialMesh")
+	mesh.MeshType = Enum.MeshType.Sphere
+	mesh.Parent = body
+	m.PrimaryPart = body
+
+	local core = Instance.new("Part")
+	core.Shape = Enum.PartType.Ball
+	core.Size = Vector3.new(size * 0.35, size * 0.35, size * 0.35)
+	core.CFrame = body.CFrame * CFrame.new(0, -size * 0.05, 0)
+	core.Color = Color3.fromRGB(60, 160, 50)
+	core.Material = Enum.Material.Neon
+	looseFlags(core)
+	core.Parent = m
+	weld(body, core)
+
+	for _, side in ipairs({ -1, 1 }) do
+		local eye = Instance.new("Part")
+		eye.Shape = Enum.PartType.Ball
+		eye.Size = Vector3.new(size * 0.16, size * 0.16, size * 0.16)
+		eye.CFrame = body.CFrame * CFrame.new(side * size * 0.18, size * 0.12, -size * 0.45)
+		eye.Color = Color3.fromRGB(15, 15, 20)
+		looseFlags(eye)
+		eye.Parent = m
+		weld(body, eye)
+		local shine = Instance.new("Part")
+		shine.Shape = Enum.PartType.Ball
+		shine.Size = Vector3.new(size * 0.05, size * 0.05, size * 0.05)
+		shine.CFrame = eye.CFrame * CFrame.new(size * 0.03, size * 0.04, -size * 0.06)
+		shine.Color = Color3.new(1, 1, 1)
+		shine.Material = Enum.Material.Neon
+		looseFlags(shine)
+		shine.Parent = m
+		weld(body, shine)
+	end
+	local mouth = Instance.new("Part")
+	mouth.Size = Vector3.new(size * 0.3, size * 0.06, size * 0.05)
+	mouth.CFrame = body.CFrame * CFrame.new(0, -size * 0.08, -size * 0.47)
+	mouth.Color = Color3.fromRGB(20, 40, 20)
+	looseFlags(mouth)
+	mouth.Parent = m
+	weld(body, mouth)
+	return m
+end
+
+-- Squash-and-stretch the slime body (1 = normal).
+function Props.squash(m: Model, sx: number, sy: number, time: number)
+	local body = m.PrimaryPart
+	local mesh = body and body:FindFirstChildOfClass("SpecialMesh")
+	if mesh then
+		tween(mesh, time, { Scale = Vector3.new(sx, sy, sx) }, Enum.EasingStyle.Quad)
+	end
+end
+
+-----------------------------------------------------------------------
+-- lightning zap between two points (Part 2)
+-----------------------------------------------------------------------
+function Props.zap(from: BasePart, toPos: Vector3, time: number)
+	local target = anchorPart(toPos)
+	local a0 = Instance.new("Attachment")
+	a0.Parent = from
+	local a1 = Instance.new("Attachment")
+	a1.Parent = target
+	local beams = {}
+	for i = 1, 3 do
+		local b = Instance.new("Beam")
+		b.Attachment0 = a0
+		b.Attachment1 = a1
+		b.Color = ColorSequence.new(Color3.fromRGB(255, 250, 170))
+		b.LightEmission = 1
+		b.Width0 = 0.35
+		b.Width1 = 0.2
+		b.Segments = 16
+		b.FaceCamera = true
+		b.Parent = target
+		beams[i] = b
+	end
+	local light = Instance.new("PointLight")
+	light.Color = Color3.fromRGB(255, 240, 140)
+	light.Range = 16
+	light.Brightness = 4
+	light.Parent = target
+	local elapsed = 0
+	local conn
+	conn = RunService.Heartbeat:Connect(function(dt)
+		elapsed += dt
+		for _, b in ipairs(beams) do
+			b.CurveSize0 = (math.random() - 0.5) * 5
+			b.CurveSize1 = (math.random() - 0.5) * 5
+		end
+		if elapsed >= time then
+			conn:Disconnect()
+			a0:Destroy()
+			target:Destroy()
+		end
+	end)
+	return conn
+end
+
+return Props
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="10">
+        <Properties>
+          <string name="Name">Sfx</string>
+          <string name="Source"><![CDATA[--[[
+=======================================================================
+  Sfx                                                  (ModuleScript)
+  Where it goes:  ReplicatedStorage > HussCutscene > Sfx
+  Used by:        Director (client)
+=======================================================================
+  Plays the sounds named in Config.Sounds. A sound with an empty Id is
+  skipped without any error, so the cutscene runs before you have
+  picked your sounds.
+--]]
+
+local ContentProvider = game:GetService("ContentProvider")
+local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
+
+local Config = require(script.Parent:WaitForChild("Config"))
+
+local CONFIG = {
+	FolderName = "HussCutsceneSounds",
+}
+
+local Sfx = {}
+Sfx.__index = Sfx
+
+local function usable(id: string?): boolean
+	return id ~= nil and id ~= "" and id ~= "rbxassetid://0"
+end
+
+function Sfx.new()
+	local self = setmetatable({}, Sfx)
+	local old = SoundService:FindFirstChild(CONFIG.FolderName)
+	if old then
+		old:Destroy()
+	end
+	self.folder = Instance.new("Folder")
+	self.folder.Name = CONFIG.FolderName
+	self.folder.Parent = SoundService
+	self.playing = {} :: { [string]: { Sound } }
+	return self
+end
+
+-- Load every configured sound in the background so the first play is instant.
+function Sfx:preload()
+	task.spawn(function()
+		local list = {}
+		for _, spec in pairs(Config.Sounds) do
+			if usable(spec.Id) then
+				local s = Instance.new("Sound")
+				s.SoundId = spec.Id
+				table.insert(list, s)
+			end
+		end
+		pcall(function()
+			ContentProvider:PreloadAsync(list)
+		end)
+	end)
+end
+
+function Sfx:play(name: string, opts: { [string]: any }?): Sound?
+	local o = opts or {}
+	local spec = Config.Sounds[name]
+	if not spec then
+		warn("[HussTown] No sound named " .. tostring(name) .. " in Config.Sounds")
+		return nil
+	end
+	if not usable(spec.Id) then
+		return nil
+	end
+	local s = Instance.new("Sound")
+	s.Name = name
+	s.SoundId = spec.Id
+	local volume = o.volume or spec.Volume or 0.8
+	s.PlaybackSpeed = o.speed or spec.Speed or 1
+	s.Looped = (o.loop ~= nil) and o.loop or (spec.Loop == true)
+	s.Volume = (o.fadeIn and o.fadeIn > 0) and 0 or volume
+	s.Parent = self.folder
+	s:Play()
+	if o.fadeIn and o.fadeIn > 0 then
+		TweenService:Create(s, TweenInfo.new(o.fadeIn), { Volume = volume }):Play()
+	end
+	self.playing[name] = self.playing[name] or {}
+	table.insert(self.playing[name], s)
+	if not s.Looped then
+		s.Ended:Once(function()
+			s:Destroy()
+		end)
+		task.delay(30, function()
+			if s.Parent then
+				s:Destroy()
+			end
+		end)
+	end
+	return s
+end
+
+function Sfx:stop(name: string, fade: number?)
+	local list = self.playing[name]
+	if not list then
+		return
+	end
+	self.playing[name] = nil
+	for _, s in ipairs(list) do
+		if s.Parent then
+			if fade and fade > 0 then
+				local tw = TweenService:Create(s, TweenInfo.new(fade), { Volume = 0 })
+				tw:Play()
+				tw.Completed:Once(function()
+					s:Destroy()
+				end)
+			else
+				s:Destroy()
+			end
+		end
+	end
+end
+
+function Sfx:stopAll()
+	self.playing = {}
+	self.folder:ClearAllChildren()
+end
+
+return Sfx
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="Folder" referent="11">
+        <Properties>
+          <string name="Name">Timelines</string>
+        </Properties>
+        <Item class="ModuleScript" referent="12">
+          <Properties>
+            <string name="Name">Part1</string>
+            <string name="Source"><![CDATA[--[[
+=======================================================================
+  Timelines > Part1                                    (ModuleScript)
+  Where it goes:  ReplicatedStorage > HussCutscene > Timelines > Part1
+=======================================================================
+  "In this town everyone got a legendary sword... except me" - PART 1
+  About 43 seconds. Every line in `steps` is one thing that happens at
+  time t (seconds after you press P). Change a number, press R, press
+  P again to see it. The list of actions is at the top of Director.
+--]]
+
+local Config = require(script.Parent.Parent:WaitForChild("Config"))
+
+local V = Vector3.new
+local V2 = Vector2.new
+local RGB = Color3.fromRGB
+
+local CONFIG = {
+	Length = 43, -- seconds (the end card stays on screen until then)
+	Hero = Config.HeroName, -- "Huss" (set in Config)
+	HookText = 'In this town everyone got a legendary sword... <font color="#FFD23F">except me</font>',
+	EndTitle = "PART 2 TOMORROW",
+	EndSubtitle = "Follow so you don't miss it",
+}
+
+-- Where everyone stands (the kids face +Z, towards the camera).
+local FIRE, ICE, REX, HUSS = V(-4.8, 0, 0), V(-1.6, 0, 0), V(1.6, 0, 0), V(4.8, 0, 0)
+local FRONT = V(0, 0, 30) -- a point in front of the line, used for "face"
+
+local T = {}
+T.length = CONFIG.Length
+
+T.groups = {
+	Kids = { "FireKid", "IceKid", "Rex" },
+	Crowd = { "Crowd1", "Crowd2", "Crowd3", "Crowd4", "Crowd5" },
+	Others = { "Kids", "Crowd" },
+}
+
+T.setup = {
+	lighting = "Day",
+	camera = { pos = V(0, 10.5, 30), look = V(0, 3.6, -6), fov = 60 },
+	actors = {
+		FireKid = { pos = FIRE, face = FIRE + FRONT },
+		IceKid = { pos = ICE, face = ICE + FRONT },
+		Rex = { pos = REX, face = REX + FRONT },
+		[CONFIG.Hero] = { pos = HUSS, face = HUSS + FRONT },
+		Crowd1 = { pos = V(-8.5, 0, -11), face = V(0, 0, 10) },
+		Crowd2 = { pos = V(-4, 0, -12.5), face = V(0, 0, 10) },
+		Crowd3 = { pos = V(0.6, 0, -11.5), face = V(0, 0, 10) },
+		Crowd4 = { pos = V(5, 0, -12.5), face = V(0, 0, 10) },
+		Crowd5 = { pos = V(9, 0, -11), face = V(0, 0, 10) },
+	},
+}
+
+T.steps = {
+	------------------------------------------------------------------
+	-- 0-3 s: the town square
+	------------------------------------------------------------------
+	{ t = 0.00, action = "camera", pos = V(0, 6.2, 22.5), look = V(0, 3.4, -3), fov = 58, time = 3.0 },
+	{ t = 0.00, action = "sound", name = "Music", loop = true, fadeIn = 1 },
+	{ t = 0.10, action = "badge", text = "PART 1" },
+	{ t = 0.15, action = "caption", text = CONFIG.HookText, time = 2.75 },
+
+	------------------------------------------------------------------
+	-- 3-11 s: the sword ceremony
+	------------------------------------------------------------------
+	{ t = 2.95, action = "anim", who = "Crowd", name = "cheer" },
+	-- FIRE
+	{ t = 3.00, action = "camera", target = "FireKid", part = "Head", front = 7.5, up = -2.3, side = 1.2, lookUp = 1.4, fov = 55 },
+	{ t = 3.02, action = "camera", target = "FireKid", part = "Head", front = 6.6, up = -2.1, side = 1.0, lookUp = 1.2, fov = 52, time = 2.5 },
+	{ t = 3.10, action = "swordDrop", who = "FireKid", sword = "Fire", time = 0.9, thenPose = "raise" },
+	{ t = 4.00, action = "caption", text = "FIRE SWORD!", color = RGB(255, 140, 40), time = 1.5 },
+	{ t = 4.00, action = "sound", name = "Sparkle" },
+	{ t = 4.05, action = "shake", intensity = 0.25, time = 0.25 },
+	{ t = 5.20, action = "pose", who = "FireKid", name = "hold", time = 0.4 },
+	-- ICE
+	{ t = 5.60, action = "camera", target = "IceKid", part = "Head", front = 7.5, up = -2.3, side = -1.2, lookUp = 1.4, fov = 55 },
+	{ t = 5.62, action = "camera", target = "IceKid", part = "Head", front = 6.6, up = -2.1, side = -1.0, lookUp = 1.2, fov = 52, time = 2.5 },
+	{ t = 5.70, action = "swordDrop", who = "IceKid", sword = "Ice", time = 0.9, thenPose = "raise" },
+	{ t = 6.60, action = "caption", text = "ICE SWORD!", color = RGB(130, 220, 255), time = 1.5 },
+	{ t = 6.60, action = "sound", name = "Sparkle", speed = 1.2 },
+	{ t = 6.65, action = "shake", intensity = 0.25, time = 0.25 },
+	{ t = 6.70, action = "anim", who = "Crowd", name = "cheer" },
+	{ t = 7.80, action = "pose", who = "IceKid", name = "hold", time = 0.4 },
+	-- LIGHTNING (Rex)
+	{ t = 8.20, action = "camera", target = "Rex", part = "Head", front = 6.4, up = -2.7, side = 1.8, lookUp = 1.4, fov = 50 },
+	{ t = 8.30, action = "swordDrop", who = "Rex", sword = "Lightning", time = 0.9, thenPose = "raise" },
+	{ t = 9.20, action = "caption", text = "LIGHTNING SWORD!", color = RGB(255, 230, 60), time = 1.6 },
+	{ t = 9.20, action = "flash", color = RGB(255, 250, 200), time = 0.2 },
+	{ t = 9.20, action = "shake", intensity = 0.45, time = 0.4 },
+	{ t = 9.20, action = "sound", name = "Zap" },
+	{ t = 9.85, action = "pose", who = "Rex", name = "flex", time = 0.45 },
+	{ t = 9.85, action = "camera", target = "Rex", part = "Head", front = 4.0, up = -0.2, side = 0.9, lookUp = 0.3, fov = 44, time = 1.0 },
+	{ t = 10.25, action = "bubble", who = "Rex", text = "Too easy.", time = 1.5 },
+	{ t = 10.45, action = "glint", who = "Rex" },
+
+	------------------------------------------------------------------
+	-- 11-16 s: "And Huss gets..."
+	------------------------------------------------------------------
+	{ t = 11.00, action = "camera", target = CONFIG.Hero, part = "Head", front = 7, up = -1.0, side = -1.0, lookUp = 0, fov = 46 },
+	{ t = 11.02, action = "camera", target = CONFIG.Hero, part = "Head", front = 5.6, up = -0.8, side = -0.8, lookUp = 0.05, fov = 44, time = 1.6 },
+	{ t = 11.00, action = "caption", text = "And " .. CONFIG.Hero .. " gets...", time = 2.3 },
+	{ t = 11.00, action = "sound", name = "Drumroll" },
+	{ t = 11.00, action = "pose", who = CONFIG.Hero, name = "hopeful", time = 0.5 },
+	{ t = 12.60, action = "camera", target = CONFIG.Hero, part = "Head", front = 9.5, up = -2.2, side = 2.4, lookUp = -1.3, fov = 55 },
+	{ t = 12.70, action = "swordDrop", who = CONFIG.Hero, sword = "Mud", mode = "ground", front = 2.2, time = 0.75, soundSpeed = 0.8 },
+	{ t = 13.45, action = "bubble", who = "MudSword", text = "SPLAT!", style = "comic", time = 1.2 },
+	{ t = 13.90, action = "camera", target = CONFIG.Hero, part = "Head", front = 3.6, up = 0.1, lookUp = 0.05, fov = 44 },
+	{ t = 13.90, action = "zoomPunch", amount = 8, time = 0.25 },
+	{ t = 13.90, action = "shake", intensity = 0.25, time = 0.3 },
+	{ t = 13.90, action = "pose", who = CONFIG.Hero, name = "shocked", time = 0.15 },
+	{ t = 14.00, action = "bubble", who = CONFIG.Hero, text = "?!", style = "emote", time = 1.4 },
+	{ t = 14.10, action = "caption", text = '...a <font color="#C98A4B">MUD</font> sword?!', time = 1.9 },
+	{ t = 14.10, action = "sound", name = "Pop" },
+
+	------------------------------------------------------------------
+	-- 16-22 s: everyone laughs
+	------------------------------------------------------------------
+	{ t = 15.70, action = "hold", who = CONFIG.Hero, sword = "MudSword", grip = "forwardDown" },
+	{ t = 15.75, action = "pose", who = CONFIG.Hero, name = "lowHold", time = 0.2 },
+	{ t = 15.80, action = "face", who = "Others", toward = CONFIG.Hero, time = 0.3 },
+	-- the kids laugh (camera on Fire Kid and Ice Kid)
+	{ t = 16.00, action = "camera", pos = V(6.4, 4.0, 11.5), look = V(-1.4, 3.6, 0), fov = 50 },
+	{ t = 16.02, action = "camera", pos = V(5.8, 3.9, 10.2), look = V(-1.4, 3.6, 0), fov = 48, time = 1.85 },
+	{ t = 16.00, action = "pose", who = "Kids", name = "lowHold", time = 0.3 },
+	{ t = 16.00, action = "anim", who = "Kids", name = "laugh", loop = true },
+	{ t = 16.00, action = "anim", who = "Crowd", name = "laugh", loop = true },
+	{ t = 16.00, action = "sound", name = "CrowdLaugh" },
+	{ t = 16.20, action = "bubble", who = "FireKid", text = "HAHAHA", time = 1.2 },
+	{ t = 16.75, action = "bubble", who = "IceKid", text = "A DIRT STICK?", time = 1.1, shift = V2(0.14, 0) },
+	-- Rex points at Huss
+	{ t = 17.85, action = "camera", pos = V(5.6, 4.2, 3.2), look = V(1.6, 4.3, 0), fov = 46 },
+	{ t = 17.87, action = "camera", pos = V(5.2, 4.2, 2.9), look = V(1.6, 4.3, 0), fov = 44, time = 1.55 },
+	{ t = 17.85, action = "stopAnim", who = "Rex", name = "laugh", fade = 0.15 },
+	{ t = 17.85, action = "anim", who = "Rex", name = "point" },
+	{ t = 18.00, action = "bubble", who = "Rex", text = "Nice mud, loser!", time = 1.4 },
+	{ t = 18.90, action = "anim", who = "Rex", name = "laugh", loop = true },
+	-- Huss looks down
+	{ t = 19.40, action = "caption", text = "Everyone laughed...", time = 2.2 },
+	{ t = 19.45, action = "camera", target = CONFIG.Hero, part = "Head", front = 5.2, up = 2.6, side = 0.6, lookUp = -0.3, fov = 46 },
+	{ t = 19.47, action = "camera", target = CONFIG.Hero, part = "Head", front = 4.4, up = 2.2, side = 0.5, lookUp = -0.3, fov = 44, time = 2.3 },
+	{ t = 19.45, action = "pose", who = CONFIG.Hero, name = "sadHold", time = 0.8 },
+
+	------------------------------------------------------------------
+	-- 22-29 s: that night, alone
+	------------------------------------------------------------------
+	{ t = 21.50, action = "stopAnim", who = "Others", name = "laugh", fade = 0.3 },
+	{ t = 21.50, action = "stopSound", name = "CrowdLaugh", fade = 1 },
+	{ t = 21.60, action = "walk", who = "Kids", to = { V(-30, 0, 6), V(-30, 0, -4), V(-28, 0, 14) } },
+	{ t = 21.60, action = "walk", who = "Crowd", to = { V(-34, 0, -20), V(-30, 0, -26), V(30, 0, -26), V(34, 0, -20), V(34, 0, -8) } },
+	{ t = 21.80, action = "camera", pos = V(2.0, 4.6, 12.5), look = V(4.6, 3.4, 0), fov = 50 },
+	{ t = 21.82, action = "camera", pos = V(3.0, 4.2, 9.5), look = V(4.7, 3.3, 0), fov = 46, time = 3.4 },
+	{ t = 21.80, action = "lighting", preset = "Night", time = 2.6 },
+	{ t = 22.00, action = "caption", text = "That night, alone...", time = 2.8 },
+	{ t = 22.60, action = "sound", name = "NightAmbience", loop = true, fadeIn = 1.5 },
+	{ t = 24.60, action = "hide", who = "Others" },
+	{ t = 25.20, action = "camera", target = CONFIG.Hero, part = "Head", front = 4.6, up = -1.6, side = -1.4, lookUp = 0.15, fov = 44 },
+	{ t = 25.22, action = "camera", target = CONFIG.Hero, part = "Head", front = 3.8, up = -1.4, side = -1.1, lookUp = 0.2, fov = 42, time = 3.3 },
+	{ t = 25.30, action = "caption", text = '"Maybe I\'m just not special..."', color = RGB(210, 225, 255), time = 3.1 },
+	{ t = 26.40, action = "pose", who = CONFIG.Hero, name = "lookSword", time = 1.4 },
+
+	------------------------------------------------------------------
+	-- 29-35 s: the eye
+	------------------------------------------------------------------
+	{ t = 28.60, action = "camera", target = "MudSword", part = "Blade", front = 2.4, up = 0.6, lookUp = 0.6, fov = 40 },
+	{ t = 28.62, action = "camera", target = "MudSword", part = "Blade", front = 1.7, up = 0.6, lookUp = 0.6, fov = 34, time = 2.6 },
+	{ t = 28.60, action = "dof", on = true, focus = 2.2, radius = 0.9, far = 0.75 },
+	{ t = 29.80, action = "swordTwitch", sword = "MudSword", strength = 0.7, time = 0.3 },
+	{ t = 30.60, action = "swordTwitch", sword = "MudSword", strength = 1.2, time = 0.35 },
+	{ t = 31.30, action = "dragonEye", sword = "MudSword", mode = "open", time = 0.5 },
+	{ t = 31.30, action = "sound", name = "Sting" },
+	{ t = 31.30, action = "shake", intensity = 0.7, time = 0.7 },
+	{ t = 31.30, action = "flash", color = RGB(255, 140, 30), time = 0.25 },
+	{ t = 31.30, action = "zoomPunch", amount = 6, time = 0.3 },
+	{ t = 31.40, action = "caption", text = '...wait. <font color="#FF8A00">WHAT?!</font>', time = 2.9 },
+	{ t = 32.50, action = "dof", on = false },
+	{ t = 32.50, action = "camera", target = CONFIG.Hero, part = "Head", front = 3.4, up = -0.2, side = 0.3, lookUp = 0.05, fov = 42 },
+	{ t = 32.50, action = "pose", who = CONFIG.Hero, name = "shockedHold", time = 0.15 },
+	{ t = 32.55, action = "bubble", who = CONFIG.Hero, text = "?!", style = "emote", time = 1.1 },
+	{ t = 33.60, action = "camera", target = "MudSword", part = "Blade", front = 1.25, up = 0.6, lookUp = 0.6, fov = 34 },
+	{ t = 33.62, action = "camera", target = "MudSword", part = "Blade", front = 1.0, up = 0.6, lookUp = 0.6, fov = 32, time = 1.3 },
+	{ t = 34.00, action = "dragonEye", sword = "MudSword", mode = "blink" },
+	{ t = 34.40, action = "dragonEye", sword = "MudSword", mode = "glow", level = 2, time = 0.4 },
+	{ t = 35.00, action = "fade", to = 1, time = 0.35 },
+	{ t = 35.00, action = "stopSound", name = "NightAmbience", fade = 0.8 },
+	{ t = 35.00, action = "stopSound", name = "Music", fade = 0.8 },
+
+	------------------------------------------------------------------
+	-- 35-43 s: end card
+	------------------------------------------------------------------
+	{ t = 35.40, action = "endCard", title = CONFIG.EndTitle, subtitle = CONFIG.EndSubtitle },
+	{ t = 35.40, action = "sound", name = "Pop", speed = 0.8 },
+}
+
+return T
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="13">
+          <Properties>
+            <string name="Name">Part2</string>
+            <string name="Source"><![CDATA[--[[
+=======================================================================
+  Timelines > Part2                                    (ModuleScript)
+  Where it goes:  ReplicatedStorage > HussCutscene > Timelines > Part2
+=======================================================================
+  EXAMPLE of the next episode, made only by writing a new timeline:
+  a slime attacks, the legendary swords fail, the mud sword splats the
+  slime and levels up into a STONE sword. About 35 seconds.
+  Press 2 in play mode to load it, then P.
+--]]
+
+local Config = require(script.Parent.Parent:WaitForChild("Config"))
+
+local V = Vector3.new
+local RGB = Color3.fromRGB
+
+local CONFIG = {
+	Length = 35,
+	Hero = Config.HeroName,
+	EndTitle = "PART 3 TOMORROW",
+	EndSubtitle = "Follow so you don't miss it",
+}
+
+local FIRE, ICE, REX, HUSS = V(-4.8, 0, 0), V(-1.6, 0, 0), V(1.6, 0, 0), V(4.8, 0, 0)
+local FRONT = V(0, 0, 30)
+local SLIME_START = V(0, 0, -15)
+
+local T = {}
+T.length = CONFIG.Length
+
+T.groups = {
+	Kids = { "FireKid", "IceKid", "Rex" },
+	Crowd = { "Crowd1", "Crowd2", "Crowd3", "Crowd4", "Crowd5" },
+}
+
+T.setup = {
+	lighting = "Day",
+	camera = { target = "MudSword", part = "Blade", front = 1.6, up = 0.6, lookUp = 0.6, fov = 36 },
+	actors = {
+		FireKid = { pos = FIRE, face = FIRE + FRONT, sword = "Fire", pose = "hold" },
+		IceKid = { pos = ICE, face = ICE + FRONT, sword = "Ice", pose = "hold" },
+		Rex = { pos = REX, face = REX + FRONT, sword = "Lightning", pose = "hold" },
+		[CONFIG.Hero] = { pos = HUSS, face = HUSS + FRONT, sword = "Mud", pose = "hold" },
+		Crowd1 = { pos = V(-9, 0, -9), face = V(0, 0, 10) },
+		Crowd2 = { pos = V(-5, 0, -10), face = V(0, 0, 10) },
+		Crowd3 = { pos = V(6, 0, -10), face = V(0, 0, 10) },
+		Crowd4 = { pos = V(10, 0, -9), face = V(0, 0, 10) },
+		Crowd5 = { pos = V(12, 0, -4), face = V(0, 0, 10) },
+	},
+}
+
+T.steps = {
+	-- 0-3 s: recap on the eye
+	{ t = 0.00, action = "dragonEye", sword = "MudSword", mode = "open", time = 0 },
+	{ t = 0.00, action = "badge", text = "PART 2" },
+	{ t = 0.10, action = "caption", text = 'My <font color="#C98A4B">MUD</font> sword... has an EYE now', time = 2.7 },
+	{ t = 0.10, action = "camera", target = CONFIG.Hero, part = "Head", front = 6, up = -0.8, side = -1, lookUp = 0, fov = 48, time = 2.6 },
+
+	-- 3-9 s: the slime
+	{ t = 3.00, action = "camera", pos = V(0, 9, 30), look = V(0, 3, -12), fov = 58 },
+	{ t = 3.00, action = "spawnSlime", at = SLIME_START, face = FRONT, size = 6 },
+	{ t = 3.10, action = "caption", text = 'Then a <font color="#6EE15A">GIANT SLIME</font> showed up', time = 2.6 },
+	{ t = 3.40, action = "slimeHop", to = V(0, 0, -7), hops = 2, time = 1.4 },
+	{ t = 4.00, action = "face", who = "Kids", toward = V(0, 0, -7), time = 0.3 },
+	{ t = 4.00, action = "walk", who = "Crowd", run = true, to = { V(-34, 0, -20), V(-30, 0, 20), V(30, 0, 22), V(34, 0, -18), V(34, 0, 6) } },
+	{ t = 5.00, action = "camera", target = "Rex", part = "Head", front = 6, up = -1.5, side = 2, lookUp = 0.4, fov = 50 },
+	{ t = 5.10, action = "bubble", who = "Rex", text = "I got this.", time = 1.5 },
+	{ t = 5.60, action = "zap", from = "LightningSword", to = "Slime", time = 0.8 },
+	{ t = 5.60, action = "flash", color = RGB(255, 250, 200), time = 0.2 },
+	{ t = 6.40, action = "camera", pos = V(-3, 6, 16), look = V(0, 5, -7), fov = 55 },
+	{ t = 6.40, action = "slimeGrow", by = 1.5, time = 0.6 },
+	{ t = 6.60, action = "caption", text = "...it made it BIGGER", time = 2.2 },
+	{ t = 7.30, action = "bubble", who = "FireKid", text = "RUN!!!", time = 1.5 },
+	{ t = 7.40, action = "walk", who = "Kids", run = true, to = { V(-22, 0, 14), V(-24, 0, 6), V(-20, 0, 18) } },
+	{ t = 7.40, action = "hide", who = "Crowd" },
+
+	-- 9-14 s: everyone ran... except me
+	{ t = 9.00, action = "camera", target = CONFIG.Hero, part = "Head", front = 6.5, up = -1, side = -1.5, lookUp = 0, fov = 46 },
+	{ t = 9.10, action = "caption", text = 'Everyone ran... <font color="#FFD23F">except me</font>', time = 2.6 },
+	{ t = 9.10, action = "face", who = CONFIG.Hero, toward = V(0, 0, -7), time = 0.5 },
+	{ t = 10.50, action = "walk", who = CONFIG.Hero, to = V(2.8, 0, -2.2) },
+	{ t = 11.80, action = "camera", target = "MudSword", part = "Blade", front = 2, up = 0.6, lookUp = 0.6, fov = 38 },
+	{ t = 11.80, action = "dragonEye", sword = "MudSword", mode = "glow", level = 2, time = 0.5 },
+	{ t = 11.80, action = "sound", name = "Sting" },
+	{ t = 12.00, action = "caption", text = "The eye... was HUNGRY", time = 2.2 },
+
+	-- 13-19 s: MUD vs SLIME
+	{ t = 13.20, action = "camera", pos = V(12.5, 4.8, 0.5), look = V(1.6, 3.6, -4.2), fov = 54 },
+	{ t = 13.30, action = "slimeHop", to = V(1, 0, -5.6), hops = 1, time = 0.8 },
+	{ t = 14.00, action = "swing", who = CONFIG.Hero },
+	{ t = 14.42, action = "slimeSplat" },
+	{ t = 14.42, action = "flash", color = RGB(220, 255, 200), time = 0.25 },
+	{ t = 15.00, action = "caption", text = 'MUD <font color="#FFD23F">beats</font> SLIME', time = 1.8 },
+	{ t = 16.20, action = "camera", target = "MudSword", part = "Blade", front = 3, up = 0.3, lookUp = 0.3, fov = 42 },
+	{ t = 16.20, action = "pose", who = CONFIG.Hero, name = "raise", time = 0.4 },
+	{ t = 16.60, action = "upgradeSword", sword = "MudSword", to = "Stone" },
+	{ t = 16.60, action = "shake", intensity = 0.5, time = 0.5 },
+	{ t = 16.80, action = "caption", text = "LEVEL UP: STONE SWORD!", color = RGB(215, 220, 235), time = 2.2 },
+	{ t = 16.90, action = "badge", text = "LEVEL 2", color = RGB(120, 120, 135) },
+
+	-- 19-25 s: the others come back
+	{ t = 19.00, action = "camera", target = CONFIG.Hero, part = "Head", front = 6, up = -2.4, side = 1.5, lookUp = 0.4, fov = 48 },
+	{ t = 19.00, action = "pose", who = CONFIG.Hero, name = "hold", time = 0.5 },
+	{ t = 19.20, action = "walk", who = "Kids", to = { V(-1.5, 0, 3), V(0.5, 0, 4.5), V(-3, 0, 5) } },
+	{ t = 21.00, action = "face", who = "Kids", toward = CONFIG.Hero, time = 0.4 },
+	{ t = 21.00, action = "face", who = CONFIG.Hero, toward = V(-1, 0, 4), time = 0.4 },
+	{ t = 21.00, action = "camera", pos = V(-6, 4.6, 12), look = V(1.5, 3.4, 0), fov = 50 },
+	{ t = 21.30, action = "bubble", who = "IceKid", text = "No way...", time = 1.8 },
+	{ t = 22.00, action = "bubble", who = "Rex", text = "That's just... a ROCK.", time = 2.2 },
+	{ t = 23.00, action = "bubble", who = CONFIG.Hero, text = "It's STONE.", time = 2 },
+	{ t = 23.00, action = "pose", who = CONFIG.Hero, name = "flex", time = 0.4 },
+
+	-- 25-28 s: tease Part 3
+	{ t = 25.00, action = "camera", target = "MudSword", part = "Blade", front = 1.3, up = 0.6, lookUp = 0.6, fov = 34 },
+	{ t = 25.10, action = "dragonEye", sword = "MudSword", mode = "blink" },
+	{ t = 25.30, action = "caption", text = "But the eye... wasn't done growing", time = 3 },
+	{ t = 26.00, action = "dragonEye", sword = "MudSword", mode = "glow", level = 3, time = 0.6 },
+	{ t = 26.00, action = "sound", name = "Sting" },
+	{ t = 26.00, action = "shake", intensity = 0.4, time = 0.6 },
+	{ t = 28.40, action = "fade", to = 1, time = 0.4 },
+
+	-- 28.8-35 s: end card
+	{ t = 28.80, action = "endCard", title = CONFIG.EndTitle, subtitle = CONFIG.EndSubtitle },
+}
+
+return T
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="ModuleScript" referent="14">
+        <Properties>
+          <string name="Name">TownBuilder</string>
+          <string name="Source"><![CDATA[--[[
+=======================================================================
+  TownBuilder                                          (ModuleScript)
+  Where it goes:  ReplicatedStorage > HussCutscene > TownBuilder
+  Used by:        HussServer (runs on the server when you press Play)
+=======================================================================
+  Builds the colorful town square out of plain Parts: plaza, fountain,
+  shops, lamps, flags, trees and the ceremony banner. The plaza center
+  is at (0, 0, 0); the kids stand on the red rug and face +Z.
+--]]
+
+local CollectionService = game:GetService("CollectionService")
+
+local CONFIG = {
+	PlazaSize = 72, -- studs (square)
+	TileSize = 8,
+	TileColors = { Color3.fromRGB(255, 238, 212), Color3.fromRGB(246, 205, 172) },
+	CurbColor = Color3.fromRGB(214, 206, 196),
+	GrassColor = Color3.fromRGB(106, 190, 86),
+	RugColor = Color3.fromRGB(196, 28, 44),
+	GoldColor = Color3.fromRGB(255, 196, 46),
+	StoneColor = Color3.fromRGB(226, 222, 214),
+	WaterColor = Color3.fromRGB(84, 198, 255),
+	BannerText = "SWORD CEREMONY",
+	FountainZ = -22,
+	BuildingColors = {
+		Color3.fromRGB(255, 160, 170),
+		Color3.fromRGB(140, 222, 190),
+		Color3.fromRGB(255, 220, 110),
+		Color3.fromRGB(140, 196, 255),
+		Color3.fromRGB(196, 160, 255),
+		Color3.fromRGB(255, 186, 120),
+	},
+	RoofColors = {
+		Color3.fromRGB(200, 70, 70),
+		Color3.fromRGB(60, 120, 150),
+		Color3.fromRGB(110, 70, 160),
+		Color3.fromRGB(70, 140, 80),
+		Color3.fromRGB(190, 110, 50),
+	},
+	ShopNames = { "BAKERY", "TOYS", "PIZZA", "SWORDS", "CANDY", "BOOKS", "PETS", "ICE CREAM", "MAGIC", "TACOS" },
+	WindowDayColor = Color3.fromRGB(170, 220, 255),
+	LampColor = Color3.fromRGB(255, 212, 150),
+	FlagColors = {
+		Color3.fromRGB(235, 50, 60),
+		Color3.fromRGB(255, 200, 40),
+		Color3.fromRGB(60, 150, 255),
+		Color3.fromRGB(80, 200, 90),
+		Color3.fromRGB(255, 120, 200),
+	},
+}
+
+local TownBuilder = {}
+TownBuilder.CONFIG = CONFIG
+
+-- Tags the client uses to switch lights on at night.
+TownBuilder.WINDOW_TAG = "HussWindow"
+TownBuilder.LAMP_TAG = "HussLamp"
+TownBuilder.LIGHT_TAG = "HussLampLight"
+
+local PLAZA_TOP = 0.2
+
+-----------------------------------------------------------------------
+-- small helpers
+-----------------------------------------------------------------------
+local function shade(c: Color3, k: number): Color3
+	return Color3.new(math.clamp(c.R * k, 0, 1), math.clamp(c.G * k, 0, 1), math.clamp(c.B * k, 0, 1))
+end
+
+local function block(parent: Instance, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material?): Part
+	local p = Instance.new("Part")
+	p.Anchored = true
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+local function wedge(parent: Instance, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material?): WedgePart
+	local p = Instance.new("WedgePart")
+	p.Anchored = true
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+-- Upright cylinder: height along Y, standing with its center at pos.
+local function cylinder(parent: Instance, height: number, diameter: number, pos: Vector3, color: Color3, material: Enum.Material?): Part
+	local p = Instance.new("Part")
+	p.Shape = Enum.PartType.Cylinder
+	p.Anchored = true
+	p.Size = Vector3.new(height, diameter, diameter)
+	p.CFrame = CFrame.new(pos) * CFrame.Angles(0, 0, math.rad(90))
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+local function ball(parent: Instance, diameter: number, pos: Vector3, color: Color3, material: Enum.Material?): Part
+	local p = Instance.new("Part")
+	p.Shape = Enum.PartType.Ball
+	p.Anchored = true
+	p.Size = Vector3.new(diameter, diameter, diameter)
+	p.CFrame = CFrame.new(pos)
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+local function model(parent: Instance, name: string): Model
+	local m = Instance.new("Model")
+	m.Name = name
+	m.Parent = parent
+	return m
+end
+
+-- Text painted on one face of a part.
+local function signText(part: BasePart, face: Enum.NormalId, text: string, color: Color3, font: Enum.Font)
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = face
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 40
+	gui.LightInfluence = 0.6
+	gui.Parent = part
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.Size = UDim2.fromScale(0.94, 0.86)
+	label.Position = UDim2.fromScale(0.03, 0.07)
+	label.Font = font
+	label.Text = text
+	label.TextScaled = true
+	label.TextColor3 = color
+	label.Parent = gui
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness = 3
+	stroke.Color = Color3.fromRGB(60, 30, 20)
+	stroke.Parent = label
+end
+
+-----------------------------------------------------------------------
+-- pieces of the town
+-----------------------------------------------------------------------
+local function ground(town: Instance)
+	local base = workspace:FindFirstChild("Baseplate")
+	if base and base:IsA("BasePart") then
+		base.Color = CONFIG.GrassColor
+		base.Material = Enum.Material.Grass
+		for _, child in ipairs(base:GetChildren()) do
+			if child:IsA("Texture") or child:IsA("Decal") then
+				child:Destroy()
+			end
+		end
+	else
+		block(town, Vector3.new(1024, 4, 1024), CFrame.new(0, -2, 0), CONFIG.GrassColor, Enum.Material.Grass).Name = "Ground"
+	end
+	-- nobody spawns in this place, so the spawn pad would only be in the way
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("SpawnLocation") then
+			d:Destroy()
+		end
+	end
+end
+
+local function plaza(town: Instance)
+	local m = model(town, "Plaza")
+	local n = math.floor(CONFIG.PlazaSize / CONFIG.TileSize)
+	local s = CONFIG.TileSize
+	local start = -CONFIG.PlazaSize / 2 + s / 2
+	for i = 0, n - 1 do
+		for j = 0, n - 1 do
+			local color = CONFIG.TileColors[((i + j) % 2) + 1]
+			block(m, Vector3.new(s, PLAZA_TOP, s), CFrame.new(start + i * s, PLAZA_TOP / 2, start + j * s), color)
+		end
+	end
+	local half = CONFIG.PlazaSize / 2
+	local curb = CONFIG.CurbColor
+	block(m, Vector3.new(CONFIG.PlazaSize + 2, 0.5, 1), CFrame.new(0, 0.25, half + 0.5), curb)
+	block(m, Vector3.new(CONFIG.PlazaSize + 2, 0.5, 1), CFrame.new(0, 0.25, -half - 0.5), curb)
+	block(m, Vector3.new(1, 0.5, CONFIG.PlazaSize), CFrame.new(half + 0.5, 0.25, 0), curb)
+	block(m, Vector3.new(1, 0.5, CONFIG.PlazaSize), CFrame.new(-half - 0.5, 0.25, 0), curb)
+
+	-- red rug where the kids stand
+	block(m, Vector3.new(17, 0.06, 4.8), CFrame.new(0, PLAZA_TOP + 0.03, 0), CONFIG.RugColor, Enum.Material.Fabric).Name = "Rug"
+	block(m, Vector3.new(17, 0.07, 0.25), CFrame.new(0, PLAZA_TOP + 0.035, 2.3), CONFIG.GoldColor, Enum.Material.Fabric)
+	block(m, Vector3.new(17, 0.07, 0.25), CFrame.new(0, PLAZA_TOP + 0.035, -2.3), CONFIG.GoldColor, Enum.Material.Fabric)
+end
+
+local function banner(town: Instance)
+	local m = model(town, "Banner")
+	local z = -8
+	for _, x in ipairs({ -8.5, 8.5 }) do
+		cylinder(m, 10, 0.7, Vector3.new(x, PLAZA_TOP + 5, z), Color3.fromRGB(250, 250, 250))
+		ball(m, 1.1, Vector3.new(x, PLAZA_TOP + 10.3, z), CONFIG.GoldColor, Enum.Material.Metal)
+	end
+	local board = block(m, Vector3.new(16.4, 3.2, 0.35), CFrame.new(0, PLAZA_TOP + 8.2, z), CONFIG.RugColor, Enum.Material.Fabric)
+	block(m, Vector3.new(16.9, 0.3, 0.4), CFrame.new(0, PLAZA_TOP + 9.85, z), CONFIG.GoldColor, Enum.Material.Metal)
+	block(m, Vector3.new(16.9, 0.3, 0.4), CFrame.new(0, PLAZA_TOP + 6.55, z), CONFIG.GoldColor, Enum.Material.Metal)
+	-- the board faces +Z (towards the camera) = its Back face
+	signText(board, Enum.NormalId.Back, CONFIG.BannerText, CONFIG.GoldColor, Enum.Font.FredokaOne)
+end
+
+local function fountain(town: Instance)
+	local m = model(town, "Fountain")
+	local c = Vector3.new(0, 0, CONFIG.FountainZ)
+	local stone = CONFIG.StoneColor
+	cylinder(m, 1.3, 15, c + Vector3.new(0, PLAZA_TOP + 0.65, 0), stone)
+	cylinder(m, 0.2, 13.4, c + Vector3.new(0, PLAZA_TOP + 1.32, 0), CONFIG.WaterColor, Enum.Material.Glass).Transparency = 0.1
+	-- rim (a ring of short blocks so the water shows inside)
+	for i = 0, 11 do
+		local a = math.rad(i * 30)
+		local p = c + Vector3.new(math.cos(a) * 7.15, PLAZA_TOP + 1.6, math.sin(a) * 7.15)
+		local tangent = Vector3.new(-math.sin(a), 0, math.cos(a))
+		block(m, Vector3.new(0.8, 0.7, 3.95), CFrame.lookAt(p, p + tangent), shade(stone, 0.95))
+	end
+	cylinder(m, 3.6, 1.8, c + Vector3.new(0, PLAZA_TOP + 3.1, 0), stone)
+	cylinder(m, 0.6, 5.6, c + Vector3.new(0, PLAZA_TOP + 5.1, 0), stone)
+	cylinder(m, 0.12, 4.8, c + Vector3.new(0, PLAZA_TOP + 5.42, 0), CONFIG.WaterColor, Enum.Material.Glass)
+	local top = ball(m, 1.1, c + Vector3.new(0, PLAZA_TOP + 6.0, 0), CONFIG.GoldColor, Enum.Material.Metal)
+
+	local spray = Instance.new("ParticleEmitter")
+	spray.Name = "Spray"
+	spray.EmissionDirection = Enum.NormalId.Top
+	spray.Speed = NumberRange.new(9, 12)
+	spray.SpreadAngle = Vector2.new(12, 12)
+	spray.Acceleration = Vector3.new(0, -26, 0)
+	spray.Lifetime = NumberRange.new(1.1, 1.3)
+	spray.Rate = 70
+	spray.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.28), NumberSequenceKeypoint.new(1, 0.12) })
+	spray.Color = ColorSequence.new(Color3.fromRGB(205, 238, 255))
+	spray.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 0.7) })
+	spray.LightEmission = 0.3
+	spray.Parent = top
+end
+
+-- One shop. cf = ground point at the middle of the building, facing
+-- the plaza with its local +Z side (the shop front).
+local function building(parent: Instance, cf: CFrame, w: number, h: number, d: number, color: Color3, roofColor: Color3, shopName: string)
+	local m = model(parent, "Shop_" .. shopName)
+	block(m, Vector3.new(w, h, d), cf * CFrame.new(0, h / 2, 0), color)
+	block(m, Vector3.new(w + 0.4, 1, d + 0.4), cf * CFrame.new(0, 0.5, 0), shade(color, 0.78))
+	block(m, Vector3.new(w + 0.5, 0.5, d + 0.5), cf * CFrame.new(0, h - 0.25, 0), shade(color, 0.85))
+
+	-- gable roof (ridge along local X)
+	local rh = math.min(6, w * 0.45)
+	local half = d / 2 + 0.6
+	wedge(m, Vector3.new(w + 1.2, rh, half), cf * CFrame.new(0, h + rh / 2, half / 2) * CFrame.Angles(0, math.pi, 0), roofColor)
+	wedge(m, Vector3.new(w + 1.2, rh, half), cf * CFrame.new(0, h + rh / 2, -half / 2), roofColor)
+
+	local front = d / 2
+	local white = Color3.fromRGB(250, 250, 245)
+
+	-- upper windows
+	local cols = (w >= 10) and 3 or 2
+	local rowY = 9.5
+	while rowY + 1.6 < h - 0.5 do
+		for c = 1, cols do
+			local x = (c - (cols + 1) / 2) * (w / (cols + 0.4))
+			block(m, Vector3.new(2.4, 3.0, 0.25), cf * CFrame.new(x, rowY, front + 0.1), white)
+			local glass = block(m, Vector3.new(1.85, 2.45, 0.2), cf * CFrame.new(x, rowY, front + 0.2), CONFIG.WindowDayColor)
+			CollectionService:AddTag(glass, TownBuilder.WINDOW_TAG)
+			block(m, Vector3.new(2.7, 0.25, 0.6), cf * CFrame.new(x, rowY - 1.6, front + 0.3), white)
+		end
+		rowY += 4.5
+	end
+
+	-- ground floor: door, shop window, awning, sign
+	block(m, Vector3.new(3.0, 4.8, 0.25), cf * CFrame.new(-w * 0.24, 2.6, front + 0.08), white)
+	block(m, Vector3.new(2.5, 4.4, 0.3), cf * CFrame.new(-w * 0.24, 2.4, front + 0.12), shade(roofColor, 0.75))
+	ball(m, 0.3, (cf * CFrame.new(-w * 0.24 + 0.8, 2.4, front + 0.35)).Position, CONFIG.GoldColor, Enum.Material.Metal)
+	local shopWindow = block(m, Vector3.new(w * 0.36, 2.8, 0.25), cf * CFrame.new(w * 0.2, 2.7, front + 0.12), CONFIG.WindowDayColor)
+	CollectionService:AddTag(shopWindow, TownBuilder.WINDOW_TAG)
+	block(m, Vector3.new(w * 0.36 + 0.5, 0.3, 0.7), cf * CFrame.new(w * 0.2, 1.15, front + 0.3), white)
+
+	local stripes = 6
+	local aw = w * 0.92
+	for i = 1, stripes do
+		local sx = -aw / 2 + (i - 0.5) * aw / stripes
+		local stripeColor = (i % 2 == 0) and white or roofColor
+		wedge(m, Vector3.new(aw / stripes, 1.1, 1.8), cf * CFrame.new(sx, 5.55, front + 0.9) * CFrame.Angles(0, math.pi, 0), stripeColor)
+	end
+
+	local sign = block(m, Vector3.new(w * 0.62, 1.6, 0.3), cf * CFrame.new(0, 7.0, front + 0.18), Color3.fromRGB(255, 250, 235))
+	block(m, Vector3.new(w * 0.62 + 0.3, 1.9, 0.2), cf * CFrame.new(0, 7.0, front + 0.06), shade(roofColor, 0.8))
+	signText(sign, Enum.NormalId.Back, shopName, shade(roofColor, 0.9), Enum.Font.FredokaOne)
+	return m
+end
+
+local function shops(town: Instance)
+	local m = model(town, "Shops")
+	local colors, roofs, names = CONFIG.BuildingColors, CONFIG.RoofColors, CONFIG.ShopNames
+	local k = 0
+	local function nextShop(cf: CFrame, w: number, h: number)
+		k += 1
+		building(m, cf, w, h, 12, colors[(k - 1) % #colors + 1], roofs[(k - 1) % #roofs + 1], names[(k - 1) % #names + 1])
+	end
+	local heights = { 16, 21, 14, 23, 15, 19, 17, 22 }
+	-- back row (behind the fountain), fronts face +Z
+	for i, x in ipairs({ -30, -18, -6, 6, 18, 30 }) do
+		nextShop(CFrame.new(x, 0, -45), 11.4, heights[(i - 1) % #heights + 1])
+	end
+	-- left row, fronts face +X
+	for i, z in ipairs({ -26, -13, 0, 13, 26 }) do
+		nextShop(CFrame.new(-45, 0, z) * CFrame.Angles(0, math.rad(90), 0), 12, heights[(i + 2) % #heights + 1])
+	end
+	-- right row, fronts face -X
+	for i, z in ipairs({ -26, -13, 0, 13, 26 }) do
+		nextShop(CFrame.new(45, 0, z) * CFrame.Angles(0, math.rad(-90), 0), 12, heights[(i + 4) % #heights + 1])
+	end
+	-- front row (behind the camera), fronts face -Z
+	for i, x in ipairs({ -24, -8, 8, 24 }) do
+		nextShop(CFrame.new(x, 0, 47) * CFrame.Angles(0, math.pi, 0), 13, heights[(i + 1) % #heights + 1])
+	end
+end
+
+local function lamp(parent: Instance, pos: Vector3)
+	local m = model(parent, "Lamp")
+	local metal = Color3.fromRGB(38, 66, 52)
+	cylinder(m, 0.5, 1.3, pos + Vector3.new(0, PLAZA_TOP + 0.25, 0), metal, Enum.Material.Metal)
+	cylinder(m, 8.6, 0.45, pos + Vector3.new(0, PLAZA_TOP + 4.5, 0), metal, Enum.Material.Metal)
+	block(m, Vector3.new(1.3, 0.25, 1.3), CFrame.new(pos + Vector3.new(0, PLAZA_TOP + 8.9, 0)), metal, Enum.Material.Metal)
+	local globe = ball(m, 1.5, pos + Vector3.new(0, PLAZA_TOP + 9.75, 0), Color3.fromRGB(255, 244, 220))
+	block(m, Vector3.new(0.9, 0.3, 0.9), CFrame.new(pos + Vector3.new(0, PLAZA_TOP + 10.6, 0)), metal, Enum.Material.Metal)
+	CollectionService:AddTag(globe, TownBuilder.LAMP_TAG)
+	local light = Instance.new("PointLight")
+	light.Range = 26
+	light.Brightness = 2.4
+	light.Color = CONFIG.LampColor
+	light.Shadows = true
+	light.Enabled = false
+	light.Parent = globe
+	CollectionService:AddTag(light, TownBuilder.LIGHT_TAG)
+end
+
+-- String of little flags from a to b (both points on the string).
+local function bunting(parent: Instance, a: Vector3, b: Vector3, sag: number)
+	local m = model(parent, "Bunting")
+	local count = math.max(4, math.floor((b - a).Magnitude / 1.6))
+	local prev = a
+	local flagW, flagH = 1.1, 1.2
+	for i = 1, count do
+		local t = i / count
+		local p = a:Lerp(b, t) - Vector3.new(0, sag * (1 - (2 * t - 1) ^ 2), 0)
+		local mid = (p + prev) / 2
+		local seg = block(m, Vector3.new(0.08, 0.08, (p - prev).Magnitude), CFrame.lookAt(mid, p), Color3.fromRGB(60, 50, 50))
+		seg.CastShadow = false
+		if i < count then
+			local color = CONFIG.FlagColors[(i - 1) % #CONFIG.FlagColors + 1]
+			-- two mirrored wedges make one triangle pointing down
+			local right = CFrame.fromMatrix(p + Vector3.new(flagW / 4, -flagH / 2, 0), Vector3.new(0, 0, -1), Vector3.new(0, -1, 0), Vector3.new(-1, 0, 0))
+			local left = CFrame.fromMatrix(p + Vector3.new(-flagW / 4, -flagH / 2, 0), Vector3.new(0, 0, 1), Vector3.new(0, -1, 0), Vector3.new(1, 0, 0))
+			wedge(m, Vector3.new(0.06, flagH, flagW / 2), right, color, Enum.Material.Fabric).CastShadow = false
+			wedge(m, Vector3.new(0.06, flagH, flagW / 2), left, color, Enum.Material.Fabric).CastShadow = false
+		end
+		prev = p
+	end
+end
+
+local function tree(parent: Instance, pos: Vector3, s: number)
+	local m = model(parent, "Tree")
+	cylinder(m, 4 * s, 0.9 * s, pos + Vector3.new(0, PLAZA_TOP + 2 * s, 0), Color3.fromRGB(120, 78, 46), Enum.Material.Wood)
+	ball(m, 5.2 * s, pos + Vector3.new(0, PLAZA_TOP + 5.4 * s, 0), Color3.fromRGB(70, 170, 70))
+	ball(m, 3.6 * s, pos + Vector3.new(0.9 * s, PLAZA_TOP + 7.4 * s, 0.4 * s), Color3.fromRGB(96, 196, 84))
+end
+
+local function planter(parent: Instance, pos: Vector3)
+	local m = model(parent, "Planter")
+	block(m, Vector3.new(3, 1.4, 3), CFrame.new(pos + Vector3.new(0, PLAZA_TOP + 0.7, 0)), Color3.fromRGB(176, 110, 72), Enum.Material.WoodPlanks)
+	block(m, Vector3.new(2.7, 0.2, 2.7), CFrame.new(pos + Vector3.new(0, PLAZA_TOP + 1.42, 0)), Color3.fromRGB(80, 56, 40), Enum.Material.Ground)
+	local flowerColors = { Color3.fromRGB(255, 90, 120), Color3.fromRGB(255, 220, 60), Color3.fromRGB(170, 110, 255), Color3.fromRGB(255, 255, 255) }
+	for i = 1, 6 do
+		local a = i * 1.05
+		local r = (i % 2 == 0) and 0.8 or 0.35
+		local fp = pos + Vector3.new(math.cos(a) * r, PLAZA_TOP + 1.85, math.sin(a) * r)
+		ball(m, 0.55, fp, flowerColors[(i - 1) % #flowerColors + 1])
+		ball(m, 0.75, fp - Vector3.new(0, 0.3, 0), Color3.fromRGB(70, 160, 70))
+	end
+end
+
+local function bench(parent: Instance, pos: Vector3, yaw: number)
+	local m = model(parent, "Bench")
+	local cf = CFrame.new(pos) * CFrame.Angles(0, yaw, 0)
+	local wood = Color3.fromRGB(170, 104, 60)
+	local metal = Color3.fromRGB(50, 50, 55)
+	block(m, Vector3.new(5, 0.3, 1.5), cf * CFrame.new(0, PLAZA_TOP + 1.6, 0), wood, Enum.Material.WoodPlanks)
+	block(m, Vector3.new(5, 1.2, 0.25), cf * CFrame.new(0, PLAZA_TOP + 2.4, 0.7), wood, Enum.Material.WoodPlanks)
+	for _, x in ipairs({ -2.1, 2.1 }) do
+		block(m, Vector3.new(0.3, 1.5, 1.4), cf * CFrame.new(x, PLAZA_TOP + 0.75, 0), metal, Enum.Material.Metal)
+	end
+end
+
+local function scenery(town: Instance)
+	local m = model(town, "Scenery")
+	for _, p in ipairs({ Vector3.new(-12, 0, 7), Vector3.new(12, 0, 7), Vector3.new(-12, 0, -12), Vector3.new(12, 0, -12), Vector3.new(9.5, 0, -3) }) do
+		lamp(m, p)
+	end
+	bunting(m, Vector3.new(-12, PLAZA_TOP + 9.1, 7), Vector3.new(12, PLAZA_TOP + 9.1, 7), 1.4)
+	bunting(m, Vector3.new(-12, PLAZA_TOP + 9.1, -12), Vector3.new(12, PLAZA_TOP + 9.1, -12), 1.2)
+	for _, t in ipairs({
+		{ Vector3.new(-22, 0, -28), 1.1 },
+		{ Vector3.new(22, 0, -28), 1.0 },
+		{ Vector3.new(-26, 0, 12), 1.2 },
+		{ Vector3.new(26, 0, 12), 1.1 },
+		{ Vector3.new(-20, 0, 30), 1.0 },
+		{ Vector3.new(20, 0, 30), 1.15 },
+	}) do
+		tree(m, t[1], t[2])
+	end
+	for _, p in ipairs({ Vector3.new(-31, 0, -31), Vector3.new(31, 0, -31), Vector3.new(-31, 0, 31), Vector3.new(31, 0, 31), Vector3.new(-16, 0, -2), Vector3.new(16, 0, -2) }) do
+		planter(m, p)
+	end
+	bench(m, Vector3.new(-11, 0, CONFIG.FountainZ - 1), math.rad(90))
+	bench(m, Vector3.new(11, 0, CONFIG.FountainZ - 1), math.rad(-90))
+
+	-- far hills on the horizon
+	for _, h in ipairs({
+		{ Vector3.new(-120, -45, -260), 150 },
+		{ Vector3.new(90, -55, -280), 170 },
+		{ Vector3.new(0, -70, -330), 190 },
+		{ Vector3.new(-260, -50, 40), 160 },
+		{ Vector3.new(260, -50, -20), 160 },
+	}) do
+		local hill = ball(m, h[2], h[1], Color3.fromRGB(88, 170, 80))
+		hill.CanCollide = false
+		hill.CastShadow = false
+	end
+
+	local terrain = workspace:FindFirstChildOfClass("Terrain")
+	if terrain then
+		local clouds = terrain:FindFirstChildOfClass("Clouds")
+		if not clouds then
+			clouds = Instance.new("Clouds")
+			clouds.Parent = terrain
+		end
+		clouds.Cover = 0.55
+		clouds.Density = 0.55
+	end
+end
+
+-----------------------------------------------------------------------
+-- public
+-----------------------------------------------------------------------
+function TownBuilder.build(): Folder
+	local old = workspace:FindFirstChild("HussTown")
+	if old then
+		old:Destroy()
+	end
+	local town = Instance.new("Folder")
+	town.Name = "HussTown"
+	ground(town)
+	plaza(town)
+	banner(town)
+	fountain(town)
+	shops(town)
+	scenery(town)
+	town:SetAttribute("Ready", true)
+	town.Parent = workspace
+	return town
+end
+
+return TownBuilder
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="15">
+        <Properties>
+          <string name="Name">UI</string>
+          <string name="Source"><![CDATA[--[[
+=======================================================================
+  UI                                                   (ModuleScript)
+  Where it goes:  ReplicatedStorage > HussCutscene > UI
+  Used by:        Director (client)
+=======================================================================
+  Captions, the PART badge, speech bubbles, fades, flashes and the end
+  card. All screen text lives inside a centered 9:16 frame, so it is
+  framed right whether you record a vertical window or crop the middle
+  third of a widescreen recording.
+
+  Speech bubbles are drawn on the screen (not in the 3D world). Every
+  frame they follow the character they belong to, keep the same size in
+  wide shots and close-ups, stay inside the 9:16 frame, stay under the
+  caption, and hide while their character is out of the shot.
+--]]
+
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local Config = require(script.Parent:WaitForChild("Config"))
+
+local CONFIG = {
+	BadgeColor = Color3.fromRGB(230, 30, 40),
+	BubbleColor = Color3.fromRGB(255, 255, 255),
+	BubbleTextColor = Color3.fromRGB(20, 20, 24),
+	ComicColor = Color3.fromRGB(150, 92, 44),
+	EmoteColor = Color3.fromRGB(255, 220, 40),
+	HintText = "P = play     R = reset     1 / 2 = choose part",
+
+	-- bubble sizes are shares of the 9:16 frame (height for H, width for W)
+	SpeechH = 0.068,
+	ComicH = 0.1,
+	EmoteH = 0.09,
+	EmoteW = 0.22,
+	BubbleMargin = 0.03, -- gap to the frame edges
+	BubbleTop = Config.CaptionY + Config.CaptionHeight / 2 + 0.015, -- bubbles stay below this line (under the caption)
+	BubbleOffscreen = 0.2, -- a speaker this far outside the frame hides the bubble
+	-- where the bubble points, measured from the part (studs, world space)
+	SpeechOffset = Vector3.new(0, 1.3, 0),
+	ComicOffset = Vector3.new(0, 1.2, 0),
+	EmoteOffset = Vector3.new(0, 0.9, 0),
+	EmoteShift = Vector2.new(0.16, -0.02), -- emote sits up and to the right of the head (screen shares)
+}
+
+local UI = {}
+UI.__index = UI
+UI.CONFIG = CONFIG
+
+local function tween(inst: Instance, time: number, goal: { [string]: any }, style: Enum.EasingStyle?, dir: Enum.EasingDirection?): Tween
+	local tw = TweenService:Create(inst, TweenInfo.new(time, style or Enum.EasingStyle.Quad, dir or Enum.EasingDirection.Out), goal)
+	tw:Play()
+	return tw
+end
+
+local function corner(parent: Instance, radius: UDim)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = radius
+	c.Parent = parent
+end
+
+local function stroke(parent: Instance, thickness: number, color: Color3, mode: Enum.ApplyStrokeMode?): UIStroke
+	local s = Instance.new("UIStroke")
+	s.Thickness = thickness
+	s.Color = color
+	s.LineJoinMode = Enum.LineJoinMode.Round
+	s.ApplyStrokeMode = mode or Enum.ApplyStrokeMode.Contextual
+	s.Parent = parent
+	return s
+end
+
+local function label(parent: Instance, name: string, font: Enum.Font): TextLabel
+	local l = Instance.new("TextLabel")
+	l.Name = name
+	l.BackgroundTransparency = 1
+	l.Font = font
+	l.TextScaled = true
+	l.TextWrapped = true
+	l.RichText = true
+	l.TextColor3 = Color3.new(1, 1, 1)
+	l.Text = ""
+	l.Parent = parent
+	return l
+end
+
+local function fullFrame(parent: Instance, name: string, color: Color3, z: number): Frame
+	local f = Instance.new("Frame")
+	f.Name = name
+	f.Size = UDim2.fromScale(1, 1)
+	f.BackgroundColor3 = color
+	f.BackgroundTransparency = 1
+	f.BorderSizePixel = 0
+	f.ZIndex = z
+	f.Parent = parent
+	return f
+end
+
+function UI.new(playerGui: PlayerGui)
+	local self = setmetatable({}, UI)
+	self.tokens = { caption = 0, badge = 0 }
+	self.strokes = {}
+
+	local old = playerGui:FindFirstChild("HussCutsceneUI")
+	if old then
+		old:Destroy()
+	end
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "HussCutsceneUI"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	pcall(function()
+		gui.ScreenInsets = Enum.ScreenInsets.None
+	end)
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	gui.DisplayOrder = 50
+	gui.Parent = playerGui
+	self.gui = gui
+
+	local oldBubbles = playerGui:FindFirstChild("HussBubbles")
+	if oldBubbles then
+		oldBubbles:Destroy()
+	end
+
+	-- 9:16 safe frame in the middle of the screen
+	local safe = Instance.new("Frame")
+	safe.Name = "SafeFrame"
+	safe.AnchorPoint = Vector2.new(0.5, 0.5)
+	safe.Position = UDim2.fromScale(0.5, 0.5)
+	safe.Size = UDim2.fromScale(1, 1)
+	safe.BackgroundTransparency = 1
+	safe.ZIndex = 5
+	safe.Parent = gui
+	local ratio = Instance.new("UIAspectRatioConstraint")
+	ratio.AspectRatio = 9 / 16
+	ratio.AspectType = Enum.AspectType.FitWithinMaxSize
+	ratio.DominantAxis = Enum.DominantAxis.Height
+	ratio.Parent = safe
+	self.safe = safe
+
+	-- speech bubbles (screen space, under the caption)
+	local layer = Instance.new("Frame")
+	layer.Name = "Bubbles"
+	layer.BackgroundTransparency = 1
+	layer.Size = UDim2.fromScale(1, 1)
+	layer.ZIndex = 5
+	layer.Parent = safe
+	self.bubbleLayer = layer
+	self.bubbles = {}
+	pcall(function()
+		RunService:UnbindFromRenderStep("HussBubbles")
+	end)
+	RunService:BindToRenderStep("HussBubbles", Enum.RenderPriority.Camera.Value + 2, function()
+		self:_updateBubbles()
+	end)
+
+	-- caption
+	local cap = label(safe, "Caption", Config.CaptionFont)
+	cap.AnchorPoint = Vector2.new(0.5, 0.5)
+	cap.Position = UDim2.fromScale(0.5, Config.CaptionY)
+	cap.Size = UDim2.fromScale(0.92, Config.CaptionHeight)
+	cap.TextColor3 = Config.CaptionColor
+	cap.Visible = false
+	cap.ZIndex = 6
+	local capStroke = stroke(cap, 5, Config.CaptionStrokeColor)
+	local capScale = Instance.new("UIScale")
+	capScale.Parent = cap
+	self.caption = cap
+	self.captionStroke = capStroke
+	self.captionScale = capScale
+	table.insert(self.strokes, { capStroke, Config.CaptionStroke })
+
+	-- PART badge
+	local badge = Instance.new("Frame")
+	badge.Name = "Badge"
+	badge.AnchorPoint = Vector2.new(0.5, 0.5)
+	badge.Position = UDim2.fromScale(0.5, 0.06)
+	badge.Size = UDim2.fromScale(0.3, 0.046)
+	badge.BackgroundColor3 = CONFIG.BadgeColor
+	badge.BorderSizePixel = 0
+	badge.Visible = false
+	badge.ZIndex = 6
+	badge.Parent = safe
+	corner(badge, UDim.new(0.3, 0))
+	local badgeStroke = stroke(badge, 3, Color3.new(1, 1, 1), Enum.ApplyStrokeMode.Border)
+	table.insert(self.strokes, { badgeStroke, 0.0028 })
+	local badgeText = label(badge, "Text", Enum.Font.GothamBlack)
+	badgeText.Size = UDim2.fromScale(0.86, 0.72)
+	badgeText.AnchorPoint = Vector2.new(0.5, 0.5)
+	badgeText.Position = UDim2.fromScale(0.5, 0.5)
+	badgeText.ZIndex = 7
+	local badgeScale = Instance.new("UIScale")
+	badgeScale.Parent = badge
+	self.badge = badge
+	self.badgeText = badgeText
+	self.badgeScale = badgeScale
+
+	-- fade, flash, end card (full screen, above everything)
+	self.flashFrame = fullFrame(gui, "Flash", Color3.new(1, 1, 1), 20)
+	self.fadeFrame = fullFrame(gui, "Fade", Color3.new(0, 0, 0), 21)
+	local endFrame = fullFrame(gui, "EndCard", Color3.new(0, 0, 0), 22)
+	endFrame.Visible = false
+	self.endFrame = endFrame
+	local endSafe = safe:Clone()
+	for _, c in ipairs(endSafe:GetChildren()) do
+		if not c:IsA("UIAspectRatioConstraint") then
+			c:Destroy()
+		end
+	end
+	endSafe.Name = "EndSafe"
+	endSafe.ZIndex = 23
+	endSafe.Parent = endFrame
+	local title = label(endSafe, "Title", Config.EndCardFont)
+	title.AnchorPoint = Vector2.new(0.5, 0.5)
+	title.Position = UDim2.fromScale(0.5, 0.41)
+	title.Size = UDim2.fromScale(0.9, 0.14)
+	title.TextColor3 = Color3.fromRGB(255, 214, 40)
+	title.ZIndex = 24
+	local titleStroke = stroke(title, 5, Color3.new(0, 0, 0))
+	table.insert(self.strokes, { titleStroke, 0.004 })
+	local titleScale = Instance.new("UIScale")
+	titleScale.Parent = title
+	local sub = label(endSafe, "Subtitle", Config.EndCardFont)
+	sub.AnchorPoint = Vector2.new(0.5, 0.5)
+	sub.Position = UDim2.fromScale(0.5, 0.54)
+	sub.Size = UDim2.fromScale(0.82, 0.06)
+	sub.ZIndex = 24
+	local subScale = Instance.new("UIScale")
+	subScale.Parent = sub
+	local pill = Instance.new("Frame")
+	pill.Name = "Follow"
+	pill.AnchorPoint = Vector2.new(0.5, 0.5)
+	pill.Position = UDim2.fromScale(0.5, 0.65)
+	pill.Size = UDim2.fromScale(0.42, 0.065)
+	pill.BackgroundColor3 = CONFIG.BadgeColor
+	pill.BorderSizePixel = 0
+	pill.ZIndex = 24
+	pill.Parent = endSafe
+	corner(pill, UDim.new(0.5, 0))
+	local pillText = label(pill, "Text", Enum.Font.GothamBlack)
+	pillText.AnchorPoint = Vector2.new(0.5, 0.5)
+	pillText.Position = UDim2.fromScale(0.5, 0.5)
+	pillText.Size = UDim2.fromScale(0.8, 0.62)
+	pillText.Text = "+ FOLLOW"
+	pillText.ZIndex = 25
+	local pillScale = Instance.new("UIScale")
+	pillScale.Parent = pill
+	self.endTitle, self.endTitleScale = title, titleScale
+	self.endSub, self.endSubScale = sub, subScale
+	self.endPill, self.endPillScale = pill, pillScale
+
+	-- idle helpers (hidden while playing)
+	local hint = label(gui, "Hint", Enum.Font.GothamBold)
+	hint.AnchorPoint = Vector2.new(0.5, 1)
+	hint.Position = UDim2.new(0.5, 0, 1, -12)
+	hint.Size = UDim2.new(0.6, 0, 0, 26)
+	hint.Text = CONFIG.HintText
+	hint.TextTransparency = 0.15
+	hint.ZIndex = 30
+	stroke(hint, 2, Color3.new(0, 0, 0))
+	self.hint = hint
+	local guides = {}
+	for i, x in ipairs({ 0, 1 }) do
+		local g = Instance.new("Frame")
+		g.Name = "CropGuide" .. i
+		g.AnchorPoint = Vector2.new(1 - x, 0) -- just outside the 9:16 frame
+		g.Position = UDim2.fromScale(x, 0)
+		g.Size = UDim2.new(0, 2, 1, 0)
+		g.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+		g.BackgroundTransparency = 0.3
+		g.BorderSizePixel = 0
+		g.ZIndex = 30
+		g.Parent = safe
+		guides[i] = g
+	end
+	self.guides = guides
+
+	-- outline thickness follows the screen size
+	local function resize()
+		local h = safe.AbsoluteSize.Y
+		for _, pair in ipairs(self.strokes) do
+			pair[1].Thickness = math.max(1.5, h * pair[2])
+		end
+	end
+	safe:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
+	resize()
+	return self
+end
+
+-----------------------------------------------------------------------
+-- captions
+-----------------------------------------------------------------------
+function UI:hideCaption(time: number?)
+	local cap = self.caption
+	if not cap.Visible then
+		return
+	end
+	local t = time or 0.15
+	tween(self.captionScale, t, { Scale = 0.85 })
+	tween(cap, t, { TextTransparency = 1 })
+	local tw = tween(self.captionStroke, t, { Transparency = 1 })
+	local token = self.tokens.caption
+	tw.Completed:Once(function()
+		if self.tokens.caption == token then
+			cap.Visible = false
+		end
+	end)
+end
+
+function UI:caption(text: string, time: number?, color: Color3?)
+	self.tokens.caption += 1
+	local token = self.tokens.caption
+	if text == nil or text == "" then
+		self:hideCaption()
+		return
+	end
+	local cap = self.caption
+	cap.Text = text
+	cap.TextColor3 = color or Config.CaptionColor
+	cap.TextTransparency = 1
+	self.captionStroke.Transparency = 1
+	self.captionScale.Scale = 0.35
+	cap.Visible = true
+	tween(self.captionScale, 0.3, { Scale = 1 }, Enum.EasingStyle.Back)
+	tween(cap, 0.1, { TextTransparency = 0 })
+	tween(self.captionStroke, 0.1, { Transparency = 0 })
+	if time and time > 0 then
+		task.delay(time, function()
+			if self.tokens.caption == token and cap.Parent then
+				self:hideCaption()
+			end
+		end)
+	end
+end
+
+function UI:badgeShow(text: string, color: Color3?, time: number?)
+	self.tokens.badge += 1
+	local token = self.tokens.badge
+	self.badgeText.Text = text
+	self.badge.BackgroundColor3 = color or CONFIG.BadgeColor
+	self.badgeScale.Scale = 0.2
+	self.badge.Visible = true
+	tween(self.badgeScale, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
+	if time and time > 0 then
+		task.delay(time, function()
+			if self.tokens.badge == token and self.badge.Parent then
+				local tw = tween(self.badgeScale, 0.15, { Scale = 0 })
+				tw.Completed:Once(function()
+					if self.tokens.badge == token then
+						self.badge.Visible = false
+					end
+				end)
+			end
+		end)
+	end
+end
+
+-----------------------------------------------------------------------
+-- speech bubbles above characters (or any part)
+-----------------------------------------------------------------------
+local function plainLength(text: string): number
+	local plain = text:gsub("<[^>]->", "")
+	return utf8.len(plain) or #plain
+end
+
+-- style: "speech" (white bubble), "comic" (big outlined word like SPLAT!),
+--        "emote" (big ?! next to the head)
+-- opts (all optional):
+--   offset = Vector3   where the bubble points, in studs from the part
+--   shift  = Vector2   extra move on screen (0.1 = a tenth of the frame)
+--   size   = number    1 = normal, 1.3 = bigger
+function UI:bubble(part: BasePart, text: string, time: number?, style: string?, opts: { [string]: any }?)
+	local st = style or "speech"
+	local o = opts or {}
+	local k = math.clamp(tonumber(o.size) or 1, 0.4, 2)
+	local len = plainLength(text)
+	local px = math.max(self.safe.AbsoluteSize.Y, 200)
+
+	local w, h, anchorY, offset, shift
+	if st == "speech" then
+		h = CONFIG.SpeechH * k
+		w = math.clamp(len * 0.036 + 0.12, 0.26, 0.86) * k
+		anchorY = 1 -- the tail tip points at the speaker
+		offset = CONFIG.SpeechOffset
+		shift = Vector2.zero
+	elseif st == "comic" then
+		h = CONFIG.ComicH * k
+		w = math.clamp(len * 0.07 + 0.12, 0.3, 0.86) * k
+		anchorY = 0.5
+		offset = CONFIG.ComicOffset
+		shift = Vector2.zero
+	else
+		h = CONFIG.EmoteH * k
+		w = CONFIG.EmoteW * k
+		anchorY = 0.5
+		offset = CONFIG.EmoteOffset
+		shift = CONFIG.EmoteShift
+	end
+	w = math.min(w, 0.9)
+	h = math.min(h, 0.4)
+	if typeof(o.offset) == "Vector3" then
+		offset = o.offset
+	end
+	if typeof(o.shift) == "Vector2" then
+		shift = o.shift
+	end
+
+	local frame = Instance.new("Frame")
+	frame.Name = "Bubble"
+	frame.AnchorPoint = Vector2.new(0.5, anchorY)
+	frame.Size = UDim2.fromScale(w, h)
+	frame.Position = UDim2.fromScale(0.5, 0.5)
+	frame.BackgroundTransparency = 1
+	frame.Visible = false
+	frame.ZIndex = 5
+	frame.Parent = self.bubbleLayer
+	local scale = Instance.new("UIScale")
+	scale.Scale = 0.2
+	scale.Parent = frame
+
+	if st == "speech" then
+		local tail = Instance.new("Frame")
+		tail.Name = "Tail"
+		tail.AnchorPoint = Vector2.new(0.5, 0.5)
+		tail.Position = UDim2.fromScale(0.5, 0.86)
+		tail.SizeConstraint = Enum.SizeConstraint.RelativeYY
+		tail.Size = UDim2.fromScale(0.3, 0.3)
+		tail.Rotation = 45
+		tail.BackgroundColor3 = CONFIG.BubbleColor
+		tail.BorderSizePixel = 0
+		tail.ZIndex = 5
+		tail.Parent = frame
+		stroke(tail, math.max(1.5, px * 0.0022), Color3.new(0, 0, 0), Enum.ApplyStrokeMode.Border)
+		local box = Instance.new("Frame")
+		box.Name = "Box"
+		box.Size = UDim2.fromScale(1, 0.78)
+		box.BackgroundColor3 = CONFIG.BubbleColor
+		box.BorderSizePixel = 0
+		box.ZIndex = 6
+		box.Parent = frame
+		corner(box, UDim.new(0.3, 0))
+		stroke(box, math.max(1.5, px * 0.0022), Color3.new(0, 0, 0), Enum.ApplyStrokeMode.Border)
+		local l = label(box, "Text", Config.BubbleFont)
+		l.AnchorPoint = Vector2.new(0.5, 0.5)
+		l.Position = UDim2.fromScale(0.5, 0.5)
+		l.Size = UDim2.fromScale(0.88, 0.7)
+		l.TextColor3 = CONFIG.BubbleTextColor
+		l.Text = text
+		l.ZIndex = 7
+	else
+		local l = label(frame, "Text", st == "comic" and Enum.Font.FredokaOne or Enum.Font.GothamBlack)
+		l.Size = UDim2.fromScale(1, 1)
+		l.Text = text
+		l.TextColor3 = st == "comic" and CONFIG.ComicColor or CONFIG.EmoteColor
+		l.Rotation = st == "comic" and -8 or 10
+		l.ZIndex = 6
+		stroke(l, math.max(2, px * (st == "comic" and 0.0045 or 0.004)), st == "comic" and Color3.new(1, 1, 1) or Color3.new(0, 0, 0))
+	end
+
+	local record = {
+		frame = frame,
+		part = part,
+		offset = offset,
+		shift = shift,
+		w = w,
+		h = h,
+		anchorY = anchorY,
+	}
+	table.insert(self.bubbles, record)
+	self:_updateBubbles()
+
+	tween(scale, 0.3, { Scale = 1 }, Enum.EasingStyle.Back)
+	local life = time or 2.2
+	task.delay(life, function()
+		if frame.Parent then
+			local tw = tween(scale, 0.15, { Scale = 0 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+			tw.Completed:Once(function()
+				frame:Destroy()
+			end)
+		end
+	end)
+	return frame
+end
+
+-- Runs every frame, right after the camera moves.
+function UI:_updateBubbles()
+	local list = self.bubbles
+	if #list == 0 then
+		return
+	end
+	local cam = workspace.CurrentCamera
+	local size = self.safe.AbsoluteSize
+	if not cam or size.X < 1 or size.Y < 1 then
+		return
+	end
+	local origin = self.safe.AbsolutePosition - self.gui.AbsolutePosition
+	local m = CONFIG.BubbleMargin
+	local far = CONFIG.BubbleOffscreen
+	local placed = {}
+	local i = 1
+	while i <= #list do
+		local b = list[i]
+		local frame = b.frame
+		if not frame.Parent then
+			table.remove(list, i)
+			continue
+		end
+		i += 1
+		local part = b.part
+		if not (part and part.Parent) then
+			frame.Visible = false
+			continue
+		end
+		-- is the speaker in this shot?
+		local pc = cam:WorldToViewportPoint(part.Position)
+		local pu = (pc.X - origin.X) / size.X
+		local pv = (pc.Y - origin.Y) / size.Y
+		if pc.Z <= 0 or pu < -far or pu > 1 + far or pv < -far or pv > 1 + far then
+			frame.Visible = false
+			continue
+		end
+		-- where the bubble points
+		local p = cam:WorldToViewportPoint(part.Position + b.offset)
+		local shift: Vector2 = b.shift
+		local u: number = (p.X - origin.X) / size.X + shift.X
+		local v: number = (p.Y - origin.Y) / size.Y + shift.Y
+		if p.Z <= 0 then
+			u, v = pu + shift.X, 0
+		end
+		-- keep it inside the 9:16 frame and under the caption
+		u = math.clamp(u, m + b.w / 2, 1 - m - b.w / 2)
+		local top = math.clamp(v - b.h * b.anchorY, CONFIG.BubbleTop, math.max(CONFIG.BubbleTop, 1 - m - b.h))
+		-- do not cover a bubble that is already on screen
+		for _ = 1, 4 do
+			local moved = false
+			for _, r in ipairs(placed) do
+				local overlapX = math.abs(u - r.u) < (b.w + r.w) / 2
+				local overlapY = top < r.top + r.h and top + b.h > r.top
+				if overlapX and overlapY then
+					top = r.top + r.h + 0.01
+					moved = true
+				end
+			end
+			if not moved then
+				break
+			end
+		end
+		table.insert(placed, { u = u, top = top, w = b.w, h = b.h })
+		frame.Position = UDim2.fromScale(u, top + b.h * b.anchorY)
+		frame.Visible = true
+	end
+end
+
+-----------------------------------------------------------------------
+-- fades, flashes, end card
+-----------------------------------------------------------------------
+function UI:fade(to: number, time: number?, color: Color3?)
+	self.fadeFrame.BackgroundColor3 = color or Color3.new(0, 0, 0)
+	tween(self.fadeFrame, time or 0.4, { BackgroundTransparency = 1 - to }, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+end
+
+function UI:flash(color: Color3?, time: number?)
+	local f = self.flashFrame
+	f.BackgroundColor3 = color or Color3.new(1, 1, 1)
+	f.BackgroundTransparency = 0.15
+	tween(f, time or 0.25, { BackgroundTransparency = 1 })
+end
+
+function UI:endCard(title: string, subtitle: string)
+	self:hideCaption(0.1)
+	self.badge.Visible = false
+	local ef = self.endFrame
+	ef.BackgroundTransparency = 0
+	ef.Visible = true
+	self.endTitle.Text = title
+	self.endSub.Text = subtitle
+	self.endTitleScale.Scale = 0
+	self.endSubScale.Scale = 0
+	self.endPillScale.Scale = 0
+	tween(self.endTitleScale, 0.4, { Scale = 1 }, Enum.EasingStyle.Back)
+	task.delay(0.35, function()
+		if ef.Visible then
+			tween(self.endSubScale, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
+		end
+	end)
+	task.delay(0.75, function()
+		if ef.Visible then
+			local pop = tween(self.endPillScale, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
+			pop.Completed:Once(function()
+				if ef.Visible then
+					local pulse = TweenService:Create(self.endPillScale, TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Scale = 1.1 })
+					pulse:Play()
+					self.pulse = pulse
+				end
+			end)
+		end
+	end)
+end
+
+-----------------------------------------------------------------------
+-- state
+-----------------------------------------------------------------------
+-- Text of the small hint at the bottom (nil = the normal key hint).
+function UI:setHint(text: string?)
+	self.hint.Text = text or CONFIG.HintText
+	self.hint.Visible = true
+end
+
+function UI:setIdle(idle: boolean)
+	self.hint.Visible = idle and Config.ShowHint
+	local wide = self.safe.AbsoluteSize.X < self.gui.AbsoluteSize.X - 4
+	for _, g in ipairs(self.guides) do
+		g.Visible = idle and Config.ShowCropGuides and wide
+	end
+end
+
+function UI:clear()
+	self.tokens.caption += 1
+	self.tokens.badge += 1
+	self.caption.Visible = false
+	self.badge.Visible = false
+	self.endFrame.Visible = false
+	if self.pulse then
+		self.pulse:Cancel()
+		self.pulse = nil
+	end
+	self.fadeFrame.BackgroundTransparency = 1
+	self.flashFrame.BackgroundTransparency = 1
+	for _, b in ipairs(self.bubbles) do
+		b.frame:Destroy()
+	end
+	table.clear(self.bubbles)
+	self.bubbleLayer:ClearAllChildren()
+end
+
+function UI:destroy()
+	pcall(function()
+		RunService:UnbindFromRenderStep("HussBubbles")
+	end)
+	self.gui:Destroy()
+end
+
+return UI
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="16">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Script" referent="17">
+      <Properties>
+        <string name="Name">HussServer</string>
+        <token name="RunContext">0</token>
+        <string name="Source"><![CDATA[--[[
+=======================================================================
+  HussServer                                                 (Script)
+  Where it goes:  ServerScriptService > HussServer
+=======================================================================
+  Runs on the server when you press Play:
+    1. stops your normal character from spawning (the cutscene uses
+       its own copy of your avatar),
+    2. builds the town square,
+    3. builds the actors (your avatar + the supporting cast) and puts
+       them in ReplicatedStorage > HussActors for the client.
+--]]
+
+local CONFIG = {
+	BuildTown = true, -- false if you built your own town by hand
+}
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+Players.CharacterAutoLoads = false
+
+local function removeCharacter(player: Player)
+	if player.Character then
+		player.Character:Destroy()
+	end
+end
+for _, p in ipairs(Players:GetPlayers()) do
+	removeCharacter(p)
+end
+Players.PlayerAdded:Connect(function(p)
+	removeCharacter(p)
+	p.CharacterAdded:Connect(function(character)
+		task.defer(function()
+			character:Destroy()
+		end)
+	end)
+end)
+
+local Cutscene = ReplicatedStorage:WaitForChild("HussCutscene")
+local TownBuilder = require(Cutscene:WaitForChild("TownBuilder"))
+local Cast = require(Cutscene:WaitForChild("Cast"))
+
+if CONFIG.BuildTown then
+	local ok, err = pcall(TownBuilder.build)
+	if not ok then
+		warn("[HussTown] Building the town failed: " .. tostring(err))
+	end
+end
+
+local ok, err = pcall(Cast.build)
+if not ok then
+	warn("[HussTown] Building the actors failed: " .. tostring(err))
+end
+]]></string>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="SoundService" referent="18">
+    <Properties>
+      <string name="Name">SoundService</string>
+    </Properties>
+  </Item>
+  <Item class="StarterGui" referent="19">
+    <Properties>
+      <string name="Name">StarterGui</string>
+    </Properties>
+  </Item>
+  <Item class="StarterPlayer" referent="20">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="21">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="LocalScript" referent="22">
+        <Properties>
+          <string name="Name">HussClient</string>
+          <string name="Source"><![CDATA[--[[
+=======================================================================
+  HussClient                                            (LocalScript)
+  Where it goes:  StarterPlayer > StarterPlayerScripts > HussClient
+=======================================================================
+  Press P to play the cutscene, R to reset it (as many takes as you
+  like). Number keys 1-9 switch to Timelines > Part1..Part9.
+  Settings are in ReplicatedStorage > HussCutscene > Config.
+--]]
+
+local CONFIG = {
+	LoadingText = "Loading the actors...",
+}
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StarterGui = game:GetService("StarterGui")
+local TextChatService = game:GetService("TextChatService")
+local UserInputService = game:GetService("UserInputService")
+
+local Cutscene = ReplicatedStorage:WaitForChild("HussCutscene")
+local Config = require(Cutscene:WaitForChild("Config"))
+local Director = require(Cutscene:WaitForChild("Director"))
+
+local player = Players.LocalPlayer
+
+-----------------------------------------------------------------------
+-- hide Roblox's own interface (chat, player list, backpack, top bar)
+-----------------------------------------------------------------------
+local function hideCoreGui()
+	pcall(function()
+		StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.All, false)
+	end)
+	pcall(function()
+		for _, className in ipairs({ "ChatWindowConfiguration", "ChatInputBarConfiguration", "ChannelTabsConfiguration", "BubbleChatConfiguration" }) do
+			local c = TextChatService:FindFirstChild(className)
+			if c then
+				(c :: any).Enabled = false
+			end
+		end
+	end)
+	task.spawn(function()
+		for _ = 1, 40 do
+			local ok = pcall(function()
+				StarterGui:SetCore("TopbarEnabled", false)
+			end)
+			if ok then
+				break
+			end
+			task.wait(0.25)
+		end
+	end)
+end
+
+if Config.HideCoreGui then
+	hideCoreGui()
+end
+
+-----------------------------------------------------------------------
+-- start-up
+-----------------------------------------------------------------------
+local director = Director.new(player)
+director.ui:setHint(CONFIG.LoadingText)
+
+local actorsFolder = ReplicatedStorage:WaitForChild("HussActors")
+while not actorsFolder:GetAttribute("Ready") do
+	task.wait(0.2)
+end
+local town = workspace:WaitForChild("HussTown", 30)
+if town then
+	while not town:GetAttribute("Ready") do
+		task.wait(0.2)
+	end
+end
+task.wait(0.5) -- let the avatar meshes stream in
+
+director.ui:setHint(nil)
+if not director:load(Config.Timeline) then
+	director:load("Part1")
+end
+director:prepare()
+
+-----------------------------------------------------------------------
+-- keys
+-----------------------------------------------------------------------
+local partKeys = {
+	[Enum.KeyCode.One] = 1,
+	[Enum.KeyCode.Two] = 2,
+	[Enum.KeyCode.Three] = 3,
+	[Enum.KeyCode.Four] = 4,
+	[Enum.KeyCode.Five] = 5,
+	[Enum.KeyCode.Six] = 6,
+	[Enum.KeyCode.Seven] = 7,
+	[Enum.KeyCode.Eight] = 8,
+	[Enum.KeyCode.Nine] = 9,
+}
+
+UserInputService.InputBegan:Connect(function(input, processed)
+	if processed then
+		return
+	end
+	if input.KeyCode == Config.PlayKey then
+		director:play()
+	elseif input.KeyCode == Config.ResetKey then
+		director:reset()
+	elseif Config.PartKeys and partKeys[input.KeyCode] then
+		if director:load("Part" .. partKeys[input.KeyCode]) then
+			director:reset()
+		end
+	end
+end)
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="TextChatService" referent="23">
+    <Properties>
+      <string name="Name">TextChatService</string>
+    </Properties>
+  </Item>
+  <Item class="Workspace" referent="24">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+    <Item class="Part" referent="25">
+      <Properties>
+        <string name="Name">Baseplate</string>
+        <bool name="Anchored">true</bool>
+        <token name="BottomSurface">0</token>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>-8</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <Color3uint8 name="Color3uint8">6995542</Color3uint8>
+        <bool name="Locked">true</bool>
+        <token name="Material">1280</token>
+        <Vector3 name="size">
+          <X>2048</X>
+          <Y>16</Y>
+          <Z>2048</Z>
+        </Vector3>
+        <token name="TopSurface">0</token>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>

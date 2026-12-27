@@ -1,0 +1,175 @@
+{
+ "title": "In this town, every reindeer can fly. Except ours.",
+ "caption": "In this town every reindeer can fly… except ours 🦌 #huss #inthistown #reindeer #christmas #robloxanimation #robloxstory",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every reindeer can fly."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except ours.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "baker",
+   "who": "N",
+   "text": "Like, the baker’s reindeer delivers bread. Through the chimney. Still warm.",
+   "gap": 0.12
+  },
+  {
+   "id": "grandma",
+   "who": "N",
+   "text": "Grandma’s reindeer flies her to bingo. She still complains about the traffic."
+  },
+  {
+   "id": "patrick",
+   "who": "N",
+   "text": "Patrick got a reindeer that does backflips. He screams every time.",
+   "gap": 0.15
+  },
+  {
+   "id": "ours",
+   "who": "N",
+   "text": "Ours is called Gary.",
+   "gap": 0.12
+  },
+  {
+   "id": "gary",
+   "who": "N",
+   "text": "Gary doesn’t fly. Gary runs.",
+   "gap": 0.1
+  },
+  {
+   "id": "fast",
+   "who": "N",
+   "text": "Really fast. But only on the ground.",
+   "gap": 0.1
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro, your reindeer is just a horse with a hat.",
+   "gap": 0.15
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "So every night, while everyone flew, we trained."
+  },
+  {
+   "id": "jump",
+   "who": "N",
+   "text": "Run. Jump. Flap.",
+   "gap": 0.1
+  },
+  {
+   "id": "almost",
+   "who": "N",
+   "text": "Almost. Almost. Almost.",
+   "gap": 0.15
+  },
+  {
+   "id": "eve",
+   "who": "N",
+   "text": "Then came Christmas Eve.",
+   "gap": 0.12
+  },
+  {
+   "id": "storm",
+   "who": "N",
+   "text": "The biggest blizzard in a hundred years."
+  },
+  {
+   "id": "frozen",
+   "who": "N",
+   "text": "Every flying reindeer froze. Mid-air.",
+   "gap": 0.1
+  },
+  {
+   "id": "santa",
+   "who": "N",
+   "text": "Even Santa’s.",
+   "gap": 0.15
+  },
+  {
+   "id": "mayorq",
+   "who": "M",
+   "text": "Somebody do something!",
+   "gap": 0.1
+  },
+  {
+   "id": "looked",
+   "who": "N",
+   "text": "Everybody looked at Gary.",
+   "gap": 0.12
+  },
+  {
+   "id": "ran",
+   "who": "N",
+   "text": "So Gary ran.",
+   "gap": 0.1
+  },
+  {
+   "id": "every",
+   "who": "N",
+   "text": "Every street. Every house. Every present."
+  },
+  {
+   "id": "last",
+   "who": "N",
+   "text": "Until the last house. On top of the mountain.",
+   "gap": 0.12
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "Gary looked at me. I took the deepest breath of my life.",
+   "gap": 0.1
+  },
+  {
+   "id": "bighuss",
+   "who": "S",
+   "text": "Huss!",
+   "gap": 0.25,
+   "huss": 1
+  },
+  {
+   "id": "flew",
+   "who": "N",
+   "text": "And Gary flew. For the first time ever.",
+   "gap": 0.15
+  },
+  {
+   "id": "turns",
+   "who": "N",
+   "text": "Turns out, Gary could always fly. He just needed a push.",
+   "gap": 0.25
+  },
+  {
+   "id": "now",
+   "who": "N",
+   "text": "Now it’s July. Every reindeer got lazy and forgot how to fly.",
+   "gap": 0.15
+  },
+  {
+   "id": "except3",
+   "who": "N",
+   "text": "Except ours."
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

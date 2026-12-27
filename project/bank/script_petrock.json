@@ -1,0 +1,166 @@
+{
+ "title": "In this town, every pet can talk on Christmas Eve. Except mine.",
+ "caption": "In this town every pet can talk on Christmas Eve… except mine 🪨 #huss #inthistown #petrock #christmas #robloxanimation",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every pet can talk on Christmas Eve."
+  },
+  {
+   "id": "except1",
+   "who": "N",
+   "text": "Except mine.",
+   "gap": 0.15
+  },
+  {
+   "id": "huss1",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "cat",
+   "who": "N",
+   "text": "Fun fact, the baker's cat gives cooking advice. Mostly about fish.",
+   "gap": 0.14
+  },
+  {
+   "id": "parrot",
+   "who": "N",
+   "text": "Grandma's parrot does her taxes."
+  },
+  {
+   "id": "refund",
+   "who": "N",
+   "text": "She gets a refund every year."
+  },
+  {
+   "id": "dog",
+   "who": "N",
+   "text": "The mayor's dog runs for mayor every year. He's winning."
+  },
+  {
+   "id": "rock",
+   "who": "N",
+   "text": "And mine? Mine is a rock.",
+   "gap": 0.2
+  },
+  {
+   "id": "kevin",
+   "who": "N",
+   "text": "His name is Kevin.",
+   "gap": 0.2
+  },
+  {
+   "id": "bully",
+   "who": "B",
+   "text": "Bro, your pet is literally a rock."
+  },
+  {
+   "id": "believes",
+   "who": "N",
+   "text": "He doesn't bark. He doesn't blink. He just believes in me."
+  },
+  {
+   "id": "train",
+   "who": "N",
+   "text": "So every night, we train. I do the push-ups. Kevin does the weight."
+  },
+  {
+   "id": "huss2",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3
+  },
+  {
+   "id": "partying",
+   "who": "N",
+   "text": "While they're out partying, by the way, Kevin and I are in the snow."
+  },
+  {
+   "id": "eve",
+   "who": "N",
+   "text": "Then came Christmas Eve.",
+   "gap": 0.3
+  },
+  {
+   "id": "talking",
+   "who": "N",
+   "text": "Every pet in town started talking at once. And they would not stop."
+  },
+  {
+   "id": "santa",
+   "who": "N",
+   "text": "Nobody could hear Santa's sleigh bells. He was about to fly right past us."
+  },
+  {
+   "id": "speech",
+   "who": "N",
+   "text": "The mayor's dog was giving a speech. To himself."
+  },
+  {
+   "id": "mayorq",
+   "who": "M",
+   "text": "Everybody be quiet!",
+   "gap": 0.08
+  },
+  {
+   "id": "nobody",
+   "who": "N",
+   "text": "Nobody was quiet.",
+   "gap": 0.3
+  },
+  {
+   "id": "rolled",
+   "who": "N",
+   "text": "That’s when Kevin rolled into the town square.",
+   "gap": 0.4
+  },
+  {
+   "id": "breath",
+   "who": "N",
+   "text": "He took the deepest breath in rock history."
+  },
+  {
+   "id": "bighuss",
+   "who": "S",
+   "text": "Huss!",
+   "huss": 1,
+   "gap": 0.6
+  },
+  {
+   "id": "silent",
+   "who": "N",
+   "text": "The whole town went silent. Santa landed."
+  },
+  {
+   "id": "sat",
+   "who": "N",
+   "text": "Every pet sat down."
+  },
+  {
+   "id": "listening",
+   "who": "N",
+   "text": "Turns out, Kevin was the only one listening the whole time."
+  },
+  {
+   "id": "again",
+   "who": "N",
+   "text": "Now it’s Christmas again. Every pet is talking.",
+   "gap": 0.4
+  },
+  {
+   "id": "except3",
+   "who": "N",
+   "text": "Except Kevin. He’s training.",
+   "gap": 0.12
+  },
+  {
+   "id": "huss3",
+   "who": "N",
+   "text": "Huss! Huss! Huss! Huss! Huss! Huss!",
+   "huss": 6
+  }
+ ]
+}

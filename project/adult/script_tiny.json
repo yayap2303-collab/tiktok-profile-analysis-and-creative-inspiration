@@ -1,0 +1,152 @@
+{
+ "title": "In this town, every man has a HUGE one… except me 😳🎺",
+ "caption": "In this town, every man has a HUGE one… except me 😳🎺 tag a friend with a tiny instrument 😂 #inthistown #funny #comedy #adulthumor #storytime #fyp",
+ "voices": {
+  "N": {
+   "voice": "am_michael",
+   "speed": 1.0,
+   "rate": 1.03,
+   "gain": 0
+  },
+  "M": {
+   "voice": "am_onyx",
+   "speed": 0.95,
+   "rate": 0.96,
+   "gain": 0
+  },
+  "W": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "rate": 1.0,
+   "gain": 0
+  }
+ },
+ "tail": 1.4,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, every man is judged by the size of his instrument."
+  },
+  {
+   "id": "tony",
+   "who": "N",
+   "text": "My neighbor Tony... his is so big, he moves it with a cart."
+  },
+  {
+   "id": "boss",
+   "who": "N",
+   "text": "My boss pulls his out at every meeting."
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "And the mayor? Every morning at six, the whole street hears it."
+  },
+  {
+   "id": "me",
+   "who": "N",
+   "text": "And me?"
+  },
+  {
+   "id": "small",
+   "who": "N",
+   "text": "Mine is... tiny."
+  },
+  {
+   "id": "wife1",
+   "who": "N",
+   "text": "My wife always said, size doesn't matter."
+  },
+  {
+   "id": "wife2",
+   "who": "N",
+   "text": "Then she moved in with Tony."
+  },
+  {
+   "id": "letter",
+   "who": "N",
+   "text": "One day, the mayor sent a letter."
+  },
+  {
+   "id": "rule",
+   "who": "M",
+   "text": "This Friday, every man takes his out, in front of the whole town!"
+  },
+  {
+   "id": "practice",
+   "who": "N",
+   "text": "So I practiced all week. Alone. Door locked."
+  },
+  {
+   "id": "police",
+   "who": "N",
+   "text": "The neighbors called the police."
+  },
+  {
+   "id": "friday",
+   "who": "N",
+   "text": "Friday came. The whole town was there."
+  },
+  {
+   "id": "tonyfirst",
+   "who": "N",
+   "text": "Tony went first."
+  },
+  {
+   "id": "bass",
+   "who": "N",
+   "text": "A double bass."
+  },
+  {
+   "id": "tuba",
+   "who": "N",
+   "text": "My boss? A tuba."
+  },
+  {
+   "id": "trumpet",
+   "who": "N",
+   "text": "The mayor? A trumpet."
+  },
+  {
+   "id": "turn",
+   "who": "N",
+   "text": "Then it was my turn."
+  },
+  {
+   "id": "pulled",
+   "who": "N",
+   "text": "I slowly pulled mine out..."
+  },
+  {
+   "id": "triangle",
+   "who": "N",
+   "text": "A triangle."
+  },
+  {
+   "id": "laughed",
+   "who": "N",
+   "text": "Everyone laughed."
+  },
+  {
+   "id": "lost",
+   "who": "N",
+   "text": "But halfway through, the band lost the beat."
+  },
+  {
+   "id": "saved",
+   "who": "N",
+   "text": "And my tiny triangle saved the whole show."
+  },
+  {
+   "id": "home",
+   "who": "N",
+   "text": "That night, my wife came home."
+  },
+  {
+   "id": "rhythm",
+   "who": "W",
+   "text": "It was never about the size, Larry. It's the rhythm."
+  }
+ ]
+}
