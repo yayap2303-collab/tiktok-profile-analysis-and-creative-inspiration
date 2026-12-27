@@ -266,7 +266,7 @@ def final(dur, battle_=1.17, ask=1.55, com=2.70, end=3.69):
     for i in range(8):                                                                          # which move? the wheel spins
         t = ask + i * .145
         if t < com - .05: e.sec(t, C(('fw', i), lambda: sq(N(('A4', 'C5', 'E5', 'G5', 'A5', 'G5', 'E5', 'C5')[i]), .09, .5, 6000)), .8, .5 * (-1) ** i); E.sec(t, C('hh8', lambda: hat(.8)), .4); E.sec(t, C('dk', donk), .5 if i % 3 == 0 else 0)
-    if dur > com: E.sec(com, C('stp', stomp), 1.0); e.sec(com, C('fc1', lambda: ssaw([N(x) for x in ('A3', 'C4', 'E4', 'A4')], .14, 6000)), 1.0); E.sec(com + .32, C('stp', stomp), .45); e.sec(com + .32, C('fc2', lambda: ssaw([N(x) for x in ('C4', 'E4', 'G4', 'C5')], .16, 6500)), .5)
+    if dur > com: E.sec(com, C('stp', stomp), 1.0); e.sec(com, C('fc1', lambda: ssaw([N(x) for x in ('A3', 'C4', 'E4', 'A4')], .14, 6000)), 1.0); E.sec(com + .32, C('stp', stomp), .25); e.sec(com + .32, C('fc2', lambda: ssaw([N(x) for x in ('C4', 'E4', 'G4', 'C5')], .16, 6500)), .28)
     if dur > com + .9: E.sec(com + .45, rise(min(end, dur) - com - .47, 700, 11000), .7)
     z = norm(e.out() + E.out(), .13)[:, :n]; y0[:, :z.shape[1]] += z; y0[:, int(min(end + .02, dur) * SR):] *= 0; return y0
 def riser(dur): return np.stack([rise(max(.2, dur))] * 2) * .5

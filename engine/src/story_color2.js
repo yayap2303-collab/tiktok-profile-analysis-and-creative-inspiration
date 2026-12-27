@@ -329,8 +329,8 @@ export function buildShots(E) {
 }
 const M = (at, music) => ({ at, music }), X = (at, sfx, db = 0) => ({ at, sfx, db });
 export const cues = [
-  M(0.000, 'hook'), X(0.100, 'cluck', -9), X(0.350, 'whoosh', -4), X(0.510, 'punch', 3), X(0.510, 'impact', -5), M(0.530, 'stop'),
-  X(0.750, 'splat', 1), X(0.760, 'smash', -9), X(1.190, 'squeak', -1), M(2.097, 'tower'), X(2.867, 'boom_soft', -2), X(3.667, 'zap', -9),
+  M(0.000, 'hook'), X(0.100, 'cluck', -9), X(0.350, 'whoosh', -4), X(0.510, 'punch', 1), X(0.510, 'impact', -8), M(0.530, 'stop'),
+  X(0.750, 'splat', 1), X(0.760, 'smash', -9), X(1.190, 'squeak', -1), M(2.097, 'tower'), X(2.867, 'boom_soft', -7), X(3.667, 'zap', -9),
   X(4.387, 'ding', -5), X(5.617, 'pop', -2), X(5.907, 'lowbatt', -7), M(6.449, 'theft'), X(7.079, 'whoosh', -3), X(7.309, 'slurp', -3),
   X(7.779, 'sparkle', -8), X(8.959, 'boing2', -5), X(9.059, 'slurp', -1), X(9.759, 'pop', -1), M(9.841, 'robotq'), X(11.415, 'cluck', -3),
   X(11.605, 'beep', -7), X(12.015, 'bawk', -10), X(12.035, 'beep_hi', -7), M(12.465, 'stop'), X(13.045, 'creak', -7), M(13.605, 'threat'),
@@ -350,7 +350,7 @@ export const cues = [
   X(49.680, 'sparkle', -7), X(49.710, 'flipcount', -8), X(50.950, 'ding', -4), X(52.770, 'pop', 1), X(52.870, 'sparkle', -3), X(53.270, 'yay', -8),
   M(54.043, 'empty'), X(55.053, 'drip', -5), X(55.753, 'squeak', -4), X(56.353, 'dundun', -5), M(57.105, 'prism'), X(57.145, 'stomp', -3),
   X(57.385, 'gasp', -7), M(59.313, 'sip'), X(59.313, 'whoosh', -5), X(59.433, 'boing2', -4), X(59.493, 'slurp', 3), X(59.553, 'powerdown', -3),
-  X(60.073, 'pop', -1), M(60.123, 'dead'), M(62.370, 'heart'), X(62.490, 'boom_soft', -12), M(64.360, 'final'), X(64.430, 'boom', -4),
-  X(65.290, 'impact', -6), X(65.930, 'ticks', -6), X(67.030, 'zap', -7), X(67.674, 'creak', -6), X(67.894, 'whoosh', -1), X(68.064, 'punch', 3),
+  X(60.073, 'pop', -1), M(60.123, 'dead'), M(62.370, 'heart'), X(62.490, 'boom_soft', -12), M(64.360, 'final'), X(64.430, 'boom', -9),
+  X(65.290, 'impact', -13), X(65.930, 'ticks', -6), X(67.030, 'zap', -7), X(67.674, 'creak', -9), X(67.894, 'whoosh', -1), X(68.064, 'punch', 3),
   X(68.064, 'impact', -5),
 ];
