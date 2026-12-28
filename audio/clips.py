@@ -1,5 +1,6 @@
 """The user's own voice clips, used in place of TTS for set phrases (project/clips/).
-- huss3:   'Huss! Huss! Huss!'  -> every three-huss chant (a six-huss chant plays it twice)
+- huss3:   'Huss! Huss! Huss!'  -> every three-huss chant (a six-huss chant plays it twice). The recording runs on into "you see"
+           after the third huss: `end` cuts it there. The narrator never says "you see".
 - almost3: build-up + 'Almost, almost, almost' -> any line written as 'Almost. Almost. Almost.' (or with "clip": "almost3")
 - patrick: the name 'Patrick' -> every time a line says Patrick
 Onsets are the word starts inside each file (seconds), measured once with onset detection + ASR."""
@@ -7,7 +8,7 @@ import os, numpy as np, librosa
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'project', 'clips')
 CLIPS = {
-    'huss3':   dict(file='huss3.mp3',   words=['Huss!', 'Huss!', 'Huss!'],       onsets=[0.07, 0.33, 0.515], rms_db=-18.0),
+    'huss3':   dict(file='huss3.mp3',   words=['Huss!', 'Huss!', 'Huss!'],       onsets=[0.07, 0.33, 0.515], end=0.69, rms_db=-18.0),
     'almost3': dict(file='almost3.mp3', words=['Almost.', 'Almost.', 'Almost.'], onsets=[2.10, 2.88, 3.60], rms_db=-19.0),
     'patrick': dict(file='patrick.mp3', words=['Patrick'],                     onsets=[0.04], rms_db=-18.5),
 }
@@ -26,6 +27,7 @@ def load(name, sr=24000, peak_db=-1.0):
     if (name, sr) not in _cache:
         c = CLIPS[name]
         y, _ = librosa.load(os.path.join(ROOT, c['file']), sr=sr, mono=True)
+        if 'end' in c: n = int(c['end'] * sr); f = int(0.03 * sr); y = y.copy(); y[n - f:n] *= np.linspace(1, 0, f); y[n:] = 0   # same length, silent tail
         act = y[np.abs(y) > 1e-3]; rms = np.sqrt(np.mean(act ** 2)) if len(act) else 1.0
         y = y * min(10 ** (c.get('rms_db', -19.0) / 20) / (rms + 1e-9), 10 ** (peak_db / 20) / (np.abs(y).max() + 1e-9))
         n = int(0.004 * sr); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n)

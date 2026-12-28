@@ -55,7 +55,7 @@ _h = {}
 def hits():
     if 'h' not in _h:
         import librosa
-        y, _ = librosa.load(os.path.join(SG.FI.ROOT, 'project', 'clips', 'huss3.mp3'), sr=SR, mono=True); a = [0.055, 0.315, 0.500, 0.98]; _h['h'] = [fade(y[int(p * SR):int(min(len(y) / SR, q + .02) * SR)] / (np.abs(y).max() + 1e-9), 0.004, 0.03) for p, q in zip(a, a[1:])]
+        y, _ = librosa.load(os.path.join(SG.FI.ROOT, 'project', 'clips', 'huss3.mp3'), sr=SR, mono=True); a = [0.055, 0.315, 0.500, 0.665]; _h['h'] = [fade(y[int(p * SR):int(min(len(y) / SR, q + .02) * SR)] / (np.abs(y).max() + 1e-9), 0.004, 0.03) for p, q in zip(a, a[1:])]
     return _h['h']
 def shout(i, crowd=1.0):
     """hit number i with a crowd around it (stereo)"""
