@@ -73,11 +73,11 @@
    "id": "cheat",
    "who": "T",
    "text": "No *helping*.",
-   "tone": "deep, menacing giant, annoyed",
-   "fx": "giant",
+   "tone": "deep, menacing giant, annoyed, very clear",
+   "fx": "titan",
    "gap": 0.45,
    "solo": true,
-   "rate": 1.22
+   "rate": 1.05
   },
   {
    "id": "moon",

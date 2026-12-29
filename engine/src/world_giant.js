@@ -52,6 +52,8 @@ export function cityWorld(E, C) {
   const moon = crescent(8); at(moon, 25, 63, -16, root); moon.rotation.y = -0.28;
   // steps: list of times the giant's foot hits the ground; everything is thrown up, near things first
   const air = (t, T, d, h) => { const u = (t - T - d * 0.0035) / (0.34 + h * 0.035); return u > 0 && u < 1 ? h * 4 * u * (1 - u) : 0; };
+  // the towers in front of the stage (between a far camera and the giant) can be taken away
+  const tw = C.towers, m0 = tw.instanceMatrix ? tw.instanceMatrix.array.slice() : null; C.frontTowers = (on) => { if (!m0 || C.front === on) return; C.front = on; const a = tw.instanceMatrix.array; a.set(m0); if (!on) for (let i = 0; i < tw.count; i++) if (m0[i * 16 + 14] > -8) a[i * 16 + 13] = -900; tw.instanceMatrix.needsUpdate = true; };
   const hop = (t, steps, k = 1) => { const f = (d, h) => { let y = 0; for (const T of steps) y = Math.max(y, air(t, T, d, h * k)); return y; }; for (const q of L) { const y = f(q.d, q.h); q.o.position.y = y; q.o.rotation.set(q.s * y * 0.07, q.ry, q.s * y * 0.05); } const y1 = f(30, 3.2), y2 = f(70, 6); C.stands.position.y = y1; C.crowd.position.y = y1 * 1.5; C.towers.position.y = y2; C.speakers.forEach((q, i) => { q.position.y = f(26, 2.6 + i); }); return y1; };
   const M = { root, houses: hs, cars: cs, moon, list: L, hop, air, tip: () => { moon.updateMatrixWorld(true); return moon.localToWorld(moon.userData.tip.clone()); } };
   M.rest = () => { for (const q of L) { q.o.position.y = 0; q.o.rotation.set(0, q.ry, 0); } C.stands.position.y = C.crowd.position.y = C.towers.position.y = 0; C.speakers.forEach((q) => { q.position.y = 0; }); moon.position.set(25, 63, -16); moon.rotation.set(0, -0.28, 0); moon.visible = true; root.visible = true; }; return M;
