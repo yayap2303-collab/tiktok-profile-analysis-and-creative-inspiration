@@ -1,0 +1,188 @@
+{
+ "title": "One Chair Missing",
+ "engine": "fish",
+ "takes": 3,
+ "tail": 0.05,
+ "lines": [
+  {
+   "id": "sit",
+   "who": "A",
+   "text": "SIT! *DOWN*!",
+   "tone": "huge arena announcer, shouting",
+   "gap": 0.04,
+   "solo": true
+  },
+  {
+   "id": "missing",
+   "who": "N",
+   "text": "Eight billion people. One chair *missing*.",
+   "tone": "urgent, dramatic storyteller",
+   "gap": 0.18
+  },
+  {
+   "id": "leaves",
+   "who": "N",
+   "text": "If the music stops and you're still standing... you leave the *planet*.",
+   "tone": "fast, excited, then deadpan",
+   "gap": 0.25
+  },
+  {
+   "id": "full",
+   "who": "N",
+   "text": "The moon is getting pretty *full*.",
+   "tone": "deadpan, funny",
+   "gap": 1.75
+  },
+  {
+   "id": "round",
+   "who": "N",
+   "text": "Round one, I *tripped*. Round two, somebody *fainted*. Round three... I was honestly just *tired*.",
+   "tone": "fast, embarrassed, funny",
+   "gap": 0.9
+  },
+  {
+   "id": "gran",
+   "who": "N",
+   "text": "But the champion is my *grandma*. Sixty-one years. Never even *sweats*.",
+   "tone": "proud, impressed storyteller",
+   "gap": 0.7
+  },
+  {
+   "id": "straight",
+   "who": "G",
+   "text": "Sit up *straight*, sweetie.",
+   "tone": "calm, sweet, a little strict",
+   "gap": 0.25,
+   "solo": true
+  },
+  {
+   "id": "last",
+   "who": "A",
+   "text": "LAST! *CHAIR*!",
+   "tone": "huge arena announcer, shouting",
+   "gap": 0.85,
+   "solo": true
+  },
+  {
+   "id": "two",
+   "who": "N",
+   "text": "Two people left. And one of them used to cut the crust off my *sandwiches*.",
+   "tone": "nervous, sad and funny",
+   "gap": 0.35
+  },
+  {
+   "id": "personal",
+   "who": "G",
+   "text": "Nothing *personal*.",
+   "tone": "sweet but dangerous",
+   "gap": 0.35,
+   "solo": true
+  },
+  {
+   "id": "ran",
+   "who": "N",
+   "text": "I ran. I *jumped*. And I stuck the *landing*!",
+   "tone": "out of breath, building up, triumphant",
+   "gap": 4.0
+  },
+  {
+   "id": "won",
+   "who": "N",
+   "text": "I... beat... *Grandma*?",
+   "tone": "whispering, cannot believe it",
+   "gap": 0.7
+  },
+  {
+   "id": "good",
+   "who": "G",
+   "text": "Oh, good. You found one *too*.",
+   "tone": "cheerful, completely relaxed",
+   "gap": 0.45,
+   "solo": true
+  },
+  {
+   "id": "own",
+   "who": "N",
+   "text": "She brings... her *own*... *chair*.",
+   "tone": "slow, stunned",
+   "gap": 0.55
+  },
+  {
+   "id": "bag",
+   "who": "N",
+   "text": "Sixty-one *years*. And nobody ever checked her *bag*!",
+   "tone": "outraged, funny",
+   "gap": 0.25
+  },
+  {
+   "id": "cando",
+   "who": "C",
+   "text": "You can DO that?!",
+   "tone": "shocked, shouting",
+   "chorus": [
+    "R",
+    "O",
+    "L",
+    "N",
+    "B"
+   ],
+   "gap": 0.28,
+   "solo": true
+  },
+  {
+   "id": "home",
+   "who": "N",
+   "text": "So everybody flew home. With *furniture*.",
+   "tone": "excited storyteller",
+   "gap": 0.12
+  },
+  {
+   "id": "sit2",
+   "who": "A",
+   "text": "SIT! *DOWN*!",
+   "tone": "huge arena announcer, shouting",
+   "gap": 1.1,
+   "solo": true
+  },
+  {
+   "id": "man",
+   "who": "N",
+   "text": "Eight billion people. Eight billion chairs. And *one* man still standing.",
+   "tone": "slow, delighted, building up",
+   "gap": 0.35
+  },
+  {
+   "id": "oh",
+   "who": "A",
+   "text": "Oh... *no*.",
+   "tone": "small, scared, realizing",
+   "gap": 0.35,
+   "solo": true
+  },
+  {
+   "id": "never",
+   "who": "N",
+   "text": "Now the music never *stops*!",
+   "tone": "happy, shouting over a party",
+   "gap": 1.5
+  },
+  {
+   "id": "who",
+   "who": "N",
+   "text": "Wait. Who stops the...",
+   "tone": "suddenly worried, cut off",
+   "gap": 2.5
+  }
+ ],
+ "voices": {
+  "R": {
+   "fish": "9ef1568dbcb041969b70f17a83a2d9a9",
+   "rate": 1.24,
+   "f0": 108
+  },
+  "C": {
+   "rate": 1.0,
+   "f0": 205
+  }
+ }
+}
