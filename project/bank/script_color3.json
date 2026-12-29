@@ -1,0 +1,200 @@
+{
+ "title": "The Boy With One Color, Part 3",
+ "engine": "fish",
+ "takes": 3,
+ "tail": 0.5,
+ "voices": {
+  "S": {
+   "fish": "9ef1568dbcb041969b70f17a83a2d9a9",
+   "rate": 1.08,
+   "f0": 172
+  }
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "He had nine hundred ninety-nine different *colors*. Then he drank *mine*.",
+   "tone": "shocked storyteller, urgent",
+   "gap": 0
+  },
+  {
+   "id": "grow",
+   "who": "A",
+   "text": "One *THOUSAND*!",
+   "tone": "huge arena announcer, shouting",
+   "gap": 0.5,
+   "solo": true
+  },
+  {
+   "id": "stake",
+   "who": "N",
+   "text": "If he wins, nobody hears *music* again.",
+   "tone": "scared, serious storyteller",
+   "gap": 0.75
+  },
+  {
+   "id": "rule",
+   "who": "N",
+   "text": "The song gets faster and *faster*. First one to trip, *loses*.",
+   "tone": "excited sports commentator",
+   "gap": 0.14
+  },
+  {
+   "id": "deaf",
+   "who": "N",
+   "text": "And I'm gray. So I can't even *hear* it.",
+   "tone": "small, worried, funny",
+   "gap": 0.3
+  },
+  {
+   "id": "foot",
+   "who": "N",
+   "text": "So Grandma stepped on my foot. Every... single... *beat*.",
+   "tone": "proud, funny storyteller",
+   "gap": 0.22
+  },
+  {
+   "id": "ow",
+   "who": "N",
+   "text": "Ow! Ow! Ow!",
+   "tone": "in pain, funny, shouting",
+   "gap": 0.1,
+   "solo": true
+  },
+  {
+   "id": "worked",
+   "who": "N",
+   "text": "It *worked*!",
+   "tone": "surprised, very happy",
+   "gap": 0.2
+  },
+  {
+   "id": "cheat",
+   "who": "T",
+   "text": "No *helping*.",
+   "tone": "deep, menacing giant, annoyed",
+   "fx": "giant",
+   "gap": 0.45,
+   "solo": true,
+   "rate": 1.22
+  },
+  {
+   "id": "moon",
+   "who": "N",
+   "text": "He hung my grandma on the *moon*.",
+   "tone": "shocked, outraged",
+   "gap": 0.4
+  },
+  {
+   "id": "rude",
+   "who": "G",
+   "text": "*Rude!*",
+   "tone": "outraged old lady, shouting from far away",
+   "gap": 0.3,
+   "solo": true
+  },
+  {
+   "id": "alone",
+   "who": "N",
+   "text": "No color. No music. No *grandma*.",
+   "tone": "very quiet, sad, lonely, slow",
+   "gap": 0.45
+  },
+  {
+   "id": "step",
+   "who": "N",
+   "text": "Then he took one *step*...",
+   "tone": "whispering, tense",
+   "gap": 0.35
+  },
+  {
+   "id": "jump",
+   "who": "N",
+   "text": "And the entire city *jumped*!",
+   "tone": "amazed, loud",
+   "gap": 0.55
+  },
+  {
+   "id": "beat",
+   "who": "N",
+   "text": "He was so big... he *WAS* the beat!",
+   "tone": "realising, very excited",
+   "gap": 0.55
+  },
+  {
+   "id": "choice",
+   "who": "N",
+   "text": "But a thousand moves means a thousand *choices*.",
+   "tone": "clever, sly, excited",
+   "gap": 3.7
+  },
+  {
+   "id": "one",
+   "who": "N",
+   "text": "I only had *one*.",
+   "tone": "confident, smiling",
+   "gap": 0.2
+  },
+  {
+   "id": "knot",
+   "who": "N",
+   "text": "So his legs picked two at the same *time*.",
+   "tone": "excited, laughing",
+   "gap": 1.3
+  },
+  {
+   "id": "home",
+   "who": "N",
+   "text": "A thousand colors flew *home*!",
+   "tone": "overjoyed, amazed",
+   "gap": 3.0
+  },
+  {
+   "id": "beige",
+   "who": "N",
+   "text": "And underneath? He was... *beige*.",
+   "tone": "whispering, disappointed, funny",
+   "gap": 1.0
+  },
+  {
+   "id": "claps",
+   "who": "S",
+   "text": "Nobody claps for *beige*.",
+   "tone": "tiny, sad, crying",
+   "gap": 0.4,
+   "solo": true
+  },
+  {
+   "id": "cookie",
+   "who": "G",
+   "text": "Sweetie. That's the color of *cookies*.",
+   "tone": "warm, tender, smiling",
+   "gap": 0.45,
+   "solo": true
+  },
+  {
+   "id": "thanks",
+   "who": "N",
+   "text": "Everyone said thank you. With a *color*.",
+   "tone": "happy, moved",
+   "gap": 1.35
+  },
+  {
+   "id": "count",
+   "who": "N",
+   "text": "Nine ninety-*seven*. Nine ninety-*eight*. Nine ninety-*NINE*!",
+   "tone": "counting, more and more greedy and excited",
+   "gap": 0.2,
+   "rate": 1.1
+  },
+  {
+   "id": "more",
+   "who": "N",
+   "text": "Hmm. Just one *more*.",
+   "tone": "dark, sly, greedy whisper",
+   "gap": 0.35,
+   "solo": true
+  }
+ ]
+}
