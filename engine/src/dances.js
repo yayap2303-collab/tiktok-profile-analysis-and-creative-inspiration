@@ -80,6 +80,16 @@ export const D = {
   clap: (b, v = 0) => { const c = Math.abs(S(b * PI)), w = seq(b, 1, [1, -1], 0.7), x = 0.12 + 0.62 * (1 - Math.pow(1 - c, 2)); return { hands: [[-x, 1.52 + 0.1 * v, 1.05, -1, -0.5, 0], [x, 1.52 + 0.1 * v, 1.05, 1, -0.5, 0]], bodyX: 0.26 * w, roll: -4 * w, headZ: 6 * w, bob: -0.18 - 0.10 * hit(b, 5), feet: [[-0.62 + 0.10 * w, 0, 0, -8, w > 0 ? 22 * w : 0], [0.62 + 0.10 * w, 0, 0, 8, w < 0 ? -22 * w : 0]] }; },
   // backwards glide
   glide: (b) => { const f = (o, x) => { const p = mod(b + o, 2); return p < 1 ? [x, 0, lerp(0.42, -0.50, ss(p)), 0, 0] : [x, 0, lerp(-0.50, 0.42, ss(p - 1)), 0, 44 * S((p - 1) * PI)]; }, w = S(b * PI); return { lean: -7, bob: -0.16, armLx: 16 * w, armRx: -16 * w, elL: 20, elR: 20, armLz: -8, armRz: 8, headX: 10, turn: 6 * w, feet: [f(0, -0.46), f(1, 0.46)] }; },
+  // kick line: hop on the beat, the knee lifts first, then the straight kick; legs alternate. `line` = arms rest on the neighbours' shoulders
+  cancan: (b, line = 1, high = 1) => {
+    const k = fl(b), e = mod(b, 1), L = mod(k, 2) === 0, hop = 0.20 * S(clamp(e * 1.05) * PI), knee = S(clamp(e / 0.42) * PI), kick = S(clamp((e - 0.26) / 0.70) * PI) * high;
+    const fr = [lerp(0.34, 0.40, kick), lerp(lerp(0.02, 1.02, knee), 2.15, kick) , lerp(lerp(0.02, 0.62, knee), 1.86, kick), 0, lerp(22 * knee, -62, kick)], st = [0.34, hop * 0.9, -0.06 - 0.14 * kick, 0, 22 * hop * 4], x = (f, s) => [f[0] * s, f[1], f[2], f[3] + s * 5, f[4]];
+    const o = { bob: -0.14 + hop, lean: -11 * kick, headX: 8 * kick, headZ: L ? 7 : -7, turn: L ? 4 : -4, feet: L ? [x(fr, -1), x(st, 1)] : [x(st, -1), x(fr, 1)] };
+    return Object.assign(o, line ? { armLz: -74, armRz: 74, armLx: 30, armRx: 30, elL: 4, elR: 4 } : { hands: [[-1.18, 0.30, 0.42, -1, 0.3, -0.5], [1.18, 0.30, 0.42, 1, 0.3, -0.5]] }); },
+  // riding an invisible horse: ti-ti-ta, reins in front, one arm swings a lasso on every second bar
+  gallop: (b) => {
+    const e = mod(b, 1), j = e < 0.25 ? S(e / 0.25 * PI) * 0.5 : e < 0.5 ? S((e - 0.25) / 0.25 * PI) * 0.5 : S((e - 0.5) / 0.5 * PI), h = 0.40 * j, la = mod(b, 8) >= 4, w = b * PI * 4, r = 0.10 * S(b * PI * 4);
+    return { bob: -0.62 + h, lean: 11 - 7 * j, headX: -8 + 6 * j, turn: 5 * S(b * PI), hands: [[-0.34, 1.02 + r, 1.02, -1, -0.4, 0.1], la ? null : [0.34, 1.02 - r, 1.02, 1, -0.4, 0.1]], armRx: la ? -172 + 16 * S(w) : 0, armRz: la ? 16 + 16 * C(w) : 0, elR: la ? 26 : 0, feet: [[-0.98, h * 0.75, 0.24 - 0.34 * j, -24, 18 * j], [0.98, h * 0.75, 0.24 - 0.34 * j, 24, 18 * j]] }; },
   dab: () => ({ hands: [[-0.10, 2.20, 0.92, -0.6, 0.4, 0.3], null], armRz: 128, armRx: -12, elR: 0, turn: -16, roll: -8, headX: 26, headY: -30, headZ: 10, bob: -0.26, feet: [[-0.86, 0, 0.1, -20, 0], [0.80, 0, 0, 12, 0]] }),
   // stomp-stomp on the beat, heavy
   stomp: (b) => { const e = mod(b, 1), k = fl(b) % 2, up = e > 0.45 ? S((e - 0.45) / 0.55 * PI * 0.5) : 0, d = Math.exp(-e * 6), f = [[-0.66, k ? 0.72 * up : 0, 0.1 + (k ? 0.25 * up : 0), -8, 0], [0.66, k ? 0 : 0.72 * up, 0.1 + (k ? 0 : 0.25 * up), 8, 0]]; return { bob: -0.16 - 0.20 * d + 0.06 * up, armLx: 6 - 20 * up, armRx: 6 - 20 * up, elL: 20 + 30 * up, elR: 20 + 30 * up, armLz: -10, armRz: 10, lean: 6 * d, headX: 8 * d, roll: (k ? 1 : -1) * 4 * up, feet: f }; },

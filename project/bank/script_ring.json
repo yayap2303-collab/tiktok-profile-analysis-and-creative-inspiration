@@ -1,0 +1,31 @@
+{
+ "title": "Pick Up The Phone",
+ "engine": "fish", "takes": 3, "tail": 0.35,
+ "voices": {"R": {"fish": "9ef1568dbcb041969b70f17a83a2d9a9", "rate": 1.24, "f0": 108}, "C": {"rate": 1.0, "f0": 205}},
+ "lines": [
+  {"id": "hands", "who": "R", "text": "Nobody *MOVE*!", "tone": "shouting, angry bank robber", "gap": 0.04, "solo": true},
+  {"id": "silent", "who": "R", "text": "*WHO* forgot to put it on *SILENT*?!", "tone": "shouting, panicking, out of breath", "gap": 1.42, "solo": true},
+  {"id": "rule", "who": "N", "text": "If a phone rings, everyone has to *dance*, until somebody picks *up*.", "tone": "excited storyteller, urgent", "gap": 0.22},
+  {"id": "never", "who": "N", "text": "Just... don't *lose* your phone.", "tone": "serious warning, a little funny", "gap": 0.42},
+  {"id": "barber", "who": "N", "text": "The barber had *one* job.", "tone": "deadpan storyteller", "gap": 0.32},
+  {"id": "goalie", "who": "N", "text": "So did the *goalie*.", "tone": "deadpan storyteller", "gap": 1.62},
+  {"id": "mayor", "who": "N", "text": "And the mayor's ringtone is *Beethoven*.", "tone": "dramatic storyteller", "gap": 1.5},
+  {"id": "mine", "who": "N", "text": "Mine is the fastest song ever *written*.", "tone": "proud, excited", "gap": 2.3},
+  {"id": "free", "who": "N", "text": "It was *free*.", "tone": "shrugging, funny", "gap": 0.06},
+  {"id": "lost", "who": "N", "text": "Today... I couldn't *find* it.", "tone": "quiet, scared", "gap": 2.0},
+  {"id": "gran", "who": "N", "text": "It was Grandma calling. And Grandma never hangs *up*.", "tone": "panicking storyteller, fast", "gap": 0.75},
+  {"id": "fridge", "who": "N", "text": "Not in the *fridge*.", "tone": "out of breath, fast", "gap": 0.2},
+  {"id": "dog", "who": "N", "text": "Not in the *dog*.", "tone": "out of breath, fast", "gap": 0.22},
+  {"id": "hotdog", "who": "N", "text": "Not even in the *hot* dog.", "tone": "out of breath, desperate", "gap": 0.22},
+  {"id": "bridge", "who": "N", "text": "By noon, the bridge had flossed itself to *pieces*.", "tone": "amazed storyteller", "gap": 0.22},
+  {"id": "moon", "who": "N", "text": "At midnight, the *moon* called to complain.", "tone": "dramatic storyteller", "gap": 0.7},
+  {"id": "worm", "who": "N", "text": "Grandma lives two minutes away. By *worm*, that's four *hours*.", "tone": "exhausted, funny", "gap": 2.35},
+  {"id": "finally", "who": "G", "text": "Huss! *Finally*. I can't find my *phone*.", "tone": "cheerful, relieved", "gap": 0.55},
+  {"id": "with", "who": "N", "text": "Grandma... what are you *calling* me with?", "tone": "slow, exhausted, suspicious", "gap": 0.35},
+  {"id": "oh", "who": "G", "text": "Oh *dear*.", "tone": "quiet, embarrassed", "gap": 0.95, "solo": true},
+  {"id": "head", "who": "G", "text": "Well... *yours* is on your *head*.", "tone": "teasing, deadpan", "gap": 0.42, "solo": true},
+  {"id": "quiet", "who": "N", "text": "Silence. Beautiful, beautiful *silence*.", "tone": "whispering, relieved, sleepy", "gap": 2.35},
+  {"id": "yours", "who": "C", "text": "Is that... YOURS?!", "tone": "shocked, shouting", "chorus": ["R", "G", "O", "L", "N"], "gap": 1.1, "solo": true},
+  {"id": "pick", "who": "C", "text": "Pick it UP!", "tone": "shouting, clear", "chorus": ["R", "G", "O", "L", "N"], "gap": 0.12, "solo": true}
+ ]
+}

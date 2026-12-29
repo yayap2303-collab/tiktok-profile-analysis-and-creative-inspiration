@@ -20,7 +20,7 @@ Huss Town: 9:16 story shorts (blocky 3D, English narration) made by code. `READM
 - Framing: faces at 0.35–0.55 of the height, captions at 0.655–0.755. The app covers everything below about 0.80. Captions never cover a face.
 - Neon: `world_neon.js`, coloured side lights, white key light on skin. `E.auras`, `E.grays`, `look.neon`, `look.refl`.
 - Music: a score module is `SECTIONS = {name: function(seconds)}` returning audio arrays (must include `tension` and `riser`), plus `SONGS = {section: dB}` for sung parts. Music cue `stop` is silence. Sound effects over speech need −4 to −7 dB.
-- Voice above music and effects: at least 4–5 dB for every line (`tools/qa/lvl.py`).
+- Voice above music and effects: at least 4–5 dB for every line (`tools/qa/lvl.py`). If single lines are too close to the music, lower it only there: `DUCK = {line id: dB}` in the score module.
 
 ## Checks before a video is finished
 `tools/qa/nt.sh` (contact sheet, prints page errors) → `tools/audio_check.py` (words understood) → `tools/qa/lvl.py` → `tools/qa/finish.sh` (joins, flicker check, packets, loudness, sheet). Look at every flagged cut and at the whole sheet.

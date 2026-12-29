@@ -150,6 +150,8 @@ def main(bdir, score_name='score_snowman', bed=None, bed_start=0.0, out='mix.wav
     if songs: music = music + song_tracks(score, all_cues, songs, dur, level)
     # duck under speech (smoothed)
     d = np.where(speech, 10 ** (DUCK_DB / 20), 1.0)
+    for l in tl['lines']:                                                # score.DUCK = {line id: extra dB under this line}
+        if l.get('id') in getattr(score, 'DUCK', {}): d[int(l['start'] * SR):int(l['end'] * SR)] *= 10 ** (score.DUCK[l['id']] / 20)
     k = int(0.06 * SR); d = np.convolve(d, np.ones(k) / k, mode='same'); music *= d
 
     fx = np.zeros_like(voice)
