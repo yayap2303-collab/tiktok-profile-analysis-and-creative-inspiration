@@ -229,7 +229,7 @@ export class Captions {
   _drawChunk(ctx, t) {
     let c = null; for (const k of this.chunks) { if (t >= k.s && t < k.until) c = k; if (k.s > t) break; }
     if (!c) return; const st = this.style;
-    const fmt = (w) => { let x = w.replace(/[.,;:…]+$/g, '').replace(/^["“]|["”]$/g, ''); if (/^huss/i.test(x)) x = 'HUSS!'; return x.toUpperCase(); };
+    const fmt = (w) => { let x = w.replace(/[.,;:…]+$/g, '').replace(/^["“]|["”]$/g, ''); if (/^huss/i.test(x)) x = /\?$/.test(x) ? 'HUSS?' : 'HUSS!'; return x.toUpperCase(); };
     const gone = (st.gone || []).find((g) => c.s >= g.from && c.s < g.to);      // a letter that is missing from the world is missing here too
     const words = c.words.map(w => ({ s: w.s, txt: fmt(w.w) })); let ai = 0; words.forEach((w, i) => { if (t >= w.s) ai = i; });
     const huss = words.some(w => w.txt === 'HUSS!'), base = (st.size || 78) * (huss ? 1.45 : 1);

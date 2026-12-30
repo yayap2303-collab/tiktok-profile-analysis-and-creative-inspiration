@@ -288,7 +288,7 @@ def main(script_path, outdir):
                     if prof.get('fish'): yy = level(trim(shift(FI.passage([dict(ln, text=' '.join(ws), say=None)], prof['fish'], lambda y: asr_words(asr, y), takes=S.get('takes', 3), f0=prof.get('f0', 205.0))[0][0][0], prof['rate'])))
                     else: yy = norm(trim(shift(koko(tts, re.sub(r"\bMe\b", 'me', ' '.join(ws)), sid, ln.get('speed', prof['speed'])), prof['rate'])), -2.0)
                     at, aw = asr_words(asr, yy); asr_parts.append(at); wl = align_caption_words(ws, aw, len(yy)/SR)
-                for w in wl: words.append({'w': w['w'], 's': round(w['s'] + tpos, 3), 'e': round(w['e'] + tpos, 3)})
+                for w in wl: words.append({'w': w['w'].replace('*', ''), 's': round(w['s'] + tpos, 3), 'e': round(w['e'] + tpos, 3)})
                 ys.append(yy); ys.append(np.zeros(int(0.03*SR), np.float32)); tpos += len(yy)/SR + 0.03
             y = np.concatenate(ys[:-1]); asr_text = ' '.join(asr_parts)
         elif ln.get('huss'):

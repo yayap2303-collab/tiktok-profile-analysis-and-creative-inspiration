@@ -1,0 +1,258 @@
+{
+ "title": "In this town, everything you DRAW comes to LIFE… and I CAN'T draw ✏️😭",
+ "caption": "In this town, everything you draw comes to life… and I can't draw ✏️😭 what should I draw next? 👇 #inthistown #roblox #robloxanimation #storytime #drawing #plottwist #fyp #huss",
+ "engine": "fish",
+ "takes": 4,
+ "tail": 0.95,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, everything you draw comes to *life*.",
+   "tone": "excited storyteller"
+  },
+  {
+   "id": "cant",
+   "who": "N",
+   "text": "And I can't *draw*.",
+   "tone": "deadpan, embarrassed",
+   "gap": 0.14
+  },
+  {
+   "id": "what",
+   "who": "L",
+   "text": "What is *that*?!",
+   "tone": "disgusted, shocked",
+   "gap": 0.22
+  },
+  {
+   "id": "dog",
+   "who": "N",
+   "text": "That's my *dog*.",
+   "tone": "proud, a little hurt",
+   "gap": 0.1
+  },
+  {
+   "id": "lisa",
+   "who": "N",
+   "text": "Lisa drew a *unicorn*.",
+   "tone": "amazed",
+   "gap": 0.62
+  },
+  {
+   "id": "car",
+   "who": "N",
+   "text": "Patrick drew a *sports* *car*.",
+   "tone": "impressed",
+   "gap": 0.14
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "The mayor drew himself some *hair*.",
+   "tone": "amused",
+   "gap": 0.18
+  },
+  {
+   "id": "bike",
+   "who": "N",
+   "text": "I drew a *bike*.",
+   "tone": "proud",
+   "gap": 0.72
+  },
+  {
+   "id": "mom",
+   "who": "N",
+   "text": "I drew my mom some *flowers*.",
+   "tone": "sweet",
+   "gap": 0.8
+  },
+  {
+   "id": "bit",
+   "who": "N",
+   "text": "They *bit* her.",
+   "tone": "deadpan",
+   "gap": 0.16
+  },
+  {
+   "id": "two",
+   "who": "N",
+   "text": "Then I drew another *me*.",
+   "tone": "sneaky, clever",
+   "gap": 0.55
+  },
+  {
+   "id": "school",
+   "who": "N",
+   "text": "He goes to school for me *now*.",
+   "tone": "smug",
+   "gap": 0.14
+  },
+  {
+   "id": "roll",
+   "who": "O",
+   "text": "Next. *Huss*?",
+   "tone": "bored teacher calling names",
+   "gap": 0.14
+  },
+  {
+   "id": "here",
+   "who": "N",
+   "text": "Huss! Huss! Huss!",
+   "huss": 3,
+   "gap": 0.06
+  },
+  {
+   "id": "noticed",
+   "who": "N",
+   "text": "Nobody *noticed*.",
+   "tone": "whispered secret, amused",
+   "gap": 0.1
+  },
+  {
+   "id": "dragon",
+   "who": "N",
+   "text": "But then Lisa drew a *dragon*.",
+   "tone": "worried",
+   "gap": 0.36
+  },
+  {
+   "id": "good",
+   "who": "N",
+   "text": "And Lisa is really, *really* good.",
+   "tone": "nervous",
+   "gap": 0.16
+  },
+  {
+   "id": "ate",
+   "who": "N",
+   "text": "It ate the *school*.",
+   "tone": "shocked",
+   "gap": 1.0
+  },
+  {
+   "id": "yay",
+   "who": "C",
+   "text": "Yaaay!",
+   "chorus": [
+    "B",
+    "L",
+    "B",
+    "L"
+   ],
+   "tone": "children cheering happily",
+   "gap": 0.1
+  },
+  {
+   "id": "pizza",
+   "who": "N",
+   "text": "Then it ate the *pizza* place.",
+   "tone": "shocked, faster",
+   "gap": 0.1
+  },
+  {
+   "id": "noo",
+   "who": "C",
+   "text": "Nooo!",
+   "chorus": [
+    "B",
+    "L",
+    "G",
+    "O"
+   ],
+   "tone": "crowd screaming in despair",
+   "gap": 0.1
+  },
+  {
+   "id": "army",
+   "who": "N",
+   "text": "So our best artists drew an *army*.",
+   "tone": "heroic",
+   "gap": 0.14
+  },
+  {
+   "id": "lunch",
+   "who": "N",
+   "text": "The dragon called it *lunch*.",
+   "tone": "deadpan",
+   "gap": 0.42
+  },
+  {
+   "id": "left",
+   "who": "N",
+   "text": "One pencil *survived*.",
+   "tone": "tense, quiet",
+   "gap": 0.8
+  },
+  {
+   "id": "kid",
+   "who": "N",
+   "text": "And one *artist*.",
+   "tone": "nervous",
+   "gap": 0.16
+  },
+  {
+   "id": "doom",
+   "who": "O",
+   "text": "We're *doomed*.",
+   "tone": "hopeless",
+   "gap": 0.24
+  },
+  {
+   "id": "scary",
+   "who": "N",
+   "text": "So I drew the *scariest* knight in the world.",
+   "tone": "determined, epic",
+   "gap": 0.16
+  },
+  {
+   "id": "that",
+   "who": "L",
+   "text": "What is *that*?!",
+   "tone": "horrified",
+   "gap": 1.1
+  },
+  {
+   "id": "knight",
+   "who": "N",
+   "text": "That's a *knight*.",
+   "tone": "hurt, defensive",
+   "gap": 0.1
+  },
+  {
+   "id": "look1",
+   "who": "N",
+   "text": "The dragon looked at *him*.",
+   "tone": "slow, tense",
+   "gap": 0.4
+  },
+  {
+   "id": "look2",
+   "who": "N",
+   "text": "And he looked *back*.",
+   "tone": "slow, tense",
+   "gap": 0.34
+  },
+  {
+   "id": "wed",
+   "who": "N",
+   "text": "They got married on *Sunday*.",
+   "tone": "happy, matter of fact",
+   "gap": 1.15
+  },
+  {
+   "id": "baby",
+   "who": "N",
+   "text": "The babies are *beautiful*.",
+   "tone": "forced smile, lying politely",
+   "gap": 0.4
+  },
+  {
+   "id": "next",
+   "who": "N",
+   "text": "So, what should I draw *next*?",
+   "tone": "cheeky, inviting",
+   "gap": 0.75
+  }
+ ]
+}

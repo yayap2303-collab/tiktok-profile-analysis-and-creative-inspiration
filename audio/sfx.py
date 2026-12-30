@@ -1286,3 +1286,41 @@ def fump(vel=1.0, f=170):
 SFX.update({'keychunk': lambda: normalize(keychunk(), 0.95), 'keyslam': lambda: normalize(keychunk(48, 1.2, 0.0, 1.8), 0.95), 'keyclick': lambda: normalize(keychunk(210, 0.3, 0.09, 0.2), 0.7), 'poof': lambda: normalize(poof(), 0.85), 'rattle': lambda: normalize(rattle(), 0.7), 'capoff': lambda: normalize(capoff(), 0.85),
             'scurry': lambda: normalize(scurry(), 0.55), 'bonk': lambda: normalize(bonk(), 0.6), 'fw1': lambda: normalize(firework(0), 0.9), 'fw2': lambda: normalize(firework(1), 0.85), 'fw3': lambda: normalize(firework(2, False), 0.9), 'pile': lambda: normalize(pile(), 0.95),
             'fump': lambda: normalize(fump(), 0.7), 'fump2': lambda: normalize(fump(f=215), 0.7), 'fump3': lambda: normalize(fump(f=270), 0.7)})
+
+
+# ---------------- everything you draw comes to life: crayons, paper, a whale, a kiss, a dragon with an upset stomach ----------------
+def crayon(dur=0.8, rate=13.0, vel=1.0, seed=501):
+    """a wax crayon that goes back and forth on paper"""
+    t = T(dur); n = len(t); g = np.abs(np.sin(np.pi * rate / 2 * t)) ** 0.7; y = bp(noise(dur, 'white', seed=seed)[:n], 900, 3800) * g + bp(noise(dur, 'pink', seed=seed + 1)[:n], 240, 900) * g * 0.8
+    return y * np.minimum(1, t / 0.02) * np.clip((dur - t) / 0.04, 0, 1) * vel
+
+
+def pageflip(vel=1.0, seed=511, dur=0.34):
+    """a big sheet of paper is turned"""
+    t = T(dur); n = len(t); g = t / dur; r = np.random.default_rng(seed); y = bp(noise(dur, 'white', seed=seed)[:n], 700, 6500) * np.sin(np.pi * g) ** 1.4 * (0.55 + 0.45 * np.sin(2 * np.pi * (18 + 40 * g) * t))
+    for _ in range(9): i = int(r.uniform(.05, .8) * n); k = min(int(.006 * SR), n - i); y[i:i + k] += hp(noise(.02, seed=seed + 3), 1800)[:k] * r.uniform(.3, .9)
+    return y * vel
+
+
+def whale_call(vel=1.0, dur=1.25):
+    t = T(dur); g = t / dur; f = 190 * 2 ** (1.35 * np.sin(np.pi * np.clip(g * 1.15, 0, 1)) - 0.5 * g) * (1 + 0.02 * np.sin(2 * np.pi * 7 * t)); ph = 2 * np.pi * np.cumsum(f) / SR
+    y = (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)) * np.minimum(1, t / 0.06) * np.clip((dur - t) / 0.4, 0, 1); return reverb(y, 1.6, 0.35) * vel
+
+
+def kiss(vel=1.0):
+    t = T(0.30); f = 900 + 2600 * (t / 0.2) ** 2; y = bp(noise(0.30, 'white', seed=521)[:len(t)], 1400, 5200) * np.clip(t / 0.18, 0, 1) ** 2 * (t < 0.19) * 0.5 + np.sin(2 * np.pi * np.cumsum(f) / SR) * (t < 0.19) * np.clip(t / 0.19, 0, 1) ** 2 * 0.35
+    k = T(0.10); p_ = np.sin(2 * np.pi * np.cumsum(1500 * np.exp(-k * 26) + 260) / SR) * np.exp(-k / 0.018) * 1.4; i = int(0.19 * SR); m = min(len(p_), len(y) - i); y[i:i + m] += p_[:m]; return reverb(y, 0.5, 0.12) * vel
+
+
+def slower(y, k):
+    """the same sound from a much bigger animal: k times slower and lower"""
+    y = np.asarray(y); m = y if y.ndim == 1 else y.mean(axis=0); return np.interp(np.arange(0, len(m) - 1, 1 / k), np.arange(len(m)), m)
+
+
+def vroom(vel=1.0, dur=0.85):
+    t = T(dur); g = t / dur; f = 62 * 2 ** (1.5 * np.clip(g / 0.45, 0, 1) - 0.9 * np.clip((g - 0.55) / 0.45, 0, 1)); ph = np.cumsum(f) / SR; y = (2 * (ph % 1) - 1) + 0.6 * (2 * ((ph * 1.5) % 1) - 1) + 0.25 * noise(dur, 'white', seed=531)[:len(t)]
+    return reverb(sat(lp(y, 1500) * 1.8, 1.8) * np.minimum(1, t / 0.03) * np.clip((dur - t) / 0.2, 0, 1), 0.6, 0.12) * vel
+
+
+SFX.update({'crayon': lambda: normalize(crayon(), 0.7), 'crayon_s': lambda: normalize(crayon(0.34, 17), 0.7), 'flip': lambda: normalize(pageflip(), 0.7), 'whale': lambda: normalize(whale_call(), 0.8), 'kiss': lambda: normalize(kiss(), 0.8), 'vroom': lambda: normalize(vroom(), 0.8), 'moo_s': lambda: normalize(moo(dur=0.62), 0.8),
+            'gulp_giant': lambda: normalize(reverb(slower(gulp(), 1.7), 0.8, 0.14), 0.9), 'burp_giant': lambda: normalize(reverb(slower(burp(dur=0.62), 1.45), 1.2, 0.2), 0.95), 'crunch_giant': lambda: normalize(reverb(slower(crunch(seed=541, dur=0.34, n_=9), 1.6), 0.9, 0.16), 0.95), 'burp_s': lambda: normalize(slower(burp(dur=0.40), 0.55), 0.7)})
