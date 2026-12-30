@@ -88,8 +88,8 @@
   {
    "id": "won",
    "who": "N",
-   "text": "I... beat... *Grandma*?",
-   "tone": "whispering, cannot believe it",
+   "text": "I beat... *Grandma*?",
+   "tone": "quiet, stunned, cannot believe it, speaking clearly",
    "gap": 0.7
   },
   {
