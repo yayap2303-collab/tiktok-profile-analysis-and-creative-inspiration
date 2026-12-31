@@ -1,0 +1,216 @@
+{
+ "title": "Everyone has a MAGIC REMOTE… mine only turns on the SUBTITLES 📺😭",
+ "caption": "Everyone has a magic remote… mine only does subtitles 📺😭 what would YOUR subtitle say right now? 👇 #roblox #robloxanimation #storytime #plottwist #subtitles #funny #fyp #huss",
+ "engine": "fish",
+ "takes": 4,
+ "tail": 1.35,
+ "voices": {
+  "P": {
+   "fish": "9ef1568dbcb041969b70f17a83a2d9a9",
+   "rate": 1.06,
+   "f0": 115
+  },
+  "Q": {
+   "fish": "9ef1568dbcb041969b70f17a83a2d9a9",
+   "rate": 1.62,
+   "f0": 230
+  }
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "Lisa just stopped a falling *piano*.",
+   "tone": "excited, amazed, fast",
+   "gap": 0.0
+  },
+  {
+   "id": "tv",
+   "who": "N",
+   "text": "With a TV *remote*.",
+   "tone": "impressed, whispering",
+   "gap": 0.1
+  },
+  {
+   "id": "pa",
+   "who": "N",
+   "text": "Grandpa's remote can *rewind*.",
+   "tone": "quick, amused",
+   "gap": 0.75
+  },
+  {
+   "id": "cake",
+   "who": "O",
+   "text": "Best cake *ever*!",
+   "tone": "delighted, mouth full",
+   "gap": 0.35
+  },
+  {
+   "id": "cake2",
+   "who": "O",
+   "text": "Best cake *ever*!",
+   "tone": "delighted, mouth full",
+   "gap": 0.6
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "Mine only does *subtitles*.",
+   "tone": "deadpan, disappointed",
+   "gap": 0.35
+  },
+  {
+   "id": "think",
+   "who": "N",
+   "text": "They tell me what people really *think*.",
+   "tone": "mysterious, telling a secret",
+   "gap": 1.1
+  },
+  {
+   "id": "hat",
+   "who": "L",
+   "text": "I love your *hat*!",
+   "tone": "sweet, fake friendly",
+   "gap": 0.55
+  },
+  {
+   "id": "soup",
+   "who": "G",
+   "text": "Fresh *soup*!",
+   "tone": "proud, singing it",
+   "gap": 1.2
+  },
+  {
+   "id": "dog",
+   "who": "N",
+   "text": "And then there's the *dog*.",
+   "tone": "uneasy, suspicious",
+   "gap": 1.15
+  },
+  {
+   "id": "mayor",
+   "who": "N",
+   "text": "Then the new *mayor* arrived.",
+   "tone": "suspicious, slower",
+   "gap": 1.6
+  },
+  {
+   "id": "meet",
+   "who": "P",
+   "text": "I can't wait to *meet* you all!",
+   "tone": "charming politician, big smile",
+   "gap": 0.2
+  },
+  {
+   "id": "hold",
+   "who": "N",
+   "text": "Hold on. *Meat*?",
+   "tone": "confused, alarmed",
+   "gap": 1.15
+  },
+  {
+   "id": "nice",
+   "who": "L",
+   "text": "Relax. He's *lovely*!",
+   "tone": "cheerful, naive",
+   "gap": 0.25
+  },
+  {
+   "id": "cute",
+   "who": "P",
+   "text": "What a cute little *remote*.",
+   "tone": "slow, creepy, very close, smiling",
+   "gap": 1.3
+  },
+  {
+   "id": "suit",
+   "who": "N",
+   "text": "Then he unzipped *himself*.",
+   "tone": "horrified whisper",
+   "gap": 0.85
+  },
+  {
+   "id": "pause",
+   "who": "L",
+   "text": "Pause! *Pause*!",
+   "tone": "panicking, shouting",
+   "gap": 1.7
+  },
+  {
+   "id": "rew",
+   "who": "O",
+   "text": "*Rewind*!",
+   "tone": "panicking, shouting",
+   "gap": 0.75
+  },
+  {
+   "id": "yours",
+   "who": "P",
+   "text": "And yours does… *subtitles*?",
+   "say": "And yours does... subtitles?",
+   "tone": "mocking, amused monster",
+   "fx": "stone",
+   "gap": 0.7,
+   "rate": 1.18
+  },
+  {
+   "id": "ha",
+   "who": "P",
+   "text": "Ha! Ha! *Ha*!",
+   "tone": "laughing loudly, evil giant laugh",
+   "fx": "stone",
+   "gap": 0.1,
+   "rate": 1.12
+  },
+  {
+   "id": "set",
+   "who": "N",
+   "text": "But nobody ever checks the *settings*.",
+   "tone": "sly, confident, smirking",
+   "gap": 0.35
+  },
+  {
+   "id": "size",
+   "who": "N",
+   "text": "Small. Medium. Large. *Planet*.",
+   "tone": "counting up slowly, each word bigger, triumphant at the end",
+   "gap": 0.3,
+   "pause": 0.34
+  },
+  {
+   "id": "crush",
+   "who": "N",
+   "text": "Flattened by his own *words*.",
+   "tone": "deadpan, satisfied",
+   "gap": 1.4
+  },
+  {
+   "id": "sorry",
+   "who": "Q",
+   "text": "*Sorry*.",
+   "tone": "tiny, ashamed, sweet",
+   "gap": 0.55
+  },
+  {
+   "id": "hungry",
+   "who": "N",
+   "text": "Poor guy skipped *breakfast*.",
+   "tone": "amused, warm",
+   "gap": 0.95
+  },
+  {
+   "id": "yum",
+   "who": "Q",
+   "text": "Mmm! *Fresh*!",
+   "tone": "tiny, happy, mouth full",
+   "gap": 0.25
+  },
+  {
+   "id": "you",
+   "who": "N",
+   "text": "Oh, and it works on *you*, too.",
+   "tone": "sly, close to the listener",
+   "gap": 1.2
+  }
+ ]
+}
