@@ -1,0 +1,254 @@
+{
+ "title": "In this town, NOBODY is allowed to BLINK… and my eyes are SO dry 👀🗿",
+ "caption": "In this town, nobody is allowed to blink 👀🗿 be honest… did YOU close your eyes at the end? 👇 #inthistown #roblox #robloxanimation #storytime #dontblink #plottwist #fyp #huss",
+ "engine": "fish",
+ "takes": 4,
+ "tail": 0.8,
+ "voices": {
+  "S": {
+   "fish": "9ef1568dbcb041969b70f17a83a2d9a9",
+   "rate": 1.24,
+   "f0": 95
+  }
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "In this town, nobody's allowed to *blink*.",
+   "tone": "excited storyteller"
+  },
+  {
+   "id": "why",
+   "who": "N",
+   "text": "Because when nobody's looking, the statue *moves*.",
+   "tone": "mysterious, excited",
+   "gap": 0.12
+  },
+  {
+   "id": "last",
+   "who": "N",
+   "text": "Last time, we all blinked at *once*.",
+   "tone": "dramatic",
+   "gap": 0.22
+  },
+  {
+   "id": "hat",
+   "who": "N",
+   "text": "Now our school is his *hat*.",
+   "tone": "deadpan",
+   "gap": 0.42
+  },
+  {
+   "id": "mom",
+   "who": "B",
+   "text": "Hi, *mom*!",
+   "tone": "shouting happily from far away",
+   "gap": 0.12
+  },
+  {
+   "id": "gran",
+   "who": "N",
+   "text": "My grandma hasn't blinked since *March*.",
+   "tone": "proud, impressed",
+   "gap": 0.22
+  },
+  {
+   "id": "four",
+   "who": "N",
+   "text": "My record is four *seconds*.",
+   "tone": "embarrassed",
+   "gap": 0.24
+  },
+  {
+   "id": "night",
+   "who": "N",
+   "text": "And tonight, everyone's at the fireworks... except *me*.",
+   "tone": "nervous",
+   "gap": 0.24
+  },
+  {
+   "id": "once",
+   "who": "N",
+   "text": "I blinked *once*.",
+   "tone": "nervous whisper, very quiet",
+   "gap": 0.3
+  },
+  {
+   "id": "twice",
+   "who": "N",
+   "text": "*Twice*.",
+   "tone": "nervous, scared",
+   "gap": 0.5
+  },
+  {
+   "id": "sand",
+   "who": "N",
+   "text": "Hey! That's my *sandwich*!",
+   "tone": "outraged",
+   "gap": 0.4
+  },
+  {
+   "id": "where",
+   "who": "N",
+   "text": "Wait. Where did he *go*?",
+   "tone": "confused, scared",
+   "gap": 0.36
+  },
+  {
+   "id": "found",
+   "who": "N",
+   "text": "*Found* him.",
+   "tone": "deadpan, unimpressed",
+   "gap": 0.4
+  },
+  {
+   "id": "more",
+   "who": "N",
+   "text": "And the harder I tried, the more I *blinked*.",
+   "tone": "panicking, fast",
+   "gap": 0.28
+  },
+  {
+   "id": "nose",
+   "who": "N",
+   "text": "Then my nose started to *tickle*.",
+   "tone": "worried, holding back a sneeze",
+   "gap": 0.6
+  },
+  {
+   "id": "open",
+   "who": "N",
+   "text": "And nobody can sneeze with their eyes *open*.",
+   "tone": "horrified, realizing",
+   "gap": 0.16
+  },
+  {
+   "id": "achoo",
+   "who": "N",
+   "text": "Ah... aah... *achoo*!",
+   "tone": "building up to a huge sneeze",
+   "gap": 0.2
+  },
+  {
+   "id": "gone",
+   "who": "N",
+   "text": "He was *gone*.",
+   "tone": "whispering, terrified",
+   "gap": 1.25
+  },
+  {
+   "id": "tap",
+   "who": "N",
+   "text": "Then something tapped me on the *shoulder*.",
+   "tone": "terrified, slow",
+   "gap": 0.22
+  },
+  {
+   "id": "bless",
+   "who": "S",
+   "text": "Bless... *you*.",
+   "tone": "shy, soft, gentle",
+   "gap": 0.3,
+   "fx": "stone"
+  },
+  {
+   "id": "talk",
+   "who": "N",
+   "text": "You can *talk*?!",
+   "tone": "shocked, shouting",
+   "gap": 0.16
+  },
+  {
+   "id": "dont",
+   "who": "S",
+   "text": "Please don't *look* at me.",
+   "tone": "shy, embarrassed, soft",
+   "gap": 0.3,
+   "fx": "stone"
+  },
+  {
+   "id": "shy",
+   "who": "S",
+   "text": "I'm very *shy*.",
+   "tone": "shy, embarrassed, whispering",
+   "gap": 0.14,
+   "fx": "stone"
+  },
+  {
+   "id": "star",
+   "who": "N",
+   "text": "And we *stared* at him, day and *night*.",
+   "tone": "guilty, realizing",
+   "gap": 0.24
+  },
+  {
+   "id": "need",
+   "who": "S",
+   "text": "And I need the *bathroom*.",
+   "tone": "desperate, embarrassed",
+   "gap": 0.26,
+   "fx": "stone"
+  },
+  {
+   "id": "since",
+   "who": "N",
+   "text": "Since *when*?",
+   "tone": "confused",
+   "gap": 0.14
+  },
+  {
+   "id": "date",
+   "who": "S",
+   "text": "*1726*.",
+   "tone": "in pain, holding it in",
+   "gap": 0.24,
+   "fx": "stone",
+   "say": "Seventeen twenty-six.",
+   "hear": "1726."
+  },
+  {
+   "id": "every",
+   "who": "N",
+   "text": "Everybody, close your *eyes*!",
+   "tone": "shouting to a crowd, urgent",
+   "gap": 0.24
+  },
+  {
+   "id": "some",
+   "who": "S",
+   "text": "Someone is still *watching*.",
+   "tone": "desperate, whispering",
+   "gap": 0.6,
+   "fx": "stone"
+  },
+  {
+   "id": "you",
+   "who": "N",
+   "text": "Oh no. It's *you*.",
+   "tone": "slowly realizing, talking to the viewer",
+   "gap": 0.3
+  },
+  {
+   "id": "close",
+   "who": "N",
+   "text": "Close your eyes. *Hurry*!",
+   "tone": "urgent, begging the viewer",
+   "gap": 0.14
+  },
+  {
+   "id": "beach",
+   "who": "N",
+   "text": "And now we live at the *beach*.",
+   "tone": "cheerful, deadpan",
+   "gap": 1.5
+  },
+  {
+   "id": "pat",
+   "who": "N",
+   "text": "Nobody told *Patrick*.",
+   "tone": "deadpan, amused",
+   "gap": 0.3
+  }
+ ]
+}

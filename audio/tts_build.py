@@ -161,6 +161,12 @@ def line_fx(y, fx, seed=0):
         return norm(room(d, 2.2, 0.45, seed), -2.0), 1 / r
     if fx == 'titan':   # a friendly giant: deep and roomy but every word stays clear
         r = 0.80; d = norm(shift(y, r), -2.0); return norm(room(d, 2.0, 0.30, seed), -2.0), 1 / r
+    if fx == 'stone':   # a shy stone giant: almost normal speed, an octave of rumble under every word, a town square around him, no long tail
+        r = 0.90; d = norm(shift(y, r), -2.0); sub = librosa.effects.pitch_shift(d, sr=SR, n_steps=-12, res_type='soxr_hq')
+        from scipy.signal import butter, sosfilt
+        sub = sosfilt(butter(2, 420, 'lowpass', fs=SR, output='sos'), sub).astype(np.float32); d = norm(d + 0.55 * sub, -2.0)
+        y = room(d, 1.5, 0.20, seed); n = min(len(y), len(d) + int(0.22 * SR)); y = y[:n].copy(); f = int(0.20 * SR); y[-f:] *= np.linspace(1, 0, f) ** 1.5
+        return norm(y, -2.0), 1 / r
     if fx == 'door':    # a talking machine door: metal throat, small loudspeaker, a hall behind it
         n = np.arange(len(y)); y0 = norm(y, -2.0); ring = y0 * (0.62 + 0.38 * np.sign(np.sin(2 * np.pi * 58 * n / SR))); comb = ring.copy()
         for ms, g in ((4.3, .55), (8.6, .30), (12.9, .16)): d = int(ms * SR / 1000); comb[d:] += g * ring[:-d]
