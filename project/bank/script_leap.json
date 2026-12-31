@@ -1,0 +1,189 @@
+{
+ "title": "At midnight everyone JUMPS into the new year… and I CAN'T jump 🎆😭",
+ "caption": "At midnight, everyone jumps into the new year… I missed it by one toe 🎆😭 what do YOU think happens in February?? 👇 #newyear #2027 #roblox #robloxanimation #storytime #plottwist #funny #fyp #huss",
+ "engine": "fish",
+ "takes": 4,
+ "tail": 1.35,
+ "voices": {
+  "V": {
+   "fish": "9ef1568dbcb041969b70f17a83a2d9a9",
+   "rate": 1.0,
+   "f0": 105
+  },
+  "R": {
+   "fish": "802e3bc2b27e49c2995d23ef70e6ac89",
+   "rate": 1.06,
+   "f0": 150
+  }
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "At midnight, everyone *jumps* into the new year.",
+   "tone": "excited, amazed, fast",
+   "gap": 0.0
+  },
+  {
+   "id": "rule",
+   "who": "N",
+   "text": "Miss it, and you fall *between* the years.",
+   "tone": "dark warning, quieter",
+   "gap": 0.15
+  },
+  {
+   "id": "best",
+   "who": "N",
+   "text": "This is my *best* jump.",
+   "tone": "trying to sound proud",
+   "gap": 1.0
+  },
+  {
+   "id": "gran",
+   "who": "G",
+   "text": "Bend your *knees*, sweetie!",
+   "tone": "cheerful sports coach, calling out",
+   "gap": 1.3
+  },
+  {
+   "id": "ten",
+   "who": "N",
+   "text": "Ten seconds *left*.",
+   "tone": "nervous, whispering",
+   "gap": 1.1
+  },
+  {
+   "id": "count",
+   "who": "C",
+   "text": "Three! Two! *One!*",
+   "tone": "shouting, happy",
+   "gap": 0.55,
+   "chorus": [
+    "N",
+    "L",
+    "B",
+    "G",
+    "O"
+   ]
+  },
+  {
+   "id": "gma",
+   "who": "N",
+   "text": "Grandma *made* it.",
+   "tone": "impressed, quick",
+   "gap": 0.65
+  },
+  {
+   "id": "gpa",
+   "who": "N",
+   "text": "Grandpa made it. He was *asleep*.",
+   "tone": "impressed, then deadpan",
+   "gap": 0.45
+  },
+  {
+   "id": "toe",
+   "who": "N",
+   "text": "I missed it by one *toe*.",
+   "tone": "deadpan, disappointed",
+   "gap": 1.25
+  },
+  {
+   "id": "dec",
+   "who": "N",
+   "text": "Welcome to December *thirty-second*.",
+   "tone": "awed, slow, quiet",
+   "gap": 2.1
+  },
+  {
+   "id": "all",
+   "who": "N",
+   "text": "Everyone who ever missed a midnight is *stuck* here.",
+   "tone": "mysterious, telling a secret",
+   "gap": 0.45
+  },
+  {
+   "id": "cave",
+   "who": "V",
+   "text": "Me *oversleep*.",
+   "tone": "grumpy caveman, sad",
+   "gap": 0.4
+  },
+  {
+   "id": "shower",
+   "who": "R",
+   "text": "I was in the *shower*!",
+   "tone": "embarrassed, defending himself",
+   "gap": 0.35
+  },
+  {
+   "id": "out",
+   "who": "V",
+   "text": "Only one way out. The *leap* year.",
+   "tone": "caveman, dramatic, low",
+   "gap": 0.7
+  },
+  {
+   "id": "frog",
+   "who": "N",
+   "text": "The leap year is a *frog*?",
+   "tone": "shocked, does not believe it",
+   "gap": 1.9
+  },
+  {
+   "id": "four",
+   "who": "V",
+   "text": "Come every four years. *Jump!*",
+   "tone": "caveman, urgent, shouting at the end",
+   "gap": 0.35
+  },
+  {
+   "id": "again",
+   "who": "N",
+   "text": "Jumping. My *favorite*.",
+   "tone": "sarcastic, dry",
+   "gap": 0.4
+  },
+  {
+   "id": "fly",
+   "who": "N",
+   "text": "It thought I was a *fly*.",
+   "tone": "surprised, squeezed",
+   "gap": 1.7
+  },
+  {
+   "id": "stop",
+   "who": "N",
+   "text": "Hey! That was my *stop*!",
+   "tone": "shouting from far away",
+   "gap": 1.9
+  },
+  {
+   "id": "only",
+   "who": "N",
+   "text": "It only stops in twenty twenty-*eight*.",
+   "tone": "flat, dizzy",
+   "gap": 1.3
+  },
+  {
+   "id": "plastic",
+   "who": "N",
+   "text": "Everything here still has the *plastic* on.",
+   "tone": "amazed, whispering",
+   "gap": 0.9
+  },
+  {
+   "id": "paper",
+   "who": "N",
+   "text": "So I read what happens in *your* year.",
+   "tone": "curious, then worried",
+   "gap": 1.8
+  },
+  {
+   "id": "feb",
+   "who": "N",
+   "text": "My advice? Skip *February*.",
+   "tone": "deadly serious, quiet",
+   "gap": 0.7
+  }
+ ]
+}

@@ -1409,3 +1409,46 @@ def meow(vel=1.0, dur=0.62, f0=560.0):
 
 
 SFX.update({'pianocrash': lambda: normalize(pianocrash(), 0.95), 'zipper': lambda: normalize(zipper(), 0.7), 'meow': lambda: normalize(meow(), 0.6), 'meow2': lambda: normalize(meow(f0=690.0, dur=0.45), 0.5)})
+
+
+def croak(vel=1.0, big=0.0, two=True):
+    """rib-bit: a throat that rattles through two resonances; big > 0 makes the frog as large as a bus"""
+    k = 1 - 0.52 * min(1, big); st = 1 + 0.75 * big
+    def part(d, r0, r1, f1, f2, seed):
+        d = d * st; t = T(d); n = len(t); u = t / d; rate = (r0 + (r1 - r0) * u) * (1 - 0.40 * min(1, big)); x = (np.cumsum(rate) / SR) % 1.0; a = np.exp(-x * 4.2) * np.minimum(1, x / 0.03)
+        w = np.cumsum((f1 * (1 + 0.22 * u)) * k * np.ones(n)) / SR; y = a * (np.sin(2 * np.pi * w) + 0.7 * np.sin(2 * np.pi * w * f2 / f1) + 0.25 * np.sin(2 * np.pi * w * 3.1)); y += a * bp(noise(d, seed=seed), 500 * k, 2600 * k)[:n] * 0.35
+        return sat(y * 1.8, 1.4) * np.sin(np.pi * np.clip(u, 0, 1)) ** 0.45
+    a = part(0.24, 46, 62, 430, 1180, 5); gap = np.zeros(int(0.045 * st * SR)); y = np.concatenate([a, gap, part(0.13, 70, 58, 640, 1500, 6) * 0.95]) if two else a
+    if big: t = np.arange(len(y)) / SR; y = y + sat(np.sin(2 * np.pi * 52 * t) * 1.5, 1.2) * np.abs(lp(np.abs(y), 14)) * 0.9 * big
+    return reverb(np.concatenate([y, np.zeros(int(0.15 * SR))]), 0.5 + 0.9 * big, 0.10 + 0.10 * big) * vel
+
+
+def quack(vel=1.0, f=215.0, dur=0.22, big=0.0):
+    """a rubbery nose voice that starts hard and falls; big > 0 for a duck of eleven metres"""
+    t = T(dur); n = len(t); u = t / dur; k = 1 - 0.50 * min(1, big); fr = f * (1.16 - 0.34 * u + 0.05 * np.sin(2 * np.pi * 23 * t)); ph = np.cumsum(fr) / SR; y = 2 * (ph % 1.0) - 1; y = y * (0.72 + 0.28 * np.sin(2 * np.pi * ph * 0.5))
+    o = bp(y, 780 * k, 1350 * k) * 1.7 + bp(y, 2100 * k, 3100 * k) * 1.1 + lp(y, 420 * k) * 0.35 + bp(noise(dur, seed=71), 900 * k, 3600 * k)[:n] * 0.12
+    y = sat(o / (np.max(np.abs(o)) + 1e-9) * 2.4, 1.5) * np.minimum(1, t / 0.008) * np.clip((dur - t) / (0.30 * dur), 0, 1) ** 0.8
+    if big: y = y + sat(np.sin(2 * np.pi * np.cumsum(fr * 0.5) / SR) * 2, 1.4) * np.exp(-t / 0.5) * 0.55 * big
+    return reverb(np.concatenate([y, np.zeros(int((0.1 + 0.6 * big) * SR))]), 0.4 + 1.6 * big, 0.08 + 0.18 * big) * vel
+
+
+def crinkle(vel=1.0, dur=1.0, seed=61, dens=130, up=0.0):
+    """stiff plastic film: hundreds of tiny snaps in different sizes"""
+    r = np.random.default_rng(seed); n = int(dur * SR); y = np.zeros((2, n))
+    for t0 in np.sort(r.uniform(0, dur * 0.95, int(dens * dur))):
+        if r.random() > (0.45 + 0.55 * np.sin(t0 * 21 + seed) ** 2) * (1 - up + up * t0 / dur + 0.15): continue
+        L = int(r.uniform(0.0015, 0.010) * SR); i = int(t0 * SR); b = bp(r.standard_normal(L + 400), r.uniform(1400, 3200), r.uniform(5200, 13000))[200:200 + L] * expdec(L, L / SR / 3.2) * r.uniform(0.15, 1.0) ** 1.6; p = r.uniform(0.25, 0.75); m = min(L, n - i); y[0, i:i + m] += b[:m] * (1 - p); y[1, i:i + m] += b[:m] * p
+    y += np.stack([bp(noise(dur, seed=seed + s), 3000, 9000)[:n] for s in (1, 2)]) * 0.012 * (0.5 + 0.5 * np.sin(np.arange(n) / SR * 26) ** 2)
+    return reverb(y, 0.35, 0.08) * vel
+
+
+def blowout(vel=1.0):
+    """a party blower: it shoots out with a toot and rolls up again"""
+    d = 0.42; t = T(d); n = len(t); f = np.interp(t, [0, .03, .13, .20, .38, d], [300, 470, 560, 520, 330, 290]); ph = 2 * np.pi * np.cumsum(f * (1 + .012 * np.sin(2 * np.pi * 31 * t))) / SR
+    y = sum(np.sin(k * ph) / k ** .55 for k in range(1, 14)); y = sat(bp(y / np.max(np.abs(y)) * 2.4, 420, 4200), 1.4) * np.interp(t, [0, .012, .14, .20, .36, d], [0, 1, .9, .55, .30, 0]); y += bp(noise(d, seed=77), 1500, 7000)[:n] * np.interp(t, [0, .02, .13, .20, .30, d], [0, .5, .15, .10, .35, 0])
+    for q in range(9): i = int((.21 + .019 * q) * SR); L = min(int(.004 * SR), n - i); y[i:i + L] += expdec(L, .001) * (.5 if q % 2 else -.5)
+    return reverb(np.concatenate([y, np.zeros(int(.1 * SR))]), 0.4, 0.10) * vel
+
+
+SFX.update({'croak': lambda: normalize(croak(), 0.75), 'croak_big': lambda: normalize(croak(big=0.8), 0.95), 'croak_low': lambda: normalize(croak(big=1.0, two=False), 0.9), 'quack': lambda: normalize(quack(), 0.7), 'quack_giant': lambda: normalize(quack(f=104.0, dur=0.95, big=1.0), 0.98),
+            'crinkle': lambda: normalize(crinkle(), 0.6), 'crinkle_long': lambda: normalize(crinkle(dur=1.9, seed=62, dens=170, up=0.6), 0.7), 'blowout': lambda: normalize(blowout(), 0.8)})
