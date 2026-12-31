@@ -1366,3 +1366,46 @@ def gush(vel=1.0, dur=1.15, seed=641):
 
 SFX.update({'stonemove': lambda: normalize(stonemove(), 0.95), 'stonemove2': lambda: normalize(stonemove(seed=602, dur=0.42), 0.95), 'stonemove_s': lambda: normalize(stonemove(seed=603, dur=0.30, big=0.7), 0.85), 'lid': lambda: normalize(lidclick(), 0.8),
             'gulls': lambda: normalize(gulls(), 0.7), 'shutters': lambda: normalize(shutters(), 0.8), 'gush': lambda: normalize(gush(), 0.85)})
+
+
+def _string(f, dur, seed, br=1.0):
+    """one low piano string: slightly stretched partials, a hard hammer"""
+    t = T(dur); r = np.random.default_rng(seed); y = np.zeros(len(t))
+    for k in range(1, 15):
+        fk = f * k * np.sqrt(1 + 0.0005 * k * k)
+        if fk < 9000: y += np.sin(2 * np.pi * fk * t + r.uniform(0, 6)) * np.exp(-t / (1.5 / (0.6 + 0.42 * k))) * br ** k / k ** 0.85
+    return y
+
+
+def pianocrash(vel=1.0, seed=701):
+    """a grand piano hits the street: wood, every string at once, a few last keys"""
+    out = np.zeros((2, int(2.3 * SR))); r = np.random.default_rng(seed)
+    for i, f in enumerate([41, 46, 52, 58, 65, 73, 87, 98, 110, 139, 155, 185, 208, 247, 311, 370, 466, 622]):
+        y = _string(f * r.uniform(.985, 1.015), 2.0, seed + i, 0.94); place(out, pan(y / (np.max(np.abs(y)) + 1e-9) * r.uniform(.5, 1) * .34, r.uniform(-.7, .7)), r.uniform(0, .045))
+    t = T(0.6); n = len(t); w = lp(noise(0.6, 'brown', seed=seed)[:n], 240); w /= np.max(np.abs(w)) + 1e-9; c = bp(noise(0.6, seed=seed + 1)[:n], 700, 5200); c /= np.max(np.abs(c)) + 1e-9
+    place(out, pan(w * np.exp(-t / .13) * 1.5 + c * np.exp(-t / .05) * .8 + np.sin(2 * np.pi * (52 * t - 14 * t * t)) * np.exp(-t / .16) * 1.4, 0), 0)
+    for i in range(14):
+        q = T(0.09); f = r.uniform(300, 1500); y = np.sin(2 * np.pi * f * q) * np.exp(-q / .012) + bp(noise(0.09, seed=seed + 40 + i)[:len(q)], 900, 6000) * np.exp(-q / .008); place(out, pan(y * r.uniform(.12, .3), r.uniform(-.8, .8)), .06 + r.uniform(0, .55))
+    for d, f in ((.86, 988), (1.12, 740), (1.50, 1245)): y = _string(f, 0.7, int(f), 0.7); place(out, pan(y / np.max(np.abs(y)) * .20, .25), d)
+    return reverb(out, 1.3, 0.2) * vel
+
+
+def zipper(dur=0.95, vel=1.0, seed=721):
+    """a very long zipper, faster and higher towards the end"""
+    t = T(dur); n = len(t); u = t / dur; ph = np.cumsum(46 + 120 * u ** 1.3) / SR; tick = np.exp(-(ph % 1.0) * 5.5); nz = noise(dur, seed=seed)[:n]; y = np.zeros(n); B = 24
+    for i in range(B):
+        a, b = i * n // B, (i + 1) * n // B; f = 1300 + 3300 * (i / B); w = np.clip(1 - np.abs((np.arange(n) - (a + b) / 2) / (n / B)), 0, 1); y += bp(nz, f * .72, f * 1.5) * w
+    y /= np.max(np.abs(y)) + 1e-9; y = y * tick * np.minimum(1, t / .03) * np.clip((dur - t) / .03, 0, 1) + .25 * np.sin(2 * np.pi * np.cumsum(500 + 1500 * u) / SR) * tick * .5
+    return reverb(np.stack([y, np.roll(y, 160)]), 0.4, 0.10) * vel
+
+
+def meow(vel=1.0, dur=0.62, f0=560.0):
+    """m-ee-a-ow: a buzzy voice through moving formants"""
+    t = T(dur); n = len(t); u = t / dur; f = f0 * (1 + .42 * np.sin(np.pi * np.clip(u * 1.15, 0, 1)) - .20 * u) * (1 + .012 * np.sin(2 * np.pi * 7 * t)); ph = 2 * np.pi * np.cumsum(f) / SR; y = np.zeros(n)
+    F1 = np.interp(u, [0, .12, .45, .8, 1], [320, 420, 1050, 700, 380]); F2 = np.interp(u, [0, .12, .45, .8, 1], [1500, 2700, 1900, 1200, 850])
+    for k in range(1, 15):
+        fk = f * k; g = np.exp(-((fk - F1) / 330) ** 2) + .8 * np.exp(-((fk - F2) / 420) ** 2) + .25 * np.exp(-((fk - 3900) / 700) ** 2) + .03; y += np.sin(k * ph) * g / k ** .35
+    y *= np.minimum(1, t / .07) * np.clip((dur - t) / .16, 0, 1); return reverb(np.stack([y, np.roll(y, 90)]), 0.5, 0.12) * vel
+
+
+SFX.update({'pianocrash': lambda: normalize(pianocrash(), 0.95), 'zipper': lambda: normalize(zipper(), 0.7), 'meow': lambda: normalize(meow(), 0.6), 'meow2': lambda: normalize(meow(f0=690.0, dur=0.45), 0.5)})
