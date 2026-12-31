@@ -1,0 +1,189 @@
+{
+ "title": "Every house here can RUN… mine is still a BABY 🏠👟🍼",
+ "caption": "Every house on my street can run… mine still has a pacifier 🏠🍼😭 did you spot his MOM in the first second? 👇 #roblox #robloxanimation #storytime #plottwist #funny #fyp #huss",
+ "engine": "fish",
+ "takes": 4,
+ "tail": 1.95,
+ "voices": {
+  "H": {
+   "fish": "ee2fa25a56364be9a80d0028eecc6ea4",
+   "rate": 1.32,
+   "f0": 360
+  },
+  "M": {
+   "fish": "001262690f2a4eea84aa764cc536df24",
+   "rate": 1.16,
+   "f0": 150
+  },
+  "D": {
+   "fish": "b0f79e4bac084142a2ca8266bd959ae5",
+   "rate": 1.2,
+   "f0": 90
+  }
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "Every house on my street can *run*.",
+   "tone": "excited, amazed, fast",
+   "gap": 0.0
+  },
+  {
+   "id": "milk",
+   "who": "N",
+   "text": "Out of milk? Your house jogs to the store.",
+   "tone": "cheerful, matter of fact",
+   "gap": 0.2
+  },
+  {
+   "id": "baby",
+   "who": "N",
+   "text": "Mine still has a *pacifier*.",
+   "tone": "deadpan, embarrassed",
+   "gap": 0.35
+  },
+  {
+   "id": "goo",
+   "who": "H",
+   "text": "Goo goo! Gaa!",
+   "tone": "happy baby babble, squealing, cute",
+   "gap": 0.45,
+   "hear": "goo goo ga"
+  },
+  {
+   "id": "car",
+   "who": "N",
+   "text": "It ate my *car*.",
+   "tone": "tired parent, deadpan",
+   "gap": 0.75
+  },
+  {
+   "id": "slow",
+   "who": "N",
+   "text": "Cute. But at night, somebody hunts the slow ones.",
+   "tone": "dark warning, quieter",
+   "gap": 0.3
+  },
+  {
+   "id": "dozer",
+   "who": "T",
+   "text": "I eat slow houses... for *breakfast*.",
+   "tone": "deep, slow, evil and hungry",
+   "gap": 0.45,
+   "fx": "giant",
+   "rate": 1.22,
+   "squeeze": 1.11
+  },
+  {
+   "id": "gran",
+   "who": "G",
+   "text": "Run, sweetie, *run*!",
+   "tone": "shouting from far away, panicked",
+   "gap": -0.15
+  },
+  {
+   "id": "stand",
+   "who": "N",
+   "text": "Run? It learned to *sit* on Tuesday.",
+   "tone": "panicked, fast",
+   "gap": 0.2
+  },
+  {
+   "id": "stroll",
+   "who": "N",
+   "text": "So I bought the biggest stroller they had.",
+   "tone": "determined, out of breath",
+   "gap": 0.35
+  },
+  {
+   "id": "weigh",
+   "who": "N",
+   "text": "Do not ask me how much a *kitchen* weighs.",
+   "tone": "struggling, out of breath",
+   "gap": 0.6
+  },
+  {
+   "id": "wall",
+   "who": "N",
+   "text": "Dead end.",
+   "tone": "whispering, scared",
+   "gap": 1.1
+  },
+  {
+   "id": "took",
+   "who": "N",
+   "text": "Then he stole the pacifier. Big *mistake*.",
+   "tone": "slow, ominous whisper",
+   "gap": 0.9
+  },
+  {
+   "id": "heard",
+   "who": "N",
+   "text": "Someone downtown *heard* that.",
+   "tone": "awed whisper",
+   "gap": 1.75
+  },
+  {
+   "id": "tower",
+   "who": "N",
+   "text": "I thought that was a skyscraper. That's the baby's *mom*.",
+   "tone": "awed, amazed",
+   "gap": 0.75
+  },
+  {
+   "id": "who",
+   "who": "M",
+   "text": "Who made my baby *cry*?",
+   "tone": "furious mother, thundering",
+   "gap": 0.6,
+   "fx": "giant"
+  },
+  {
+   "id": "toy",
+   "who": "N",
+   "text": "Now he hangs over the crib.",
+   "tone": "satisfied, smug",
+   "gap": 1.25
+  },
+  {
+   "id": "you",
+   "who": "M",
+   "text": "And who are *you*?",
+   "tone": "suspicious, menacing, quick",
+   "gap": 0.6,
+   "fx": "giant"
+  },
+  {
+   "id": "sit",
+   "who": "N",
+   "text": "The... babysitter?",
+   "tone": "tiny, terrified, hopeful",
+   "gap": 0.0
+  },
+  {
+   "id": "dad",
+   "who": "N",
+   "text": "So... where's *dad*?",
+   "tone": "curious, casual, small talk",
+   "gap": 0.65
+  },
+  {
+   "id": "out",
+   "who": "M",
+   "text": "He went out for *milk*. Nine years ago.",
+   "tone": "bitter, sighing",
+   "gap": 0.35,
+   "fx": "giant"
+  },
+  {
+   "id": "line",
+   "who": "D",
+   "text": "Sorry. The *line* was long.",
+   "tone": "out of breath, guilty",
+   "gap": 0.9,
+   "fx": "giant",
+   "rate": 1.28
+  }
+ ]
+}

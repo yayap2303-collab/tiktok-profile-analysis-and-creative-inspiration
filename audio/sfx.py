@@ -1452,3 +1452,104 @@ def blowout(vel=1.0):
 
 SFX.update({'croak': lambda: normalize(croak(), 0.75), 'croak_big': lambda: normalize(croak(big=0.8), 0.95), 'croak_low': lambda: normalize(croak(big=1.0, two=False), 0.9), 'quack': lambda: normalize(quack(), 0.7), 'quack_giant': lambda: normalize(quack(f=104.0, dur=0.95, big=1.0), 0.98),
             'crinkle': lambda: normalize(crinkle(), 0.6), 'crinkle_long': lambda: normalize(crinkle(dur=1.9, seed=62, dens=170, up=0.6), 0.7), 'blowout': lambda: normalize(blowout(), 0.8)})
+
+
+# ---------------------------------------------------------------- the house that is still a baby
+def _vowel(f0, dur, f1, f2, f3, seed=0, rough=0.0, breath=0.05):
+    """a small voice: a buzzing source through three moving formants (f0, f1, f2, f3 are arrays over the whole length)"""
+    n = len(f0); r = np.random.default_rng(seed); jit = 1 + 0.006 * lp(r.standard_normal(n), 30) * 8; ph = np.cumsum(f0 * jit) / SR; src = 2 * (ph % 1.0) - 1
+    if rough: src = src * (1 - rough + rough * np.sign(np.sin(np.pi * ph)) * 0.5 + rough * 0.5)
+    src = src + breath * r.standard_normal(n) * 2; out = np.zeros(n); B = 512; idx = np.arange(0, n + B, B)   # overlapping blocks, every block has its own filters
+    w = np.hanning(2 * B); S = np.concatenate([np.zeros(B), src, np.zeros(2 * B)]); O = np.zeros(len(S)); fr = np.fft.rfftfreq(2 * B, 1 / SR)
+    for i in idx:
+        k = min(n - 1, i); H = sum(g / (1 + ((fr - f) / bw) ** 2) for f, bw, g in ((f1[k], 90, 1.0), (f2[k], 130, 0.75), (f3[k], 220, 0.42), (4600, 500, 0.12))) + 0.015
+        seg = S[i:i + 2 * B]
+        if len(seg) < 2 * B: break
+        O[i:i + 2 * B] += np.fft.irfft(np.fft.rfft(seg * w) * H, 2 * B)
+    return O[B:B + n]
+
+
+def wail(vel=1.0):
+    """a house cries for its pacifier: two long waaahs with a gasp between them"""
+    def one(d, a, b, seed):
+        t = T(d); n = len(t); u = t / d; f0 = np.interp(u, [0, .10, .22, .75, 1], [a * .72, a, b, b * .95, a * .72]) * (1 + 0.045 * np.sin(2 * np.pi * 8.5 * t) * np.clip((u - .15) / .2, 0, 1)); op = np.clip(t / 0.13, 0, 1)
+        y = _vowel(f0, d, 480 + 560 * op, 900 + 700 * op, 3300 + 0 * t, seed, 0.28, 0.07); return y / (np.max(np.abs(y)) + 1e-9) * np.interp(u, [0, .05, .8, 1], [0, 1, .92, 0]) * (0.86 + 0.14 * np.sin(2 * np.pi * 8.5 * t))
+    a = one(0.88, 395, 500, 811); b = one(0.70, 420, 545, 812); br = bp(noise(0.10, seed=813), 900, 4200)[:int(.10 * SR)] * np.hanning(int(.10 * SR)) * 0.35; y = np.concatenate([a, br, b]); t = np.arange(len(y)) / SR
+    e = np.abs(lp(np.abs(y), 12)); y = sat(y * 1.5, 1.3) + 0.35 * sat(np.sin(2 * np.pi * np.cumsum(np.interp(t, [0, .2, .88, 1.1, 1.68], [100, 125, 105, 132, 98])) / SR) * 2, 1.2) * e * 2
+    return reverb(np.concatenate([y, np.zeros(int(0.5 * SR))]), 1.5, 0.22) * vel
+
+
+def giggle(vel=1.0, n=6, seed=821):
+    """a baby laughs"""
+    y = np.zeros(int((0.15 * n + 0.25) * SR)); r = np.random.default_rng(seed)
+    for i in range(n):
+        d = 0.095 + 0.02 * r.random(); t = T(d); u = t / d; top = (640, 760, 820, 730, 640, 560)[i % 6]; f0 = top * (0.80 + 0.32 * np.sin(np.pi * u ** 0.7)); v = _vowel(f0, d, 980 + 0 * t, 1750 + 0 * t, 3500 + 0 * t, seed + i, 0.0, 0.16)
+        v = v / (np.max(np.abs(v)) + 1e-9) * np.sin(np.pi * np.clip(u, 0, 1)) ** 0.6 * (1 - 0.09 * i); k = int((0.143 * i + 0.01 * r.random()) * SR); y[k:k + len(v)] += v
+    return reverb(y, 0.5, 0.12) * vel
+
+
+def suck(vel=1.0):
+    """rubber between two gums: squeak, squeak"""
+    y = np.zeros(int(0.42 * SR))
+    for k, (a, b, d) in enumerate(((760, 1180, .085), (1120, 700, .10))):
+        t = T(d); f = a * (b / a) ** (t / d); ph = 2 * np.pi * np.cumsum(f) / SR; v = (np.sin(ph) + 0.45 * np.sin(2 * ph + 1.2 * np.sin(ph)) + 0.2 * np.sin(3 * ph)) * np.sin(np.pi * t / d) ** 0.7; v += bp(noise(d, seed=831 + k), 1800, 6000)[:len(t)] * np.sin(np.pi * t / d) * 0.18; i = int((0.0, 0.16)[k] * SR); y[i:i + len(v)] += v
+    p = T(.02); y[int(.27 * SR):int(.27 * SR) + len(p)] += np.sin(2 * np.pi * 420 * p) * np.exp(-p / .004) * 0.8
+    return reverb(y, 0.3, 0.08) * vel
+
+
+def backup(vel=1.0, n=3):
+    """beep, beep, beep: a big machine goes backwards"""
+    y = np.zeros(int((0.286 * n + 0.1) * SR)); t = T(0.17); b = lp(np.sign(np.sin(2 * np.pi * 1180 * t)) + 0.4 * np.sin(2 * np.pi * 2360 * t), 4200) * np.minimum(1, t / .004) * np.clip((0.17 - t) / .02, 0, 1)
+    for i in range(n): k = int(0.286 * i * SR); y[k:k + len(b)] += b
+    return reverb(y, 0.5, 0.12) * vel
+
+
+def diesel(vel=1.0, dur=1.6, seed=841):
+    """an old engine that is hungry"""
+    n = int(dur * SR); r = np.random.default_rng(seed); t = np.arange(n) / SR; y = np.zeros(n + SR); q = 0.0; j = 0
+    while q < dur:
+        d = 0.09; p = T(d); k = int(q * SR); v = np.sin(2 * np.pi * 58 * p * (1 + .5 * np.exp(-p / .012))) * np.exp(-p / .028) * (1.0 if j % 4 else 1.35) + lp(r.standard_normal(len(p)), 420) * np.exp(-p / .020) * 1.6 + bp(r.standard_normal(len(p)), 1500, 3600) * np.exp(-p / .006) * 0.16; y[k:k + len(v)] += v; q += (1 / 19.0) * (1 + 0.05 * r.standard_normal()); j += 1
+    y = sat(y[:n] * 1.1, 1.3) + 0.25 * lp(2 * ((t * 38) % 1.0) - 1, 260); return reverb(y * np.interp(t, [0, .10, dur - .35, dur], [0, 1, .9, 0]), 0.6, 0.12) * vel
+
+
+def clank(vel=1.0, seed=851):
+    """iron on iron"""
+    r = np.random.default_rng(seed); y = np.zeros(int(0.8 * SR))
+    for at, f, g in ((0.0, 410, 1.0), (0.075, 655, 0.55), (0.17, 520, 0.28)):
+        t = T(0.6); v = sum(a * np.sin(2 * np.pi * f * m * t + r.uniform(0, 6)) * np.exp(-t / d) for m, a, d in ((1, 1, .16), (2.31, .8, .12), (2.94, .55, .10), (4.17, .5, .07), (5.46, .35, .05), (7.3, .25, .03))); v += bp(noise(0.6, seed=seed), 2000, 8000)[:len(t)] * np.exp(-t / .006) * 1.4; k = int(at * SR); y[k:k + len(v)] += v[:len(y) - k] * g
+    return reverb(y, 0.7, 0.16) * vel
+
+
+def carlock(vel=1.0):
+    """beep-beep, somewhere inside a belly"""
+    y = np.zeros(int(0.5 * SR)); t = T(0.10); b = (np.sign(np.sin(2 * np.pi * 740 * t)) + np.sign(np.sin(2 * np.pi * 932 * t))) * np.minimum(1, t / .004) * np.clip((.10 - t) / .012, 0, 1)
+    for q in (0.0, 0.24): k = int(q * SR); y[k:k + len(b)] += b
+    return reverb(lp(y, 1500) + 0.4 * bp(y, 500, 1100), 0.35, 0.30) * vel
+
+
+def skid(vel=1.0, dur=0.62, seed=861):
+    """four wheels stop, the stroller does not"""
+    t = T(dur); n = len(t); r = np.random.default_rng(seed); y = np.zeros(n)
+    for f, g in ((980, 1.0), (1420, .8), (2130, .5), (2900, .25)): fm = f * (1 + .05 * lp(r.standard_normal(n), 14) * 9 - .10 * t / dur); y += g * np.sin(2 * np.pi * np.cumsum(fm) / SR + 1.4 * lp(r.standard_normal(n), 300) * 3)
+    y = sat(y * 0.8, 1.5) + bp(r.standard_normal(n), 900, 3800) * 0.35; return reverb(y * np.interp(t, [0, .03, dur * .6, dur], [0, 1, .85, 0]), 0.5, 0.12) * vel
+
+
+def blinds(vel=1.0):
+    """two blinds fly up in the middle of the night"""
+    y = np.zeros(int(0.75 * SR)); q = 0.0; gap = 0.030
+    for i in range(17):
+        d = T(0.05); f = 1500 + 90 * i; v = (bp(noise(0.05, seed=870 + i), f, f * 2.4)[:len(d)] * 1.6 + 0.5 * np.sin(2 * np.pi * (300 + 22 * i) * d)) * np.exp(-d / .007); k = int(q * SR); y[k:k + len(v)] += v * (0.5 + 0.03 * i); q += gap; gap *= 0.955
+    d = T(0.22); v = bp(noise(0.22, seed=899), 500, 5000)[:len(d)] * np.exp(-d / .020) * 2.2 + np.sin(2 * np.pi * 190 * d) * np.exp(-d / .035); k = int(q * SR); m = min(len(v), len(y) - k); y[k:k + m] += v[:m]
+    return reverb(y, 0.9, 0.18) * vel
+
+
+def flies(vel=1.0, dur=1.5):
+    """nine-year-old milk has friends"""
+    t = T(dur); n = len(t); y = np.zeros((2, n))
+    for f, a, b, s in ((196, 2.1, 0.0, 0), (233, 1.6, 2.0, 1), (178, 2.7, 4.0, 2)):
+        near = 0.35 + 0.65 * (0.5 + 0.5 * np.sin(2 * np.pi * a * t / 2 + b)) ** 2; fr = f * (1 + .05 * np.sin(2 * np.pi * a * t / 2 + b + 1.2) + .02 * np.sin(2 * np.pi * 9 * t + s)); ph = np.cumsum(fr) / SR; v = bp(2 * (ph % 1.0) - 1, 180, 4200) * near; p = 0.5 + 0.4 * np.sin(2 * np.pi * a * t / 2 + b + .6); y += np.stack([v * (1 - p), v * p])
+    return y * np.interp(t, [0, .08, dur - .2, dur], [0, 1, .9, 0]) * vel
+
+
+SFX.update({'wail': lambda: normalize(wail(), 0.98), 'giggle': lambda: normalize(giggle(), 0.72), 'suck': lambda: normalize(suck(), 0.6), 'backup': lambda: normalize(backup(), 0.62), 'diesel': lambda: normalize(diesel(), 0.8), 'clank': lambda: normalize(clank(), 0.85),
+            'carlock': lambda: normalize(carlock(), 0.7), 'skid': lambda: normalize(skid(), 0.8), 'blinds': lambda: normalize(blinds(), 0.85), 'flies': lambda: normalize(flies(), 0.5)})
