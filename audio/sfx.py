@@ -1324,3 +1324,45 @@ def vroom(vel=1.0, dur=0.85):
 
 SFX.update({'crayon': lambda: normalize(crayon(), 0.7), 'crayon_s': lambda: normalize(crayon(0.34, 17), 0.7), 'flip': lambda: normalize(pageflip(), 0.7), 'whale': lambda: normalize(whale_call(), 0.8), 'kiss': lambda: normalize(kiss(), 0.8), 'vroom': lambda: normalize(vroom(), 0.8), 'moo_s': lambda: normalize(moo(dur=0.62), 0.8),
             'gulp_giant': lambda: normalize(reverb(slower(gulp(), 1.7), 0.8, 0.14), 0.9), 'burp_giant': lambda: normalize(reverb(slower(burp(dur=0.62), 1.45), 1.2, 0.2), 0.95), 'crunch_giant': lambda: normalize(reverb(slower(crunch(seed=541, dur=0.34, n_=9), 1.6), 0.9, 0.16), 0.95), 'burp_s': lambda: normalize(slower(burp(dur=0.40), 0.55), 0.7)})
+
+
+# ---------------------------------------------------------------- the statue that only moves when nobody looks
+def stonemove(vel=1.0, dur=0.50, seed=601, big=1.0):
+    """tons of stone snap into a new pose while your eyes are shut: a short grind and one heavy thud"""
+    t = T(dur); n = len(t); g = bp(noise(dur, 'brown', seed=seed)[:n], 160, 1500); g = g / (np.max(np.abs(g)) + 1e-9); r = np.random.default_rng(seed)
+    e = np.where(t < 0.10, t / 0.10, np.exp(-(t - 0.10) / 0.05)); y = g * e * (0.62 + 0.38 * np.sign(np.sin(2 * np.pi * (46 + 120 * t) * t))) * 0.9; out = np.zeros(int(1.3 * SR)); out[:n] += y; b = boom(1.1, 104, 36, 1.0, 0.45)[0][:int(1.1 * SR)]; i = int(0.09 * SR); out[i:i + len(b)] += b * 1.05 * big
+    for k in range(9): j = int((0.12 + r.uniform(0, .34)) * SR); m = int(0.016 * SR); out[j:j + m] += bp(noise(0.03, seed=seed + 5 + k)[:m], 900, 5200) * expdec(m, 0.003) * r.uniform(.12, .38)
+    return reverb(np.stack([out, np.roll(out, 190)]), 1.0, 0.16) * vel
+
+
+def lidclick(vel=1.0):
+    """an eyelid, heard from the inside: a soft wet flick"""
+    t = T(0.13); f = 300 * np.exp(-t * 11) + 95; y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.026) + bp(noise(0.13, 'pink', seed=611)[:len(t)], 700, 3600) * np.exp(-t / 0.010) * 1.2 + bp(noise(0.13, 'pink', seed=612)[:len(t)], 1500, 5200) * np.exp(-((t - 0.07) / 0.012) ** 2) * 0.35
+    return y * vel
+
+
+def gulls(vel=1.0, seed=621):
+    """two seagulls"""
+    out = np.zeros((2, int(1.7 * SR)))
+    for i, (t0, d, f0, p) in enumerate(((0.0, .34, 1250, -.5), (.38, .24, 1180, -.4), (.66, .20, 1120, -.35), (.95, .32, 1420, .55), (1.30, .22, 1330, .5))):
+        t = T(d); g = t / d; f = f0 * (1 + 0.42 * np.sin(np.pi * np.clip(g * 1.25, 0, 1)) - 0.16 * g); ph = 2 * np.pi * np.cumsum(f) / SR; y = (np.sin(ph) + .55 * np.sin(2 * ph) + .32 * np.sin(3 * ph)) * (1 + .35 * np.sin(2 * np.pi * 34 * t)) * np.sin(np.pi * g) ** .55; place(out, pan(y * .5, p), t0)
+    return reverb(out, 1.5, 0.3) * vel
+
+
+def shutters(vel=1.0, seed=631):
+    """a whole street closes its window shutters"""
+    out = np.zeros((2, int(1.1 * SR))); r = np.random.default_rng(seed)
+    for i in range(9):
+        t = T(0.12); f = r.uniform(280, 520); y = np.sin(2 * np.pi * f * t) * np.exp(-t / .013) + .6 * np.sin(2 * np.pi * f * 2.7 * t) * np.exp(-t / .007) + bp(noise(0.12, seed=seed + i)[:len(t)], 600, 4200) * np.exp(-t / .006) * .9; place(out, pan(y * r.uniform(.55, 1), r.uniform(-.8, .8)), i * .055 + r.uniform(0, .03))
+    return reverb(out, 0.7, 0.16) * vel
+
+
+def gush(vel=1.0, dur=1.15, seed=641):
+    """a lot of water, all at once"""
+    t = T(dur); n = len(t); w = bp(noise(dur, 'pink', seed=seed)[:n], 260, 5200); w = w / (np.max(np.abs(w)) + 1e-9); lo = lp(noise(dur, 'brown', seed=seed + 1)[:n], 300); lo = lo / (np.max(np.abs(lo)) + 1e-9); e = np.minimum(1, t / 0.16) * np.clip((dur - t) / 0.35, 0, 1); y = (w * (0.75 + .25 * np.sin(2 * np.pi * 9 * t + 2 * np.sin(2 * np.pi * 2.3 * t))) + lo * .8) * e; r = np.random.default_rng(seed)
+    for _ in range(26): i = int(r.uniform(.05, .85) * n); m = int(.05 * SR); q = np.arange(m) / SR; f = r.uniform(420, 1500); k = min(m, n - i); y[i:i + k] += (np.sin(2 * np.pi * (f * q + f * 4 * q * q)) * np.exp(-q / .014))[:k] * r.uniform(.12, .34)
+    return reverb(np.stack([y, np.roll(y, 310)]), 0.9, 0.16) * vel
+
+
+SFX.update({'stonemove': lambda: normalize(stonemove(), 0.95), 'stonemove2': lambda: normalize(stonemove(seed=602, dur=0.42), 0.95), 'stonemove_s': lambda: normalize(stonemove(seed=603, dur=0.30, big=0.7), 0.85), 'lid': lambda: normalize(lidclick(), 0.8),
+            'gulls': lambda: normalize(gulls(), 0.7), 'shutters': lambda: normalize(shutters(), 0.8), 'gush': lambda: normalize(gush(), 0.85)})

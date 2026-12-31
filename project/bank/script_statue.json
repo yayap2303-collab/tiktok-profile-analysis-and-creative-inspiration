@@ -1,13 +1,13 @@
 {
  "title": "In this town, NOBODY is allowed to BLINK… and my eyes are SO dry 👀🗿",
- "caption": "In this town, nobody is allowed to blink 👀🗿 be honest… did YOU close your eyes at the end? 👇 #inthistown #roblox #robloxanimation #storytime #dontblink #plottwist #fyp #huss",
+ "caption": "In this town, nobody is allowed to blink 👀🗿 be honest… did YOU close your eyes at the end? 👇 #inthistown #roblox #robloxanimation #storytime #funny #plottwist #fyp #huss",
  "engine": "fish",
  "takes": 4,
  "tail": 0.8,
  "voices": {
   "S": {
    "fish": "9ef1568dbcb041969b70f17a83a2d9a9",
-   "rate": 1.24,
+   "rate": 1.33,
    "f0": 95
   }
  },
@@ -23,133 +23,134 @@
    "who": "N",
    "text": "Because when nobody's looking, the statue *moves*.",
    "tone": "mysterious, excited",
-   "gap": 0.12
+   "gap": 0.1
   },
   {
    "id": "last",
    "who": "N",
    "text": "Last time, we all blinked at *once*.",
    "tone": "dramatic",
-   "gap": 0.22
+   "gap": 0.18
   },
   {
    "id": "hat",
    "who": "N",
    "text": "Now our school is his *hat*.",
    "tone": "deadpan",
-   "gap": 0.42
+   "gap": 0.34
   },
   {
    "id": "mom",
    "who": "B",
    "text": "Hi, *mom*!",
    "tone": "shouting happily from far away",
-   "gap": 0.12
+   "gap": 0.08,
+   "rate": 1.34
   },
   {
    "id": "gran",
    "who": "N",
    "text": "My grandma hasn't blinked since *March*.",
    "tone": "proud, impressed",
-   "gap": 0.22
+   "gap": 0.16
   },
   {
    "id": "four",
    "who": "N",
    "text": "My record is four *seconds*.",
    "tone": "embarrassed",
-   "gap": 0.24
+   "gap": 0.18
   },
   {
    "id": "night",
    "who": "N",
    "text": "And tonight, everyone's at the fireworks... except *me*.",
    "tone": "nervous",
-   "gap": 0.24
+   "gap": 0.18
   },
   {
    "id": "once",
    "who": "N",
    "text": "I blinked *once*.",
    "tone": "nervous whisper, very quiet",
-   "gap": 0.3
+   "gap": 0.26
   },
   {
    "id": "twice",
    "who": "N",
    "text": "*Twice*.",
    "tone": "nervous, scared",
-   "gap": 0.5
+   "gap": 0.46
   },
   {
    "id": "sand",
    "who": "N",
    "text": "Hey! That's my *sandwich*!",
    "tone": "outraged",
-   "gap": 0.4
+   "gap": 0.36
   },
   {
    "id": "where",
    "who": "N",
    "text": "Wait. Where did he *go*?",
    "tone": "confused, scared",
-   "gap": 0.36
+   "gap": 0.34
   },
   {
    "id": "found",
    "who": "N",
    "text": "*Found* him.",
    "tone": "deadpan, unimpressed",
-   "gap": 0.4
+   "gap": 0.36
   },
   {
    "id": "more",
    "who": "N",
    "text": "And the harder I tried, the more I *blinked*.",
    "tone": "panicking, fast",
-   "gap": 0.28
+   "gap": 0.24
   },
   {
    "id": "nose",
    "who": "N",
    "text": "Then my nose started to *tickle*.",
    "tone": "worried, holding back a sneeze",
-   "gap": 0.6
+   "gap": 0.56
   },
   {
    "id": "open",
    "who": "N",
    "text": "And nobody can sneeze with their eyes *open*.",
    "tone": "horrified, realizing",
-   "gap": 0.16
+   "gap": 0.12
   },
   {
    "id": "achoo",
    "who": "N",
    "text": "Ah... aah... *achoo*!",
    "tone": "building up to a huge sneeze",
-   "gap": 0.2
+   "gap": 0.16
   },
   {
    "id": "gone",
    "who": "N",
    "text": "He was *gone*.",
    "tone": "whispering, terrified",
-   "gap": 1.25
+   "gap": 1.2
   },
   {
    "id": "tap",
    "who": "N",
    "text": "Then something tapped me on the *shoulder*.",
    "tone": "terrified, slow",
-   "gap": 0.22
+   "gap": 0.18
   },
   {
    "id": "bless",
    "who": "S",
    "text": "Bless... *you*.",
    "tone": "shy, soft, gentle",
-   "gap": 0.3,
+   "gap": 0.26,
    "fx": "stone"
   },
   {
@@ -157,14 +158,14 @@
    "who": "N",
    "text": "You can *talk*?!",
    "tone": "shocked, shouting",
-   "gap": 0.16
+   "gap": 0.12
   },
   {
    "id": "dont",
    "who": "S",
    "text": "Please don't *look* at me.",
    "tone": "shy, embarrassed, soft",
-   "gap": 0.3,
+   "gap": 0.26,
    "fx": "stone"
   },
   {
@@ -172,7 +173,7 @@
    "who": "S",
    "text": "I'm very *shy*.",
    "tone": "shy, embarrassed, whispering",
-   "gap": 0.14,
+   "gap": 0.1,
    "fx": "stone"
   },
   {
@@ -180,14 +181,14 @@
    "who": "N",
    "text": "And we *stared* at him, day and *night*.",
    "tone": "guilty, realizing",
-   "gap": 0.24
+   "gap": 0.18
   },
   {
    "id": "need",
    "who": "S",
    "text": "And I need the *bathroom*.",
    "tone": "desperate, embarrassed",
-   "gap": 0.26,
+   "gap": 0.2,
    "fx": "stone"
   },
   {
@@ -195,14 +196,14 @@
    "who": "N",
    "text": "Since *when*?",
    "tone": "confused",
-   "gap": 0.14
+   "gap": 0.1
   },
   {
    "id": "date",
    "who": "S",
    "text": "*1726*.",
    "tone": "in pain, holding it in",
-   "gap": 0.24,
+   "gap": 0.18,
    "fx": "stone",
    "say": "Seventeen twenty-six.",
    "hear": "1726."
@@ -212,14 +213,14 @@
    "who": "N",
    "text": "Everybody, close your *eyes*!",
    "tone": "shouting to a crowd, urgent",
-   "gap": 0.24
+   "gap": 0.18
   },
   {
    "id": "some",
    "who": "S",
    "text": "Someone is still *watching*.",
    "tone": "desperate, whispering",
-   "gap": 0.6,
+   "gap": 0.56,
    "fx": "stone"
   },
   {
@@ -227,28 +228,46 @@
    "who": "N",
    "text": "Oh no. It's *you*.",
    "tone": "slowly realizing, talking to the viewer",
-   "gap": 0.3
+   "gap": 0.26
   },
   {
    "id": "close",
    "who": "N",
    "text": "Close your eyes. *Hurry*!",
    "tone": "urgent, begging the viewer",
-   "gap": 0.14
+   "gap": 0.1
+  },
+  {
+   "id": "hey2",
+   "who": "S",
+   "text": "*Hey*!",
+   "tone": "caught, embarrassed, shouting",
+   "gap": 1.08,
+   "fx": "stone"
+  },
+  {
+   "id": "aah",
+   "who": "S",
+   "text": "Aaahhh...",
+   "say": "Aaaaahhh.",
+   "hear": "ah",
+   "tone": "a long deep sigh of relief, finally",
+   "gap": -0.18,
+   "fx": "stone"
   },
   {
    "id": "beach",
    "who": "N",
    "text": "And now we live at the *beach*.",
    "tone": "cheerful, deadpan",
-   "gap": 1.5
+   "gap": 0.02
   },
   {
    "id": "pat",
    "who": "N",
    "text": "Nobody told *Patrick*.",
    "tone": "deadpan, amused",
-   "gap": 0.3
+   "gap": 0.24
   }
  ]
 }

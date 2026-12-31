@@ -30,6 +30,7 @@ export function drawFaceHD(ctx, e, st, m = '') {
     ctx.save(); P0(); ctx.clip();
     let g = ctx.createLinearGradient(0, y - ry, 0, y + ry); g.addColorStop(0, '#c9d3ea'); g.addColorStop(0.32, '#ffffff'); g.addColorStop(1, '#f4f7ff'); ctx.fillStyle = g; ctx.fillRect(x - rx, y - ry, rx * 2, ry * 2);
     const ix = x + lx, iy = y + ly + (cut ? ry * cut * 0.42 : 0), a = rx * 0.80 * k, b = ry * 0.80 * k;
+    if (o.veins) { ctx.strokeStyle = 'rgba(232,40,60,0.80)'; ctx.lineWidth = 1.7; for (let i = 0; i < 9; i++) { const q = i / 9 * TAU + 0.35 * s, l = 0.30 + 0.16 * (i % 3), bx = Math.cos(q), by = Math.sin(q); ctx.beginPath(); ctx.moveTo(x + bx * rx * 1.02, y + by * ry * 1.02); ctx.quadraticCurveTo(x + bx * rx * (1 - l * 0.5) - by * 3, y + by * ry * (1 - l * 0.5) + bx * 3, x + bx * rx * (1 - l), y + by * ry * (1 - l)); ctx.stroke(); } }
     g = ctx.createLinearGradient(0, iy - b, 0, iy + b); g.addColorStop(0, shade(col, -0.72)); g.addColorStop(0.45, shade(col, -0.22)); g.addColorStop(0.8, shade(col, 0.22)); g.addColorStop(1, shade(col, 0.5)); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(ix, iy, a, b, 0, 0, TAU); ctx.fill();
     ctx.strokeStyle = shade(col, -0.8); ctx.lineWidth = 2.2; ctx.stroke();
     ctx.fillStyle = '#0e0a14'; ctx.beginPath(); ctx.ellipse(ix, iy - b * 0.04, a * 0.54, b * 0.56, 0, 0, TAU); ctx.fill();
@@ -73,6 +74,8 @@ export function drawFaceHD(ctx, e, st, m = '') {
   else if (e === 'rage') both((s) => { eye(s, { y: 124, cut: 0.26, slope: 10, iris: 0.50 }); brow(s, 100, -0.52, 54, 17, -4); });
   else if (e === 'sad') both((s) => { eye(s, { cut: 0.16, slope: -5, wet: true, ly: 1 }); brow(s, 82, 0.40, 36, 10, -3); });
   else if (e === 'cry') both((s) => { eye(s, { cut: 0.16, slope: -6, wet: true, iris: 0.92 }); brow(s, 80, 0.46, 36, 10, -3); });
+  // eyes that must not close: huge white, tiny iris, red veins (picks: held open with toothpicks; hold: tears and gritted teeth)
+  else if (e === 'stare' || e === 'picks' || e === 'hold') both((s) => { eye(s, { rx: 23, ry: 33, y: 108, iris: e === 'hold' ? 0.36 : 0.44, shine: 1.35, veins: true, wet: e === 'hold' }); brow(s, 52, e === 'hold' ? 0.34 : 0.14, 38, 11); if (e === 'picks') for (const q of [-13, 13]) { const X = cx + s * DX + q; ctx.strokeStyle = '#7a4a14'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(X, 72); ctx.lineTo(X, 144); ctx.stroke(); ctx.strokeStyle = '#ffd98a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(X, 72); ctx.lineTo(X, 144); ctx.stroke(); } });
   else both((s) => { eye(s); brow(s, 80, 0.06); });
 
   // ---------------- mouth ----------------
@@ -114,6 +117,8 @@ export function drawFaceHD(ctx, e, st, m = '') {
   else if (e === 'smirk') { ctx.strokeStyle = mk; ctx.lineWidth = 6.5 + lp; ctx.beginPath(); ctx.moveTo(cx - 18, 171); ctx.quadraticCurveTo(cx + 8, 179, cx + 24, 160); ctx.stroke(); }
   else if (e === 'huss') oval(9, 7, 173, false);
   else if (e === 'strain') grit();
+  else if (e === 'hold') grit(54, 21, 163);
+  else if (e === 'stare' || e === 'picks') line(22, 178, 6);
   else if (e === 'sleep') oval(6, 6, 176, false);
   else if (e === 'yawn') oval(24, 31, 168);
   else if (e === 'sneeze') open(56, 40, 156);
@@ -122,7 +127,7 @@ export function drawFaceHD(ctx, e, st, m = '') {
 
   // ---------------- tears and sweat ----------------
   if (e === 'cry') for (const s of [-1, 1]) { const g = ctx.createLinearGradient(0, eyeY + 20, 0, 232); g.addColorStop(0, 'rgba(120,205,255,0.95)'); g.addColorStop(1, 'rgba(120,205,255,0.35)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(cx + s * DX - 8, eyeY + 19); ctx.lineTo(cx + s * DX + 8, eyeY + 19); ctx.quadraticCurveTo(cx + s * (DX + 6) + 9, 190, cx + s * (DX + 6) + 10, 232); ctx.lineTo(cx + s * (DX + 6) - 10, 232); ctx.quadraticCurveTo(cx + s * (DX + 6) - 9, 190, cx + s * DX - 8, eyeY + 19); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(cx + s * (DX + 3) - 3, eyeY + 28, 3.5, 60); }
-  if (e === 'scared' || e === 'strain' || e === 'crazy') { ctx.save(); ctx.translate(cx + 73, 62); ctx.fillStyle = '#8fd6ff'; ctx.strokeStyle = 'rgba(40,110,190,0.75)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(0, -17); ctx.bezierCurveTo(3, -6, 10, 0, 10, 8); ctx.arc(0, 8, 10, 0, Math.PI); ctx.bezierCurveTo(-10, 0, -3, -6, 0, -17); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(-4, 8, 2.4, 4, 0.3, 0, TAU); ctx.fill(); ctx.restore(); }
+  if (e === 'scared' || e === 'strain' || e === 'crazy' || e === 'hold') { ctx.save(); ctx.translate(cx + 73, 62); ctx.fillStyle = '#8fd6ff'; ctx.strokeStyle = 'rgba(40,110,190,0.75)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(0, -17); ctx.bezierCurveTo(3, -6, 10, 0, 10, 8); ctx.arc(0, 8, 10, 0, Math.PI); ctx.bezierCurveTo(-10, 0, -3, -6, 0, -17); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(-4, 8, 2.4, 4, 0.3, 0, TAU); ctx.fill(); ctx.restore(); }
   // ---------------- glasses, shades, mustache ----------------
   if (st.glasses) { for (const s of [-1, 1]) { ctx.fillStyle = 'rgba(200,230,255,0.13)'; ctx.beginPath(); ctx.arc(cx + s * DX, eyeY + 1, 31, 0, TAU); ctx.fill(); ctx.strokeStyle = '#1c1418'; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx + s * DX, eyeY + 1, 25, Math.PI * 1.12, Math.PI * 1.34); ctx.stroke(); } ctx.strokeStyle = '#1c1418'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx - DX + 31, eyeY - 2); ctx.quadraticCurveTo(cx, eyeY - 10, cx + DX - 31, eyeY - 2); ctx.stroke(); }
   if (st.shades) { for (const s of [-1, 1]) { const g = ctx.createLinearGradient(0, eyeY - 22, 0, eyeY + 22); g.addColorStop(0, '#05060c'); g.addColorStop(1, '#2a2f4a'); ctx.fillStyle = g; roundRect(ctx, cx + s * DX - 34, eyeY - 22, 68, 42, 14); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.32)'; ctx.beginPath(); ctx.moveTo(cx + s * DX - 22, eyeY - 16); ctx.lineTo(cx + s * DX - 6, eyeY - 16); ctx.lineTo(cx + s * DX - 18, eyeY + 12); ctx.lineTo(cx + s * DX - 28, eyeY + 2); ctx.fill(); } ctx.fillStyle = '#05060c'; ctx.fillRect(cx - 20, eyeY - 16, 40, 8); }
