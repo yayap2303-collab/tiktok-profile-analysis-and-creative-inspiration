@@ -1,0 +1,227 @@
+{
+ "title": "Every house here has a GENIE… mine never takes off his HEADPHONES 🧞🎧😭",
+ "caption": "Every house here has a genie… mine never takes off his headphones 🎧😭 tell me YOUR wish, I'll tell you what he heard 👇 #roblox #robloxanimation #storytime #genie #plottwist #funny #fyp #huss",
+ "engine": "fish",
+ "takes": 4,
+ "tail": 0.55,
+ "voices": {
+  "J": {
+   "fish": "d9ce1833c191476db346efb50aa20722",
+   "rate": 1.0,
+   "f0": 150
+  },
+  "M": {
+   "fish": "802e3bc2b27e49c2995d23ef70e6ac89",
+   "rate": 1.0,
+   "f0": 140
+  }
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "who": "N",
+   "text": "Every house here has a *genie*.",
+   "tone": "excited, setting up a story",
+   "gap": 0.0
+  },
+  {
+   "id": "mine",
+   "who": "N",
+   "text": "Mine never takes off his *headphones*.",
+   "tone": "deadpan, annoyed",
+   "gap": 0.1
+  },
+  {
+   "id": "mm",
+   "who": "J",
+   "text": "Mm-hm.",
+   "say": "Mm-hmm.",
+   "tone": "agreeing with somebody, calm, thoughtful",
+   "gap": 0.3
+  },
+  {
+   "id": "pool",
+   "who": "N",
+   "text": "Lisa wished for a *pool*.",
+   "tone": "quick, impressed",
+   "gap": 0.3
+  },
+  {
+   "id": "pat",
+   "who": "N",
+   "text": "Grandpa wished for *hair*.",
+   "tone": "quick, amused",
+   "gap": 0.16
+  },
+  {
+   "id": "rule",
+   "who": "N",
+   "text": "Three wishes. That's all you *get*.",
+   "tone": "serious, whispering a rule",
+   "gap": 0.2
+  },
+  {
+   "id": "loud",
+   "who": "N",
+   "text": "So I said it nice and *loud*.",
+   "tone": "determined",
+   "gap": 0.14
+  },
+  {
+   "id": "want",
+   "who": "N",
+   "text": "I want a bigger *house*!",
+   "tone": "shouting clearly and slowly",
+   "gap": 0.14
+  },
+  {
+   "id": "mouse",
+   "who": "J",
+   "text": "A bigger *mouse*! You got it!",
+   "tone": "too loud, cheerful, like someone with headphones on",
+   "gap": 0.3
+  },
+  {
+   "id": "not",
+   "who": "N",
+   "text": "That is not a *house*.",
+   "tone": "stunned, deadpan",
+   "gap": 0.75
+  },
+  {
+   "id": "moon",
+   "who": "N",
+   "text": "And he thinks our moon is *cheese*.",
+   "tone": "worried",
+   "gap": 0.3
+  },
+  {
+   "id": "stop",
+   "who": "N",
+   "text": "Make him *stop*!",
+   "tone": "screaming",
+   "gap": 0.42
+  },
+  {
+   "id": "hop",
+   "who": "J",
+   "text": "Make him *hop*! Done!",
+   "tone": "too loud, cheerful",
+   "gap": 0.24
+  },
+  {
+   "id": "all",
+   "who": "N",
+   "text": "When he hops, *everything* hops.",
+   "tone": "voice shaking, bouncing",
+   "gap": 0.62
+  },
+  {
+   "id": "soup",
+   "who": "G",
+   "text": "My *soup*!",
+   "tone": "shocked grandma",
+   "gap": 0.25
+  },
+  {
+   "id": "left",
+   "who": "N",
+   "text": "One wish *left*.",
+   "tone": "tense, low",
+   "gap": 0.35
+  },
+  {
+   "id": "sign",
+   "who": "N",
+   "text": "I held up a sign. His eyes were *closed*.",
+   "tone": "desperate, fast",
+   "gap": 0.16
+  },
+  {
+   "id": "horn",
+   "who": "N",
+   "text": "I got the biggest horn in *town*.",
+   "tone": "desperate, faster",
+   "gap": 0.12
+  },
+  {
+   "id": "true",
+   "who": "J",
+   "text": "So *true*.",
+   "tone": "agreeing with somebody, calm, wise",
+   "gap": 0.95
+  },
+  {
+   "id": "nod",
+   "who": "N",
+   "text": "Did he just *agree* with it?",
+   "tone": "stunned, out of breath",
+   "gap": 0.28
+  },
+  {
+   "id": "dark",
+   "who": "N",
+   "text": "Then it got *dark*.",
+   "tone": "slow, scared",
+   "gap": 0.45
+  },
+  {
+   "id": "down",
+   "who": "N",
+   "text": "He was coming *down*.",
+   "tone": "whispering, terrified",
+   "gap": 0.22
+  },
+  {
+   "id": "pull",
+   "who": "N",
+   "text": "So I pulled the *plug*.",
+   "tone": "determined",
+   "gap": 0.22
+  },
+  {
+   "id": "tape",
+   "who": "M",
+   "text": "Chapter one. How to be a better... *listener*.",
+   "tone": "calm audiobook narrator",
+   "gap": 0.55
+  },
+  {
+   "id": "oh",
+   "who": "J",
+   "text": "Oh. Hi. Did you say *something*?",
+   "tone": "normal voice, friendly, surprised",
+   "gap": 0.95
+  },
+  {
+   "id": "back",
+   "who": "N",
+   "text": "Put it all *back*.",
+   "tone": "exhausted whisper",
+   "gap": 0.22
+  },
+  {
+   "id": "easy",
+   "who": "J",
+   "text": "Back to this morning. *Easy*!",
+   "tone": "friendly, proud",
+   "gap": 0.22
+  },
+  {
+   "id": "wait",
+   "who": "N",
+   "text": "No, *wait*!",
+   "tone": "panicking",
+   "gap": 0.1
+  },
+  {
+   "id": "forty",
+   "who": "N",
+   "text": "That was morning number *forty*.",
+   "tone": "tired, deadpan",
+   "gap": 0.75,
+   "say": "That was morning number forty.",
+   "hear": "That was morning number 40."
+  }
+ ]
+}
